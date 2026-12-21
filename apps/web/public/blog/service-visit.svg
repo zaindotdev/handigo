@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img">
+  <title>Preparing for a Service Visit</title>
+  <desc>An open lime-lit front door, clear walkway, toolbox, doormat and neatly arranged moving boxes.</desc>
+
+  <rect width="1600" height="900" fill="#10281F"/>
+
+  <g id="background-depth" fill="#17382D">
+    <circle cx="320" cy="210" r="190"/>
+    <circle cx="1320" cy="690" r="240"/>
+  </g>
+
+  <g id="home-interior">
+    <rect x="340" y="145" width="920" height="575" rx="18" fill="#F9F7F1" stroke="#10281F" stroke-width="16"/>
+    <path d="M340 650 H1260 V720 H340 Z" fill="#E6EBDD"/>
+  </g>
+
+  <g id="open-door">
+    <rect x="665" y="200" width="360" height="470" rx="8" fill="#D3F35C" stroke="#10281F" stroke-width="18"/>
+    <path d="M665 200 L450 285 V660 L665 670 Z" fill="#0D6B4B" stroke="#10281F" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M665 200 L665 670" stroke="#10281F" stroke-width="18"/>
+    <circle cx="625" cy="448" r="12" fill="#D3F35C"/>
+    <path d="M1025 200 V670" stroke="#10281F" stroke-width="18"/>
+    <path d="M725 245 H965 V625 H725 Z" fill="#F9F7F1" opacity=".28"/>
+  </g>
+
+  <g id="walkway">
+    <path d="M670 670 L930 670 L1080 790 H520 Z" fill="#E6EBDD"/>
+    <path d="M800 680 V710 M800 735 V765" stroke="#D3F35C" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <g id="doormat">
+    <path d="M685 675 H920 L945 745 H660 Z" fill="#10281F" stroke="#10281F" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M715 705 H890" stroke="#D3F35C" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <g id="toolbox">
+    <rect x="970" y="560" width="190" height="140" rx="20" fill="#0D6B4B" stroke="#10281F" stroke-width="16"/>
+    <path d="M1015 560 V525 Q1015 495 1045 495 H1085 Q1115 495 1115 525 V560" fill="none" stroke="#10281F" stroke-width="16"/>
+    <rect x="1035" y="610" width="60" height="25" rx="8" fill="#D3F35C"/>
+    <path d="M1065 585 V650" stroke="#10281F" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g id="moving-boxes">
+    <rect x="1130" y="565" width="150" height="130" rx="8" fill="#E6EBDD" stroke="#10281F" stroke-width="16"/>
+    <path d="M1130 610 L1205 650 L1280 610 M1205 650 V695" fill="none" stroke="#10281F" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="1170" y="445" width="125" height="110" rx="8" fill="#F9F7F1" stroke="#10281F" stroke-width="16"/>
+    <path d="M1170 490 L1232 525 L1295 490 M1232 525 V555" fill="none" stroke="#10281F" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+
+  <g id="entryway-decoration">
+    <circle cx="425" cy="230" r="35" fill="#D3F35C"/>
+    <path d="M425 210 V250 M405 230 H445" stroke="#10281F" stroke-width="12" stroke-linecap="round"/>
+    <path d="M395 720 H485" stroke="#D3F35C" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

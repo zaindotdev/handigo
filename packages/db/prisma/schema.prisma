@@ -1,0 +1,594 @@
+// Handigo Prisma Schema
+// install the postgis extension in your database to use the `PostGIS` type
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  previewFeatures = ["postgresqlExtensions", "partialIndexes"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [postgis]
+}
+
+enum AuthProvider {
+  APPLE
+  GOOGLE
+  FACEBOOK
+  GITHUB
+  EMAIL
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Role {
+  CUSTOMER
+  TECHNICIAN
+  ADMIN
+}
+
+enum ServiceStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  EXPIRED // because the deadline passed without a bid being accepted
+}
+
+enum BidStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum ContractStatus {
+  ACTIVE
+  COMPLETION_REQUESTED
+  COMPLETED
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+  CANCELLED
+}
+
+enum AccountDeletionStatus {
+  PENDING
+  CANCELLED
+  COMPLETED
+}
+
+enum ReportStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum ReportTargetType {
+  USER
+  MESSAGE
+  RATING
+  SERVICE_REQUEST
+  TECHNICIAN_PROFILE
+}
+
+enum UrgencyLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id              String          @id @default(uuid())
+  firstName       String
+  lastName        String
+  email           String          @unique
+  avatarUrl       String?
+  passwordHash    String?
+  emailVerified   Boolean         @default(false)
+  status          UserStatus      @default(ACTIVE)
+  authProvider    AuthProvider
+  hadOnboarded    Boolean         @default(false)
+  termsAcceptedAt DateTime?
+  ageConfirmedAt  DateTime?
+  termsVersion    String?
+  role            Role
+  refreshTokens   RefreshToken[]
+  socialAccounts  SocialAccount[]
+  addresses       Address[]
+  pushTokens      PushToken[]
+
+  notifications              Notification[]
+  notificationPreference     NotificationPreference?
+  messages                   Message[]
+  conversationParticipations ConversationParticipant[]
+
+  customerProfile     CustomerProfile?
+  technicianProfile   TechnicianProfile?
+  verificationReviews Verification[]          @relation("VerificationReviews")
+  disputesOpened      Dispute[]               @relation("DisputesOpened")
+  disputesResolved    Dispute[]               @relation("DisputesResolved")
+  deletionRequest     AccountDeletionRequest?
+  reportsFiled        Report[]                @relation("ReportsFiled")
+  reportsReviewed     Report[]                @relation("ReportsReviewed")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model AccountDeletionRequest {
+  id           String                @id @default(uuid())
+  userId       String                @unique
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status       AccountDeletionStatus @default(PENDING)
+  requestedAt  DateTime              @default(now())
+  scheduledFor DateTime
+  cancelledAt  DateTime?
+  completedAt  DateTime?
+  updatedAt    DateTime              @updatedAt
+
+  @@index([status, scheduledFor])
+}
+
+model Report {
+  id           String           @id @default(uuid())
+  reporterId   String
+  reporter     User             @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType   ReportTargetType
+  targetId     String
+  reason       String
+  details      String
+  status       ReportStatus     @default(OPEN)
+  resolution   String?
+  reviewedById String?
+  reviewedBy   User?            @relation("ReportsReviewed", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@unique([reporterId, targetType, targetId], map: "Report_active_target_key", where: raw("(status = ANY (ARRAY['OPEN'::\"ReportStatus\", 'UNDER_REVIEW'::\"ReportStatus\"]))"))
+  @@index([reporterId, createdAt])
+  @@index([targetType, targetId])
+  @@index([status, createdAt])
+}
+
+model SocialAccount {
+  id                String       @id @default(uuid())
+  userId            String
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider          AuthProvider
+  providerAccountId String
+  createdAt         DateTime     @default(now())
+
+  @@unique([provider, providerAccountId])
+  @@unique([userId, provider])
+  @@index([userId])
+}
+
+model Address {
+  id        String  @id @default(uuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String
+  isPrimary Boolean @default(false)
+
+  street  String
+  city    String
+  state   String
+  zipCode String
+  country String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId], map: "Address_one_primary_per_user", where: raw("(\"isPrimary\" = true)"))
+  @@index([userId, isPrimary])
+  @@index([userId, createdAt])
+}
+
+model CustomerProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  phone String
+
+  location Unsupported("geography(Point,4326)")?
+
+  serviceRequests ServiceRequest[]
+  ratings         Rating[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([location], type: Gist)
+}
+
+model TechnicianProfile {
+  id                 String  @id @default(uuid())
+  userId             String  @unique
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio                String
+  experienceYears    Int
+  serviceRadiusInKm  Float
+  availabilityStatus Boolean @default(false)
+  phone              String?
+
+  currentLocation Unsupported("geography(Point,4326)")?
+
+  serviceRequests   ServiceRequest[]
+  bids              Bid[]
+  verification      Verification?
+  serviceCategories ServiceCategory[]
+  ratings           Rating[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([currentLocation], type: Gist)
+}
+
+model Verification {
+  id String @id @default(uuid())
+
+  technicianId String            @unique
+  technician   TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+
+  status VerificationStatus @default(PENDING)
+
+  documentPublicIds String[] @default([])
+  documentUrls    String[]
+  rejectionReason String?
+
+  reviewedById String?
+  reviewedBy   User?   @relation("VerificationReviews", fields: [reviewedById], references: [id])
+
+  submittedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([technicianId])
+  @@index([status])
+}
+
+model ServiceRequest {
+  id           String             @id @default(uuid())
+  customerId   String
+  customer     CustomerProfile    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  technicianId String?
+  technician   TechnicianProfile? @relation(fields: [technicianId], references: [id])
+
+  serviceCategoryId String
+  serviceCategory   ServiceCategory @relation(fields: [serviceCategoryId], references: [id])
+  title             String
+  description       String
+  budget            Decimal         @db.Decimal(10, 2)
+  urgencyLevel      UrgencyLevel
+  status            ServiceStatus   @default(PENDING)
+
+  // job site location — may differ from the customer's home address
+  jobLocation Unsupported("geography(Point,4326)")?
+
+  requestedAt DateTime  @default(now())
+  bidDeadline DateTime
+  completedAt DateTime?
+
+  imageUrls String[] @default([])
+
+  dispute      Dispute?
+  contract     Contract?
+  bids         Bid[]
+  rating       Rating?
+  conversation Conversation?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([customerId])
+  @@index([technicianId])
+  @@index([jobLocation], type: Gist)
+}
+
+// service catalog — categories only, no per-job fields here
+model ServiceCategory {
+  id              String              @id @default(uuid())
+  name            String
+  description     String
+  serviceRequests ServiceRequest[]
+  technicians     TechnicianProfile[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Service")
+}
+
+model Bid {
+  id               String            @id @default(uuid())
+  serviceRequestId String
+  serviceRequest   ServiceRequest    @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  technicianId     String
+  technician       TechnicianProfile @relation(fields: [technicianId], references: [id])
+
+  amount    Decimal   @db.Decimal(10, 2)
+  bidStatus BidStatus @default(PENDING)
+  message   String?
+  contract  Contract?
+
+  expiresAt DateTime @default(dbgenerated("(now() + '00:10:00'::interval)"))
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([serviceRequestId, technicianId]) // one active bid per technician per job
+  @@index([serviceRequestId])
+  @@index([technicianId])
+}
+
+model Contract {
+  id               String         @id @default(uuid())
+  serviceRequestId String         @unique
+  serviceRequest   ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+
+  acceptedBidId String? @unique
+  acceptedBid   Bid?    @relation(fields: [acceptedBidId], references: [id], onDelete: SetNull)
+
+  terms        String
+  agreedAmount Decimal?       @db.Decimal(10, 2)
+  status       ContractStatus @default(ACTIVE)
+  startDate    DateTime       @default(now())
+  endDate      DateTime?
+
+  completionRequestedAt DateTime?
+  completedAt           DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([serviceRequestId])
+}
+
+model Rating {
+  id               String         @id @default(uuid())
+  serviceRequestId String         @unique
+  serviceRequest   ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  rating           Int
+  feedback         String?
+
+  customerProfileId String
+  customerProfile   CustomerProfile @relation(fields: [customerProfileId], references: [id])
+
+  technicianProfileId String
+  technicianProfile   TechnicianProfile @relation(fields: [technicianProfileId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([serviceRequestId])
+}
+
+model Notification {
+  id               String    @id @default(uuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type             String    @default("GENERAL")
+  title            String    @default("Handigo")
+  body             String
+  data             Json      @default("{}")
+  deduplicationKey String    @unique
+  readAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([userId, readAt, createdAt])
+}
+
+model PushToken {
+  id         String  @id @default(uuid())
+  userId     String
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token      String  @unique
+  platform   String
+  deviceId   String
+  appVersion String
+  role       Role
+  isActive   Boolean @default(true)
+
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, isActive])
+}
+
+model NotificationPreference {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobs         Boolean  @default(true)
+  bids         Boolean  @default(true)
+  messages     Boolean  @default(true)
+  payments     Boolean  @default(true)
+  verification Boolean  @default(true)
+  marketing    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Conversation {
+  id String @id @default(uuid())
+
+  serviceRequestId String?         @unique
+  serviceRequest   ServiceRequest? @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+
+  // Stable, order-independent key for a direct conversation between two users.
+  // Service-request conversations leave this null.
+  directKey String? @unique
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// One row per user in a conversation. Since a User has at most one
+// CustomerProfile and one TechnicianProfile, this points at User directly
+// rather than at either profile — that also naturally supports an ADMIN
+// joining a conversation later without adding a third nullable FK.
+model ConversationParticipant {
+  id String @id @default(uuid())
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // per-participant read state — lets you compute unread counts without
+  // scanning every Message row for a matching readAt
+  lastReadAt DateTime?
+
+  // Inbox state belongs to this participant only. Clearing hides existing
+  // history without deleting it for anyone else.
+  pinnedAt     DateTime?
+  clearedAt    DateTime?
+  markedUnread Boolean   @default(false)
+
+  joinedAt  DateTime  @default(now())
+  leftAt    DateTime? // null while still an active participant
+  updatedAt DateTime  @default(now()) @updatedAt
+
+  @@unique([conversationId, userId]) // a user can only appear once per conversation
+  @@index([conversationId])
+  @@index([userId])
+  @@index([userId, pinnedAt])
+  @@index([userId, clearedAt])
+}
+
+model Message {
+  id String @id @default(uuid())
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  senderId String
+  sender   User   @relation(fields: [senderId], references: [id])
+
+  content String
+
+  // Delivery/read timestamps are set when the recipient's socket receives the
+  // message and when they open the conversation, respectively.
+  deliveredAt DateTime?
+  readAt      DateTime?
+
+  attachments MessageAttachment[]
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}
+
+model MessageAttachment {
+  id String @id @default(uuid())
+
+  messageId String
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  url      String
+  publicId String?
+  name     String
+  mimeType String
+  size     Int
+
+  createdAt DateTime @default(now())
+
+  @@index([messageId])
+}
+
+model Dispute {
+  id               String         @id @default(uuid())
+  serviceRequestId String         @unique
+  serviceRequest   ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  openedById       String
+  openedBy         User           @relation("DisputesOpened", fields: [openedById], references: [id])
+  reason           String
+  status           DisputeStatus  @default(OPEN)
+  resolution       String?
+  resolvedById     String?
+  resolvedBy       User?          @relation("DisputesResolved", fields: [resolvedById], references: [id])
+  resolvedAt       DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([serviceRequestId])
+  @@index([openedById])
+  @@index([resolvedById])
+  @@index([status, createdAt])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@index([identifier])
+}
+
+model OutboxEvent {
+  id String @id @default(uuid())
+  event String
+  payload Json
+  createdAt DateTime @default(now())
+  deliveredAt DateTime?
+
+  @@index([deliveredAt, createdAt])
+}
+
+model AccountErasureTask {
+  requestId String @id
+  userId String @unique
+  assets Json
+  createdAt DateTime @default(now())
+}
+
+model ErasureAudit {
+  id String @id @default(uuid())
+  completedAt DateTime @default(now())
+  assetCount Int
+  actions Json
+}

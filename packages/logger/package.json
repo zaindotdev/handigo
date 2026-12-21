@@ -1,0 +1,23 @@
+{
+  "name": "logger",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@types/morgan": "^1.9.10",
+    "@types/winston": "^2.4.4",
+    "morgan": "^1.11.0",
+    "winston": "^3.19.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./index.ts"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@handigo/ws",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/socket.io": "^3.0.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@handigo/db": "*",
+    "@handigo/events": "*",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "logger": "*",
+    "socket.io": "^4.8.3"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "http",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "prebuild": "bun run --filter=@handigo/db generate",
+    "build": "bun run ./build.ts",
+    "pretypecheck": "bun run --filter=@handigo/db generate",
+    "typecheck": "tsc --noEmit",
+    "generate-docs": "bun run src/libs/swagger.ts"
+  },
+  "dependencies": {
+    "@handigo/db": "*",
+    "@handigo/events": "*",
+    "@handigo/jobs": "*",
+    "@sentry/bun": "^10.74.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.0.0",
+    "jose": "^6.2.12",
+    "jsonwebtoken": "^9.0.3",
+    "logger": "*",
+    "ms": "^2.1.3",
+    "multer": "^2.3.0",
+    "passport": "^0.7.0",
+    "passport-apple": "^2.0.2",
+    "passport-facebook": "^3.0.0",
+    "passport-google-oauth20": "^2.0.0",
+    "swagger-autogen": "^2.23.7",
+    "swagger-ui-express": "^5.0.1",
+    "validations": "*"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/bun": "^1.4.2",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/ms": "^2.1.0",
+    "@types/multer": "^2.2.0",
+    "@types/passport": "^1.0.17",
+    "@types/passport-apple": "^2.0.3",
+    "@types/passport-facebook": "^3.0.4",
+    "@types/passport-google-oauth20": "^2.0.17",
+    "@types/swagger-ui-express": "^4.1.8"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "worker",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun run src/index.ts",
+    "dev": "bun run --watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "logger": "*"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@handigo/db": "*",
+    "@handigo/events": "*",
+    "@handigo/jobs": "*",
+    "bullmq": "^6.3.2",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^17.4.2",
+    "ioredis": "^6.0.0",
+    "resend": "^6.24.0"
+  }
+}

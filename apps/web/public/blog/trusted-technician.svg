@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img">
+  <title>Trusted Technician</title>
+  <desc>A verified technician profile card with ratings, pricing, a wrench and a house outline.</desc>
+
+  <rect width="1600" height="900" fill="#10281F"/>
+  <g id="background-depth" fill="#17382D">
+    <circle cx="330" cy="220" r="190"/>
+    <circle cx="1280" cy="680" r="260"/>
+    <circle cx="800" cy="450" r="340" opacity=".45"/>
+  </g>
+
+  <g id="house-decoration" fill="none" stroke="#F9F7F1" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1240 285 L1330 210 L1420 285 V385 H1240 Z"/>
+    <path d="M1290 385 V315 H1370 V385"/>
+    <path d="M1280 285 H1282"/>
+  </g>
+
+  <g id="secondary-price-card">
+    <rect x="850" y="195" width="350" height="145" rx="28" fill="#E6EBDD" stroke="#10281F" stroke-width="16"/>
+    <rect x="890" y="235" width="250" height="68" rx="34" fill="#D3F35C"/>
+    <circle cx="925" cy="269" r="14" fill="#10281F"/>
+    <rect x="955" y="257" width="140" height="24" rx="12" fill="#10281F"/>
+  </g>
+
+  <g id="technician-profile">
+    <rect x="320" y="255" width="790" height="445" rx="34" fill="#F9F7F1" stroke="#10281F" stroke-width="16"/>
+
+    <g id="technician-avatar">
+      <circle cx="475" cy="425" r="88" fill="#E6EBDD"/>
+      <circle cx="475" cy="397" r="34" fill="#10281F"/>
+      <path d="M410 485 Q415 425 475 425 Q535 425 540 485 Z" fill="#0D6B4B"/>
+    </g>
+
+    <g id="verified-badge">
+      <circle cx="555" cy="475" r="57" fill="#D3F35C" stroke="#10281F" stroke-width="12"/>
+      <path d="M525 475 L546 497 L588 450" fill="none" stroke="#10281F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="rating-stars" stroke="#10281F" stroke-width="7" stroke-linejoin="round">
+      <path d="M665 372 L680 405 L716 409 L689 434 L696 469 L665 451 L634 469 L641 434 L614 409 L650 405 Z" fill="#D3F35C"/>
+      <path d="M755 372 L770 405 L806 409 L779 434 L786 469 L755 451 L724 469 L731 434 L704 409 L740 405 Z" fill="#D3F35C"/>
+      <path d="M845 372 L860 405 L896 409 L869 434 L876 469 L845 451 L814 469 L821 434 L794 409 L830 405 Z" fill="#D3F35C"/>
+      <path d="M935 372 L950 405 L986 409 L959 434 L966 469 L935 451 L904 469 L911 434 L884 409 L920 405 Z" fill="#D3F35C"/>
+      <path d="M1025 372 L1040 405 L1076 409 L1049 434 L1056 469 L1025 451 L994 469 L1001 434 L974 409 L1010 405 Z" fill="none"/>
+    </g>
+
+    <g id="profile-placeholder-details" fill="#10281F">
+      <rect x="610" y="510" width="380" height="25" rx="12"/>
+      <rect x="610" y="565" width="270" height="18" rx="9" fill="#E6EBDD"/>
+      <rect x="610" y="610" width="190" height="18" rx="9" fill="#E6EBDD"/>
+    </g>
+  </g>
+
+  <g id="wrench-decoration" transform="translate(220 570) rotate(-35)" fill="none" stroke="#D3F35C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 30 A65 65 0 0 0 115 105 L225 215 A30 30 0 0 0 268 172 L158 62 A65 65 0 0 0 83 -18 L112 25 L75 62 Z"/>
+  </g>
+</svg>

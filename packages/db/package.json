@@ -1,0 +1,31 @@
+{
+  "name": "@handigo/db",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "migrate": "bunx prisma migrate dev",
+    "generate": "bunx prisma generate",
+    "seed": "bun scripts/seed.ts",
+    "create-admin": "bun scripts/create-admin.ts",
+    "format": "bunx prisma format"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.toaster[data-sonner-toaster] {
+  font-family: var(--font-sans);
+}
+
+.toaster [data-sonner-toast] {
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toaster [data-sonner-toast] {
+    transition-duration: 1ms;
+  }
+}
