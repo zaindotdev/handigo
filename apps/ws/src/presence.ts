@@ -12,9 +12,9 @@ export class RedisPresence {
   ) {
     this.timer = setInterval(
       () => {
-        void Promise.all(
-          [...this.connections].map(([id, user]) => this.touch(user, id)),
-        ).catch(() => {}); // Expired heartbeats read as offline during Redis outages.
+        void Promise.all([...this.connections].map(([id, user]) => this.touch(user, id))).catch(
+          () => {},
+        ); // Expired heartbeats read as offline during Redis outages.
       },
       Math.max(100, Math.floor(ttlMs / 3)),
     );
@@ -56,9 +56,7 @@ export class RedisPresence {
   }
   async close() {
     clearInterval(this.timer);
-    await Promise.all(
-      [...this.connections.keys()].map((id) => this.disconnect(id)),
-    );
+    await Promise.all([...this.connections.keys()].map((id) => this.disconnect(id)));
   }
   stopHeartbeat() {
     clearInterval(this.timer);

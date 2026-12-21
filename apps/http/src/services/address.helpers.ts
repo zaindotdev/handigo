@@ -43,9 +43,7 @@ function requireCompleteAddress(address: Partial<AddressData>): AddressData {
   const required = ["street", "city", "state", "zipCode", "country"] as const;
   const missing = required.filter((field) => !address[field]);
   if (missing.length) {
-    throw new Error(
-      `Cannot create address: missing required field(s): ${missing.join(", ")}`,
-    );
+    throw new Error(`Cannot create address: missing required field(s): ${missing.join(", ")}`);
   }
   return address as AddressData;
 }

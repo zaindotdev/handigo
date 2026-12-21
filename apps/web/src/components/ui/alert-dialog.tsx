@@ -15,9 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 function AlertDialogTrigger({ ...props }: AlertDialogTriggerPrimitiveProps) {
-  return (
-    <AlertDialogTriggerPrimitive data-slot="alert-dialog-trigger" {...props} />
-  );
+  return <AlertDialogTriggerPrimitive data-slot="alert-dialog-trigger" {...props} />;
 }
 
 function AlertDialogOverlay({
@@ -88,10 +86,7 @@ function AlertDialogContent({
   );
 }
 
-function AlertDialogHeader({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-dialog-header"
@@ -104,10 +99,7 @@ function AlertDialogHeader({
   );
 }
 
-function AlertDialogFooter({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-dialog-footer"
@@ -120,10 +112,7 @@ function AlertDialogFooter({
   );
 }
 
-function AlertDialogMedia({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-dialog-media"
@@ -169,17 +158,9 @@ function AlertDialogDescription({
   );
 }
 
-function AlertDialogAction({
-  className,
-  ...props
-}: React.ComponentProps<typeof Button>) {
+function AlertDialogAction({ className, ...props }: React.ComponentProps<typeof Button>) {
   return (
-    <Button
-      slot="close"
-      data-slot="alert-dialog-action"
-      className={cn(className)}
-      {...props}
-    />
+    <Button slot="close" data-slot="alert-dialog-action" className={cn(className)} {...props} />
   );
 }
 

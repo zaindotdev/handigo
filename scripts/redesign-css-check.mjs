@@ -5,7 +5,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const file = resolve("apps/web/src/app/globals.css");
-const result = await postcss([tailwind({ base: resolve("apps/web"), optimize: false })]).process(readFileSync(file, "utf8"), { from: file });
+const result = await postcss([tailwind({ base: resolve("apps/web"), optimize: false })]).process(
+  readFileSync(file, "utf8"),
+  { from: file },
+);
 try {
   transform({ filename: file, code: Buffer.from(result.css), minify: false });
   console.log("Tailwind output parses successfully.");

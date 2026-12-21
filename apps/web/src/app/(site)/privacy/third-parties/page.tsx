@@ -69,10 +69,9 @@ export default function ThirdPartiesPage() {
       />
       <ContentShell>
         <Lead>
-          Handigo sends only the information needed for each function. OAuth
-          access and identity tokens are handled during authentication;
-          provider account identifiers are retained so the login remains
-          linked. Infrastructure libraries that do not receive Handigo data are
+          Handigo sends only the information needed for each function. OAuth access and identity
+          tokens are handled during authentication; provider account identifiers are retained so the
+          login remains linked. Infrastructure libraries that do not receive Handigo data are
           excluded from this processor list.
         </Lead>
         {providers.map((item) => (
@@ -88,12 +87,10 @@ export default function ThirdPartiesPage() {
         ))}
         <LegalSection title="Review controls">
           <p>
-            A provider must be reviewed before it is added or materially
-            expanded. The review covers necessity, data fields, retention,
-            authentication or secret handling, user disclosure, deletion,
-            platform permissions, and a documented owner. This inventory is
-            reviewed for every release that changes an SDK or external data
-            flow and at least every six months.
+            A provider must be reviewed before it is added or materially expanded. The review covers
+            necessity, data fields, retention, authentication or secret handling, user disclosure,
+            deletion, platform permissions, and a documented owner. This inventory is reviewed for
+            every release that changes an SDK or external data flow and at least every six months.
           </p>
         </LegalSection>
       </ContentShell>

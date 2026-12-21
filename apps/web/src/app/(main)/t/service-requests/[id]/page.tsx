@@ -21,10 +21,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-import {
-  getServiceRequest,
-  type ServiceRequest,
-} from "@/mutations/service-request";
+import { getServiceRequest, type ServiceRequest } from "@/mutations/service-request";
 import { requestJobCompletion } from "@/mutations/contract";
 import { BidPanel } from "@/components/service-requests/bidding-panel";
 import { DisputePanel } from "@/components/disputes/dispute-panel";
@@ -199,10 +196,7 @@ function ContractCard({
             className="object-cover"
           />
         ) : (
-          <div
-            className="flex size-full items-center justify-center text-white/25"
-            aria-hidden
-          >
+          <div className="flex size-full items-center justify-center text-white/25" aria-hidden>
             <ImageIcon className="size-12" strokeWidth={1.5} />
           </div>
         )}
@@ -217,9 +211,7 @@ function ContractCard({
           >
             Contract {contractCode(contract.id)}
           </h2>
-          <span
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${pillStyle}`}
-          >
+          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${pillStyle}`}>
             {formatContractStatus(contract.status)}
           </span>
         </div>
@@ -234,9 +226,7 @@ function ContractCard({
               Agreed price
             </p>
             <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-.03em]">
-              <span className="me-2 text-base font-bold text-white/60">
-                PKR
-              </span>
+              <span className="me-2 text-base font-bold text-white/60">PKR</span>
               {Number(contract.agreedAmount).toLocaleString()}
             </p>
           </div>
@@ -244,9 +234,7 @@ function ContractCard({
 
         {scope && (
           <div className="mt-6 border-t border-white/10 pt-6">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-white/60">
-              Work scope
-            </p>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-white/60">Work scope</p>
             <p className="mt-2 text-pretty leading-7 text-white/85">{scope}</p>
           </div>
         )}
@@ -256,27 +244,17 @@ function ContractCard({
           <div className="border-t border-white/10 pt-6">
             {completed ? (
               <div className="flex items-center gap-3">
-                <CheckCircle2
-                  className="size-6 shrink-0 text-brand-lime"
-                  aria-hidden
-                />
+                <CheckCircle2 className="size-6 shrink-0 text-brand-lime" aria-hidden />
                 <div>
-                  <p className="font-heading text-lg font-semibold leading-tight">
-                    Work completed
-                  </p>
+                  <p className="font-heading text-lg font-semibold leading-tight">Work completed</p>
                   {completedAt && (
-                    <p className="mt-0.5 text-sm text-white/60">
-                      {formatCompact(completedAt)}
-                    </p>
+                    <p className="mt-0.5 text-sm text-white/60">{formatCompact(completedAt)}</p>
                   )}
                 </div>
               </div>
             ) : awaitingReview ? (
               <div className="flex items-center gap-3">
-                <Hourglass
-                  className="size-6 shrink-0 text-brand-lime"
-                  aria-hidden
-                />
+                <Hourglass className="size-6 shrink-0 text-brand-lime" aria-hidden />
                 <div>
                   <p className="font-heading text-lg font-semibold leading-tight">
                     Waiting for the customer
@@ -288,27 +266,18 @@ function ContractCard({
               </div>
             ) : canRequestCompletion ? (
               <div className="rounded-2xl bg-brand-lime p-5 text-brand-ink">
-                <p className="font-heading text-lg font-semibold">
-                  Finished the job?
-                </p>
+                <p className="font-heading text-lg font-semibold">Finished the job?</p>
                 <p className="mt-1 text-sm text-brand-ink/75">
                   Mark it as finished and the customer will be asked to confirm.
                 </p>
-                <Button
-                  className="mt-4"
-                  isDisabled={requesting}
-                  onPress={onRequestCompletion}
-                >
+                <Button className="mt-4" isDisabled={requesting} onPress={onRequestCompletion}>
                   {requesting && <Loader2 className="size-4 animate-spin" />}
                   Mark work finished
                 </Button>
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <Clock
-                  className="size-6 shrink-0 text-brand-lime"
-                  aria-hidden
-                />
+                <Clock className="size-6 shrink-0 text-brand-lime" aria-hidden />
                 <p className="font-heading text-lg font-semibold leading-tight">
                   {formatContractStatus(contract.status)}
                 </p>
@@ -340,20 +309,12 @@ function JobProgress({ status, offers }: { status: string; offers: number }) {
             <li key={stage} aria-current={current ? "step" : undefined}>
               <span
                 className={`block h-2 rounded-full transition-colors ${
-                  done
-                    ? "bg-primary"
-                    : current
-                      ? "bg-brand-lime"
-                      : "bg-foreground/10"
+                  done ? "bg-primary" : current ? "bg-brand-lime" : "bg-foreground/10"
                 }`}
               />
               <span
                 className={`mt-2 block text-xs font-semibold ${
-                  current
-                    ? "text-foreground"
-                    : done
-                      ? "text-primary"
-                      : "text-muted-foreground"
+                  current ? "text-foreground" : done ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {stage}
@@ -363,9 +324,7 @@ function JobProgress({ status, offers }: { status: string; offers: number }) {
         })}
       </ol>
       {index === null && (
-        <p className="mt-3 text-xs font-semibold text-danger-strong">
-          This job is no longer open.
-        </p>
+        <p className="mt-3 text-xs font-semibold text-danger-strong">This job is no longer open.</p>
       )}
     </div>
   );
@@ -393,8 +352,7 @@ const ServiceRequestDetailPage = () => {
         toast.success("Completion confirmation sent to the customer.");
       } else {
         toast.error(
-          completionResult.errors.form?.[0] ??
-            "Could not request completion confirmation.",
+          completionResult.errors.form?.[0] ?? "Could not request completion confirmation.",
         );
       }
     },
@@ -465,8 +423,7 @@ const ServiceRequestDetailPage = () => {
 
   const completionErrorMessage =
     completionMutation.data && !completionMutation.data.success
-      ? (completionMutation.data.errors.form?.[0] ??
-        "Could not request completion.")
+      ? (completionMutation.data.errors.form?.[0] ?? "Could not request completion.")
       : undefined;
 
   const chipClass =
@@ -494,8 +451,7 @@ const ServiceRequestDetailPage = () => {
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold ${
-                    STATUS_STYLE[req.status] ??
-                    "bg-foreground/5 text-foreground"
+                    STATUS_STYLE[req.status] ?? "bg-foreground/5 text-foreground"
                   }`}
                 >
                   {STATUS_LABEL[req.status] ?? req.status.replaceAll("_", " ")}
@@ -564,9 +520,7 @@ const ServiceRequestDetailPage = () => {
                 Budget
               </dt>
               <dd className="font-display text-3xl font-extrabold leading-none tracking-[-.03em] sm:text-4xl">
-                <span className="me-1.5 text-sm font-bold text-brand-ink/65">
-                  PKR
-                </span>
+                <span className="me-1.5 text-sm font-bold text-brand-ink/65">PKR</span>
                 {Number(req.budget).toLocaleString()}
               </dd>
             </div>

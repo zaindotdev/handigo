@@ -4,8 +4,7 @@ import type { Server } from "socket.io";
 
 export const registerJobEvents = (eventBus: EventBus, io: Server): void => {
   const forward = (
-    eventName:
-      "job.completion-requested" | "job.completion-rejected" | "job.completed",
+    eventName: "job.completion-requested" | "job.completion-rejected" | "job.completed",
   ) => {
     eventBus.subscribe(eventName, (event: JobStatusEvent) => {
       const payload = {

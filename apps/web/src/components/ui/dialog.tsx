@@ -87,8 +87,7 @@ function Dialog({
           data-slot="dialog"
           className={cn(
             "outline-none",
-            contentClassName ??
-              "[display:inherit] [gap:inherit] [&>div]:grid [&>div]:gap-6",
+            contentClassName ?? "[display:inherit] [gap:inherit] [&>div]:grid [&>div]:gap-6",
           )}
         >
           {children}
@@ -129,10 +128,7 @@ function DialogFooter({
   return (
     <div
       data-slot="dialog-footer"
-      className={cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-        className,
-      )}
+      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
       {...props}
     >
       {children}
@@ -141,10 +137,7 @@ function DialogFooter({
   );
 }
 
-function DialogTitle({
-  className,
-  ...props
-}: Omit<React.ComponentProps<typeof Heading>, "slot">) {
+function DialogTitle({ className, ...props }: Omit<React.ComponentProps<typeof Heading>, "slot">) {
   return (
     <Heading
       slot="title"
@@ -155,10 +148,7 @@ function DialogTitle({
   );
 }
 
-function DialogDescription({
-  className,
-  ...props
-}: Omit<React.ComponentProps<"div">, "slot">) {
+function DialogDescription({ className, ...props }: Omit<React.ComponentProps<"div">, "slot">) {
   return (
     <div
       data-slot="dialog-description"

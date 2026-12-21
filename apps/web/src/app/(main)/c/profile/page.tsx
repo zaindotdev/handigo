@@ -66,17 +66,11 @@ function SettingsCard({
     <section className="mx-auto w-full min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-heading text-xl font-semibold tracking-[-.01em]">
-            {title}
-          </h2>
+          <h2 className="font-heading text-xl font-semibold tracking-[-.01em]">{title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
         {!editing && (
-          <Button
-            variant="outline"
-            className="shrink-0 rounded-full"
-            onPress={onEdit}
-          >
+          <Button variant="outline" className="shrink-0 rounded-full" onPress={onEdit}>
             Edit
           </Button>
         )}
@@ -147,11 +141,7 @@ function CustomerProfileForm({
       )}
       <div className="flex gap-2">
         <Button type="submit" isDisabled={mutation.isPending}>
-          {mutation.isPending ? (
-            <Loader2 className="animate-spin" />
-          ) : (
-            <Save />
-          )}
+          {mutation.isPending ? <Loader2 className="animate-spin" /> : <Save />}
           Save changes
         </Button>
         <Button type="button" variant="outline" onPress={onDone}>
@@ -164,9 +154,7 @@ function CustomerProfileForm({
 
 export default function CustomerProfilePage() {
   const [editing, setEditing] = useState<"account" | "contact" | null>(null);
-  const [scheduledOverride, setScheduledOverride] = useState<
-    string | null | undefined
-  >(undefined);
+  const [scheduledOverride, setScheduledOverride] = useState<string | null | undefined>(undefined);
 
   const accountQuery = useQuery({
     queryKey: ["auth-me"],
@@ -190,12 +178,7 @@ export default function CustomerProfilePage() {
     );
   }
 
-  if (
-    accountQuery.isError ||
-    profileQuery.isError ||
-    !account?.success ||
-    !profile?.success
-  ) {
+  if (accountQuery.isError || profileQuery.isError || !account?.success || !profile?.success) {
     return (
       <main className="mx-auto w-full max-w-6xl p-6">
         <ErrorState
@@ -218,9 +201,7 @@ export default function CustomerProfilePage() {
     deletionScheduledFor?: string | null; // adjust to your API field
   };
   const scheduledFor =
-    scheduledOverride === undefined
-      ? (user.deletionScheduledFor ?? null)
-      : scheduledOverride;
+    scheduledOverride === undefined ? (user.deletionScheduledFor ?? null) : scheduledOverride;
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ");
 
   return (
@@ -239,8 +220,7 @@ export default function CustomerProfilePage() {
               Profile
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-              Keep your contact details up to date so every service
-              experience starts smoothly.
+              Keep your contact details up to date so every service experience starts smoothly.
             </p>
           </motion.header>
 
@@ -260,9 +240,7 @@ export default function CustomerProfilePage() {
                   <UserAvatar user={user} size="xl" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-white/60">
-                    Welcome back
-                  </p>
+                  <p className="text-sm font-medium text-white/60">Welcome back</p>
                   <h2 className="mt-1 font-display text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
                     {fullName || "Your profile"}
                   </h2>

@@ -6,11 +6,7 @@ const WINDOW_SECONDS = 60;
 const MAX_ACTIONS = 45;
 const REDIS_TIMEOUT_MS = 150;
 
-export async function conversationActionRateLimit(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export async function conversationActionRateLimit(req: Request, res: Response, next: NextFunction) {
   const userId = req.user?.id;
   if (!userId || redis.status !== "ready") {
     next();
@@ -19,11 +15,7 @@ export async function conversationActionRateLimit(
 
   const key = `rate:conversation-actions:${userId}`;
   try {
-    const operation = redis
-      .multi()
-      .incr(key)
-      .expire(key, WINDOW_SECONDS, "NX")
-      .exec();
+    const operation = redis.multi().incr(key).expire(key, WINDOW_SECONDS, "NX").exec();
     const timeout = new Promise<null>((resolve) =>
       setTimeout(() => resolve(null), REDIS_TIMEOUT_MS),
     );

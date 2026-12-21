@@ -2,11 +2,7 @@ import { createInterface, emitKeypressEvents, type Key } from "node:readline";
 import { fileURLToPath } from "node:url";
 import type { Pool } from "pg";
 import type { PrismaClient } from "../generated/prisma/client";
-import {
-  emailSchema,
-  nameSchema,
-  passwordSchema,
-} from "../../validations/src/schema/common";
+import { emailSchema, nameSchema, passwordSchema } from "../../validations/src/schema/common";
 
 export interface AdminCredentials {
   firstName: string;
@@ -15,10 +11,7 @@ export interface AdminCredentials {
   password: string;
 }
 
-export async function createAdmin(
-  db: Pick<PrismaClient, "user">,
-  credentials: AdminCredentials,
-) {
+export async function createAdmin(db: Pick<PrismaClient, "user">, credentials: AdminCredentials) {
   const firstName = nameSchema.parse(credentials.firstName);
   const lastName = nameSchema.parse(credentials.lastName);
   const email = emailSchema.parse(credentials.email.trim().toLowerCase());
@@ -26,9 +19,7 @@ export async function createAdmin(
 
   // Bun prehashes longer bcrypt passwords, unlike the HTTP API's bcrypt library.
   if (Buffer.byteLength(password, "utf8") > 72) {
-    throw new Error(
-      "Password must be at most 72 UTF-8 bytes for bcrypt compatibility.",
-    );
+    throw new Error("Password must be at most 72 UTF-8 bytes for bcrypt compatibility.");
   }
 
   const existing = await db.user.findFirst({
@@ -36,9 +27,7 @@ export async function createAdmin(
     select: { id: true },
   });
   if (existing)
-    throw new Error(
-      "An account with this email already exists. No account was changed.",
-    );
+    throw new Error("An account with this email already exists. No account was changed.");
 
   const passwordHash = await Bun.password.hash(password, {
     algorithm: "bcrypt",
@@ -108,12 +97,7 @@ function askPassword(label: string): Promise<string> {
         resolve(value);
       } else if (key.name === "backspace") {
         value = Array.from(value).slice(0, -1).join("");
-      } else if (
-        text &&
-        !key.ctrl &&
-        !key.meta &&
-        !/[\u0000-\u001f\u007f]/.test(text)
-      ) {
+      } else if (text && !key.ctrl && !key.meta && !/[\u0000-\u001f\u007f]/.test(text)) {
         value += text;
       }
     };
@@ -149,21 +133,15 @@ async function main() {
       email,
       password,
     });
-    console.log(
-      `Admin created: ${admin.email} (${admin.id}). Email is verified.`,
-    );
+    console.log(`Admin created: ${admin.email} (${admin.id}). Email is verified.`);
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "P2002") {
-      console.error(
-        "An account with this email already exists. No account was changed.",
-      );
+      console.error("An account with this email already exists. No account was changed.");
     } else if (error instanceof Error && error.name === "ZodError") {
       // Zod messages contain validation issues, without exposing the submitted password.
       console.error(error.message);
     } else {
-      console.error(
-        error instanceof Error ? error.message : "Unable to create admin.",
-      );
+      console.error(error instanceof Error ? error.message : "Unable to create admin.");
     }
     process.exitCode = error instanceof Cancelled ? 130 : 1;
   } finally {

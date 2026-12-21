@@ -37,7 +37,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_PK",
-    images: [{ url: imageUrl(IMAGES.faucet.id, 1200), width: 1200, height: 800, alt: IMAGES.faucet.alt }],
+    images: [
+      { url: imageUrl(IMAGES.faucet.id, 1200), width: 1200, height: 800, alt: IMAGES.faucet.alt },
+    ],
   },
   twitter: {
     card: "summary_large_image",

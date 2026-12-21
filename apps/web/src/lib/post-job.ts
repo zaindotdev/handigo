@@ -1,13 +1,7 @@
 import { createServiceRequestSchema } from "validations";
 import type { MutationErrors } from "./api-errors";
 
-export const JOB_STEPS = [
-  "Service",
-  "Details",
-  "Location",
-  "Budget & timing",
-  "Review",
-];
+export const JOB_STEPS = ["Service", "Details", "Location", "Budget & timing", "Review"];
 export const EMPTY_JOB_FORM = {
   title: "",
   description: "",
@@ -39,10 +33,7 @@ const STEP_SCHEMAS = [
   createServiceRequestSchema.pick({ budget: true, bidDeadline: true }),
 ];
 
-export function jobIssueFromErrors(
-  errors: MutationErrors,
-  fallbackStep = 4,
-): JobIssue {
+export function jobIssueFromErrors(errors: MutationErrors, fallbackStep = 4): JobIssue {
   for (const [field, messages] of Object.entries(errors)) {
     if (messages?.length)
       return {
@@ -62,9 +53,7 @@ function jobInput(form: JobForm, coords: JobCoordinates | null) {
   return {
     ...form,
     budget: Number(form.budget),
-    jobLocation: coords
-      ? { latitude: coords.lat, longitude: coords.lng }
-      : undefined,
+    jobLocation: coords ? { latitude: coords.lat, longitude: coords.lng } : undefined,
   };
 }
 
@@ -83,8 +72,7 @@ export function validateJobStep(
     return {
       step,
       field: "jobLocation",
-      message:
-        "Allow location access, then try again to find professionals near you.",
+      message: "Allow location access, then try again to find professionals near you.",
     };
   if (step === 3 && !form.budget.trim())
     return {
@@ -92,11 +80,7 @@ export function validateJobStep(
       field: "budget",
       message: "Enter a budget greater than zero.",
     };
-  if (
-    step === 3 &&
-    (!form.bidDeadline ||
-      !Number.isFinite(new Date(form.bidDeadline).getTime()))
-  ) {
+  if (step === 3 && (!form.bidDeadline || !Number.isFinite(new Date(form.bidDeadline).getTime()))) {
     return {
       step,
       field: "bidDeadline",
@@ -106,15 +90,10 @@ export function validateJobStep(
   const schema = STEP_SCHEMAS[step];
   if (!schema) return null;
   const result = schema.safeParse(jobInput(form, coords));
-  return result.success
-    ? null
-    : jobIssueFromErrors(result.error.flatten().fieldErrors, step);
+  return result.success ? null : jobIssueFromErrors(result.error.flatten().fieldErrors, step);
 }
 
-export function prepareJobRequest(
-  form: JobForm,
-  coords: JobCoordinates | null,
-) {
+export function prepareJobRequest(form: JobForm, coords: JobCoordinates | null) {
   for (let step = 0; step < 4; step++) {
     const issue = validateJobStep(form, coords, step);
     if (issue) return { success: false as const, issue };

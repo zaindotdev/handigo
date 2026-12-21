@@ -16,19 +16,12 @@ import {
 } from "validations";
 
 export class ConversationService {
-  public static async createConversation(
-    requestingUserId: string,
-    data: CreateConversationInput,
-  ) {
+  public static async createConversation(requestingUserId: string, data: CreateConversationInput) {
     try {
-      const { serviceRequestId, targetUserId } =
-        createConversationSchema.parse(data);
+      const { serviceRequestId, targetUserId } = createConversationSchema.parse(data);
 
       if (targetUserId) {
-        return await this.createDirectConversation(
-          requestingUserId,
-          targetUserId,
-        );
+        return await this.createDirectConversation(requestingUserId, targetUserId);
       }
 
       if (!serviceRequestId) {
@@ -55,13 +48,10 @@ export class ConversationService {
       }
 
       const technicianUserId =
-        serviceRequest.technician?.userId ??
-        serviceRequest.bids[0]?.technician.userId;
+        serviceRequest.technician?.userId ?? serviceRequest.bids[0]?.technician.userId;
 
       if (!technicianUserId) {
-        throw new Error(
-          "A bid must be accepted before starting a conversation",
-        );
+        throw new Error("A bid must be accepted before starting a conversation");
       }
 
       const isRequesterInvolved =
@@ -77,10 +67,7 @@ export class ConversationService {
         create: {
           serviceRequestId,
           participants: {
-            create: [
-              { userId: serviceRequest.customer.userId },
-              { userId: technicianUserId },
-            ],
+            create: [{ userId: serviceRequest.customer.userId }, { userId: technicianUserId }],
           },
         },
         update: {},
@@ -93,10 +80,7 @@ export class ConversationService {
     }
   }
 
-  private static async createDirectConversation(
-    requestingUserId: string,
-    targetUserId: string,
-  ) {
+  private static async createDirectConversation(requestingUserId: string, targetUserId: string) {
     let targetUser = await prisma.user.findUnique({
       where: { id: targetUserId },
       select: { id: true, status: true },
@@ -137,10 +121,7 @@ export class ConversationService {
     return await this.getConversationById(conversation.id, requestingUserId);
   }
 
-  private static async assertParticipant(
-    conversationId: string,
-    userId: string,
-  ) {
+  private static async assertParticipant(conversationId: string, userId: string) {
     const participant = await prisma.conversationParticipant.findUnique({
       where: { conversationId_userId: { conversationId, userId } },
     });
@@ -188,10 +169,7 @@ export class ConversationService {
     }
   }
 
-  public static async getConversationById(
-    conversationId: string,
-    userId: string,
-  ) {
+  public static async getConversationById(conversationId: string, userId: string) {
     try {
       await this.assertParticipant(conversationId, userId);
 
@@ -245,10 +223,7 @@ export class ConversationService {
     }
   }
 
-  public static async listConversations(
-    userId: string,
-    query: ConversationListQuery,
-  ) {
+  public static async listConversations(userId: string, query: ConversationListQuery) {
     try {
       const { page, limit } = conversationListSchema.parse(query);
       const skip = (page - 1) * limit;
@@ -388,11 +363,7 @@ export class ConversationService {
     }
   }
 
-  public static async getMessage(
-    conversationId: string,
-    messageId: string,
-    userId: string,
-  ) {
+  public static async getMessage(conversationId: string, messageId: string, userId: string) {
     const participant = await this.assertParticipant(conversationId, userId);
     const message = await prisma.message.findFirst({
       where: {
@@ -462,9 +433,7 @@ export class ConversationService {
             content,
             conversationId,
             senderId,
-            attachments: data.attachments?.length
-              ? { create: data.attachments }
-              : undefined,
+            attachments: data.attachments?.length ? { create: data.attachments } : undefined,
           },
           include: { attachments: true },
         }),
@@ -474,9 +443,7 @@ export class ConversationService {
         }),
       ]);
 
-      const recipientIds = participants
-        .map((p) => p.userId)
-        .filter((id) => id !== senderId);
+      const recipientIds = participants.map((p) => p.userId).filter((id) => id !== senderId);
 
       const event: MessageCreatedEvent = {
         conversationId,
@@ -517,10 +484,7 @@ export class ConversationService {
     }
   }
 
-  public static async markAsRead(
-    conversationId: string,
-    userId: string,
-  ) {
+  public static async markAsRead(conversationId: string, userId: string) {
     try {
       const participant = await this.assertParticipant(conversationId, userId);
 
@@ -620,11 +584,7 @@ export class ConversationService {
           where: { userId, leftAt: null, pinnedAt: { not: null } },
         });
         if (pinnedCount >= 3) {
-          throw new AppError(
-            "You can pin up to 3 chats.",
-            409,
-            "PIN_LIMIT_REACHED",
-          );
+          throw new AppError("You can pin up to 3 chats.", 409, "PIN_LIMIT_REACHED");
         }
         return tx.conversationParticipant.update({
           where: { conversationId_userId: { conversationId, userId } },

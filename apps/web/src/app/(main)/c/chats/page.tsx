@@ -7,10 +7,7 @@ import { motion, MotionConfig } from "motion/react";
 import { MessageSquare, Pin, Search } from "lucide-react";
 
 import { useSocket } from "@/context/socket-context";
-import {
-  getConversations,
-  type ConversationSummary,
-} from "@/mutations/coversations";
+import { getConversations, type ConversationSummary } from "@/mutations/coversations";
 import { GetMeQuery } from "@/mutations/auth";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,13 +28,8 @@ function formatTimestamp(iso: string) {
     : date.toLocaleDateString("en-PK", { day: "numeric", month: "short" });
 }
 
-function participantName(
-  conversation: ConversationSummary,
-  currentUserId: string,
-) {
-  const participant = conversation.participants.find(
-    (item) => item.userId !== currentUserId,
-  );
+function participantName(conversation: ConversationSummary, currentUserId: string) {
+  const participant = conversation.participants.find((item) => item.userId !== currentUserId);
 
   if (!participant) {
     return conversation.serviceRequest?.title ?? "Direct conversation";
@@ -88,10 +80,7 @@ function ChatsPage() {
   }, [socket, queryClient]);
 
   const allConversations = useMemo(
-    () =>
-      conversationsResult?.success && currentUser
-        ? conversationsResult.data.data
-        : [],
+    () => (conversationsResult?.success && currentUser ? conversationsResult.data.data : []),
     [conversationsResult, currentUser],
   );
 
@@ -99,9 +88,7 @@ function ChatsPage() {
     () =>
       currentUser
         ? allConversations
-            .map(
-              (c) => c.participants.find((p) => p.userId !== currentUser.id)?.userId,
-            )
+            .map((c) => c.participants.find((p) => p.userId !== currentUser.id)?.userId)
             .filter((id): id is string => Boolean(id))
         : [],
     [allConversations, currentUser],
@@ -117,8 +104,7 @@ function ChatsPage() {
     return allConversations.filter((conversation) => {
       const name = participantName(conversation, currentUser.id);
       const lastMessage = conversation.messages[0];
-      const lastMessageText =
-        lastMessage?.content || lastMessage?.attachments?.[0]?.name || "";
+      const lastMessageText = lastMessage?.content || lastMessage?.attachments?.[0]?.name || "";
       const requestTitle = conversation.serviceRequest?.title ?? "";
 
       return [name, lastMessageText, requestTitle].some((value) =>
@@ -156,9 +142,7 @@ function ChatsPage() {
               {hasConversations && (
                 <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                   {allConversations.length}{" "}
-                  {allConversations.length === 1
-                    ? "conversation"
-                    : "conversations"}
+                  {allConversations.length === 1 ? "conversation" : "conversations"}
                   {unreadTotal > 0 && (
                     <span className="rounded-full bg-brand-lime px-2 py-0.5 text-xs font-bold text-brand-ink">
                       {unreadTotal} unread
@@ -219,11 +203,7 @@ function ChatsPage() {
           {empty && (
             <div className="mt-8 rounded-3xl border border-dashed border-border bg-card p-10 text-center sm:p-16">
               <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
-                <MessageSquare
-                  className="size-7"
-                  strokeWidth={1.75}
-                  aria-hidden
-                />
+                <MessageSquare className="size-7" strokeWidth={1.75} aria-hidden />
               </span>
               <h2 className="mt-5 font-display text-3xl font-extrabold tracking-[-.03em]">
                 No conversations yet
@@ -253,9 +233,7 @@ function ChatsPage() {
             <ul className="mt-8 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
               {conversations.map((conversation, index) => {
                 const name = participantName(conversation, currentUser.id);
-                const other = conversation.participants.find(
-                  (p) => p.userId !== currentUser.id,
-                );
+                const other = conversation.participants.find((p) => p.userId !== currentUser.id);
                 const lastMessage = conversation.messages[0];
                 const unread = conversation.unreadCount;
                 const hasUnread = unread > 0 || conversation.markedUnread;
@@ -282,9 +260,7 @@ function ChatsPage() {
                         <UserAvatar user={other?.user} />
                         <span
                           className={`absolute bottom-0 inset-e-0 size-3 rounded-full border-2 border-card ${
-                            isOnline(other?.userId)
-                              ? "bg-primary"
-                              : "bg-foreground/30"
+                            isOnline(other?.userId) ? "bg-primary" : "bg-foreground/30"
                           }`}
                           aria-hidden
                         />
@@ -302,24 +278,17 @@ function ChatsPage() {
                           >
                             <span className="truncate">{name}</span>
                             {pinned && (
-                              <Pin
-                                className="size-3.5 shrink-0 text-primary"
-                                aria-label="Pinned"
-                              />
+                              <Pin className="size-3.5 shrink-0 text-primary" aria-label="Pinned" />
                             )}
                           </h3>
                           <span className="shrink-0 text-xs font-medium text-muted-foreground">
-                            {formatTimestamp(
-                              lastMessage?.createdAt ?? conversation.updatedAt,
-                            )}
+                            {formatTimestamp(lastMessage?.createdAt ?? conversation.updatedAt)}
                           </span>
                         </div>
                         <div className="mt-0.5 flex items-center justify-between gap-3">
                           <p
                             className={`truncate text-sm ${
-                              hasUnread
-                                ? "font-medium text-foreground"
-                                : "text-muted-foreground"
+                              hasUnread ? "font-medium text-foreground" : "text-muted-foreground"
                             }`}
                           >
                             {lastMessage?.content ||

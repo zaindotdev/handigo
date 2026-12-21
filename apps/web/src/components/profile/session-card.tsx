@@ -18,10 +18,7 @@ export function SessionCard({ email }: { email?: string }) {
           <LogOut className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <h2
-            id="session-heading"
-            className="font-heading text-xl font-semibold tracking-[-.01em]"
-          >
+          <h2 id="session-heading" className="font-heading text-xl font-semibold tracking-[-.01em]">
             Session
           </h2>
           <p className="truncate text-sm text-muted-foreground">

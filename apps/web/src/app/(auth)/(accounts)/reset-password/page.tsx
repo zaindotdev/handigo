@@ -50,16 +50,9 @@ const ResetPasswordPageContent = () => {
       >
         <div className="flex flex-col items-start gap-4">
           <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft">
-            <CircleAlert
-              className="size-6 text-primary-hover"
-              strokeWidth={1.75}
-            />
+            <CircleAlert className="size-6 text-primary-hover" strokeWidth={1.75} />
           </span>
-          <LinkButton
-            href="/forgot-password"
-            size="lg"
-            className="rounded-full"
-          >
+          <LinkButton href="/forgot-password" size="lg" className="rounded-full">
             Request a new link
           </LinkButton>
         </div>
@@ -91,8 +84,7 @@ const ResetPasswordPageContent = () => {
               validators={{
                 onBlur: ({ value }) => {
                   if (!value) return "Password is required.";
-                  if (value.length < 8)
-                    return "Password must be at least 8 characters.";
+                  if (value.length < 8) return "Password must be at least 8 characters.";
                   return undefined;
                 },
               }}
@@ -100,10 +92,7 @@ const ResetPasswordPageContent = () => {
               {(field) => {
                 const errors = field.state.meta.errors.filter(Boolean);
                 return (
-                  <Field
-                    className="gap-2"
-                    data-invalid={errors.length > 0 || undefined}
-                  >
+                  <Field className="gap-2" data-invalid={errors.length > 0 || undefined}>
                     <FieldLabel htmlFor={field.name}>New password</FieldLabel>
                     <PasswordInput
                       id={field.name}
@@ -111,16 +100,12 @@ const ResetPasswordPageContent = () => {
                       value={field.state.value}
                       autoComplete="new-password"
                       invalid={errors.length > 0}
-                      describedBy={
-                        errors.length > 0 ? `${field.name}-error` : undefined
-                      }
+                      describedBy={errors.length > 0 ? `${field.name}-error` : undefined}
                       onBlur={field.handleBlur}
                       onChange={field.handleChange}
                     />
                     {errors.length > 0 ? (
-                      <FieldError id={`${field.name}-error`}>
-                        {errors[0]}
-                      </FieldError>
+                      <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                     ) : (
                       <FieldDescription>At least 8 characters.</FieldDescription>
                     )}
@@ -144,38 +129,27 @@ const ResetPasswordPageContent = () => {
               {(field) => {
                 const errors = field.state.meta.errors.filter(Boolean);
                 return (
-                  <Field
-                    className="gap-2"
-                    data-invalid={errors.length > 0 || undefined}
-                  >
-                    <FieldLabel htmlFor={field.name}>
-                      Confirm new password
-                    </FieldLabel>
+                  <Field className="gap-2" data-invalid={errors.length > 0 || undefined}>
+                    <FieldLabel htmlFor={field.name}>Confirm new password</FieldLabel>
                     <PasswordInput
                       id={field.name}
                       name={field.name}
                       value={field.state.value}
                       autoComplete="new-password"
                       invalid={errors.length > 0}
-                      describedBy={
-                        errors.length > 0 ? `${field.name}-error` : undefined
-                      }
+                      describedBy={errors.length > 0 ? `${field.name}-error` : undefined}
                       onBlur={field.handleBlur}
                       onChange={field.handleChange}
                     />
                     {errors.length > 0 && (
-                      <FieldError id={`${field.name}-error`}>
-                        {errors[0]}
-                      </FieldError>
+                      <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                     )}
                   </Field>
                 );
               }}
             </form.Field>
 
-            <form.Subscribe
-              selector={(state) => [state.canSubmit, state.isSubmitting]}
-            >
+            <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
               {([canSubmit, isSubmitting]) => (
                 <Button
                   type="submit"

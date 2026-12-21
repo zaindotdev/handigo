@@ -56,19 +56,11 @@ router.post(
   AuthController.createAppleNativeNonce,
 );
 
-router.post(
-  "/apple/native",
-  validate(appleNativeAuthSchema),
-  AuthController.nativeAppleLogin,
-);
+router.post("/apple/native", validate(appleNativeAuthSchema), AuthController.nativeAppleLogin);
 
 router.post("/refresh", AuthController.refreshTokens);
 
-router.post(
-  "/verify-email",
-  validate(verifyEmailSchema),
-  AuthController.verifyEmail,
-);
+router.post("/verify-email", validate(verifyEmailSchema), AuthController.verifyEmail);
 
 router.post(
   "/password-reset",
@@ -102,24 +94,11 @@ router.put(
   AuthController.updateAccount,
 );
 
-router.put(
-  "/avatar",
-  authenticate,
-  upload.single("avatar"),
-  AuthController.updateAvatar,
-);
+router.put("/avatar", authenticate, upload.single("avatar"), AuthController.updateAvatar);
 
-router.post(
-  "/verify-email/resend",
-  authenticate,
-  AuthController.resendVerificationEmail,
-);
+router.post("/verify-email/resend", authenticate, AuthController.resendVerificationEmail);
 
-router.get(
-  "/account-deletion",
-  authenticate,
-  AccountDeletionController.get,
-);
+router.get("/account-deletion", authenticate, AccountDeletionController.get);
 
 router.post(
   "/account-deletion",
@@ -128,10 +107,6 @@ router.post(
   AccountDeletionController.request,
 );
 
-router.delete(
-  "/account-deletion",
-  authenticate,
-  AccountDeletionController.cancel,
-);
+router.delete("/account-deletion", authenticate, AccountDeletionController.cancel);
 
 export { router as AuthRouter };

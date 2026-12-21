@@ -6,10 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft, Loader2, Pin, Search } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSocket } from "@/context/socket-context";
-import {
-  getConversations,
-  type ConversationSummary,
-} from "@/mutations/coversations";
+import { getConversations, type ConversationSummary } from "@/mutations/coversations";
 import { GetMeQuery } from "@/mutations/auth";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { ConversationMenu } from "@/components/chat/conversation-menu";
@@ -25,13 +22,8 @@ function formatTimestamp(iso: string) {
     : date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
-function participantName(
-  conversation: ConversationSummary,
-  currentUserId: string,
-) {
-  const participant = conversation.participants.find(
-    (item) => item.userId !== currentUserId,
-  );
+function participantName(conversation: ConversationSummary, currentUserId: string) {
+  const participant = conversation.participants.find((item) => item.userId !== currentUserId);
 
   if (!participant) {
     return conversation.serviceRequest?.title ?? "Direct conversation";
@@ -39,11 +31,7 @@ function participantName(
   return `${participant.user.firstName} ${participant.user.lastName}`;
 }
 
-export default function ChatLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function ChatLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const queryClient = useQueryClient();
   const { socket } = useSocket();
@@ -91,9 +79,7 @@ export default function ChatLayout({
     () =>
       conversationsResult?.success && currentUser
         ? conversationsResult.data.data
-            .map(
-              (c) => c.participants.find((p) => p.userId !== currentUser.id)?.userId,
-            )
+            .map((c) => c.participants.find((p) => p.userId !== currentUser.id)?.userId)
             .filter((id): id is string => Boolean(id))
         : [],
     [conversationsResult, currentUser],
@@ -109,8 +95,7 @@ export default function ChatLayout({
 
       const name = participantName(conversation, currentUser.id);
       const lastMessage = conversation.messages[0];
-      const lastMessageText =
-        lastMessage?.content || lastMessage?.attachments?.[0]?.name || "";
+      const lastMessageText = lastMessage?.content || lastMessage?.attachments?.[0]?.name || "";
       const requestTitle = conversation.serviceRequest?.title ?? "";
 
       return [name, lastMessageText, requestTitle].some((value) =>
@@ -195,9 +180,7 @@ export default function ChatLayout({
             {currentUser &&
               conversations.map((conversation) => {
                 const name = participantName(conversation, currentUser.id);
-                const other = conversation.participants.find(
-                  (p) => p.userId !== currentUser.id,
-                );
+                const other = conversation.participants.find((p) => p.userId !== currentUser.id);
                 const lastMessage = conversation.messages[0];
                 const isActive = conversation.id === activeChatId;
                 const unread = conversation.unreadCount;
@@ -217,9 +200,7 @@ export default function ChatLayout({
                         <UserAvatar user={other?.user} />
                         <span
                           className={`absolute bottom-0 inset-e-0 size-3 rounded-full border-2 border-card ${
-                            isOnline(other?.userId)
-                              ? "bg-primary"
-                              : "bg-foreground/30"
+                            isOnline(other?.userId) ? "bg-primary" : "bg-foreground/30"
                           }`}
                           aria-hidden
                         />
@@ -236,24 +217,17 @@ export default function ChatLayout({
                           >
                             <span className="truncate">{name}</span>
                             {pinned && (
-                              <Pin
-                                className="size-3 shrink-0 text-primary"
-                                aria-label="Pinned"
-                              />
+                              <Pin className="size-3 shrink-0 text-primary" aria-label="Pinned" />
                             )}
                           </p>
                           <span className="shrink-0 text-xs font-medium text-muted-foreground">
-                            {formatTimestamp(
-                              lastMessage?.createdAt ?? conversation.updatedAt,
-                            )}
+                            {formatTimestamp(lastMessage?.createdAt ?? conversation.updatedAt)}
                           </span>
                         </div>
                         <div className="mt-0.5 flex items-center justify-between gap-2">
                           <p
                             className={`truncate text-sm ${
-                              hasUnread
-                                ? "font-medium text-foreground"
-                                : "text-muted-foreground"
+                              hasUnread ? "font-medium text-foreground" : "text-muted-foreground"
                             }`}
                           >
                             {lastMessage?.content ||
@@ -290,11 +264,7 @@ export default function ChatLayout({
           </div>
         </aside>
 
-        <section
-          className={`min-w-0 flex-1 flex-col ${
-            activeChatId ? "flex" : "hidden md:flex"
-          }`}
-        >
+        <section className={`min-w-0 flex-1 flex-col ${activeChatId ? "flex" : "hidden md:flex"}`}>
           {activeChatId && (
             <Link
               href="/chats"

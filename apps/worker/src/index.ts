@@ -22,10 +22,7 @@ import { createWorkerConnection, closeWorkerConnections } from "./connection";
 import { closeDomainResources, processDomainEvent } from "./domain";
 import { sendQueuedEmail } from "./email";
 import { processMaintenance } from "./maintenance";
-import {
-  closeNotificationResources,
-  processNotification,
-} from "./notification";
+import { closeNotificationResources, processNotification } from "./notification";
 
 function requireEnv(key: string): string {
   const value = process.env[key];
@@ -82,8 +79,7 @@ async function uploadToCloudinary(
 
   if (!response.ok || !payload.secure_url || !payload.public_id) {
     throw new Error(
-      payload.error?.message ||
-        `Cloudinary upload failed with status ${response.status}`,
+      payload.error?.message || `Cloudinary upload failed with status ${response.status}`,
     );
   }
 
@@ -95,14 +91,10 @@ const maintenanceQueue = new Queue<MaintenanceJobData>(MAINTENANCE_QUEUE, {
   connection: createWorkerConnection(),
 });
 const workers = [
-  new Worker<DomainEventJob>(
-    DOMAIN_QUEUE,
-    (job) => processDomainEvent(eventBus, job.data),
-    {
-      connection: createWorkerConnection(),
-      concurrency: 20,
-    },
-  ),
+  new Worker<DomainEventJob>(DOMAIN_QUEUE, (job) => processDomainEvent(eventBus, job.data), {
+    connection: createWorkerConnection(),
+    concurrency: 20,
+  }),
   new Worker<EmailJobData>(EMAIL_QUEUE, (job) => sendQueuedEmail(job.data), {
     connection: createWorkerConnection(),
     concurrency: 5,
@@ -115,10 +107,7 @@ const workers = [
   new Worker<FileUploadJobData, FileUploadResult>(
     FILE_QUEUE,
     async (job: Job<FileUploadJobData>) => {
-      const result = await uploadToCloudinary(
-        job.data.localFilePath,
-        job.data.folder,
-      );
+      const result = await uploadToCloudinary(job.data.localFilePath, job.data.folder);
       await Bun.file(job.data.localFilePath)
         .delete()
         .catch(() => undefined);
@@ -189,16 +178,9 @@ for (const worker of workers) {
       queue: worker.name,
       jobId: job?.id,
       name: job?.name,
-      error:
-        error instanceof Error
-          ? { message: error.message, stack: error.stack }
-          : error,
+      error: error instanceof Error ? { message: error.message, stack: error.stack } : error,
     });
-    if (
-      worker.name === FILE_QUEUE &&
-      job &&
-      job.attemptsMade >= (job.opts.attempts ?? 1)
-    ) {
+    if (worker.name === FILE_QUEUE && job && job.attemptsMade >= (job.opts.attempts ?? 1)) {
       const fileJob = job as Job<FileUploadJobData>;
       void Bun.file(fileJob.data.localFilePath)
         .delete()
@@ -224,7 +206,11 @@ async function shutdown(signal: string) {
   }, 30_000);
   timeout.unref();
   await Promise.all(workers.map((worker) => worker.close()));
-  await Promise.all([closeDomainResources(), closeNotificationResources(), maintenanceQueue.close()]);
+  await Promise.all([
+    closeDomainResources(),
+    closeNotificationResources(),
+    maintenanceQueue.close(),
+  ]);
   await eventBus.disconnect();
   await closeWorkerConnections();
   await prisma.$disconnect();

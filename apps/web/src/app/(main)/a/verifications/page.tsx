@@ -11,10 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "@/components/ui/data-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  getAdminVerifications,
-  reviewAdminVerification,
-} from "@/mutations/admin";
+import { getAdminVerifications, reviewAdminVerification } from "@/mutations/admin";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -33,8 +30,7 @@ const STATUS_STYLE: Record<string, string> = {
   REJECTED: "bg-danger-soft text-danger-strong",
 };
 
-const capitalize = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase();
+const capitalize = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
 
 const formatDate = (iso?: string) =>
   iso
@@ -56,13 +52,8 @@ export default function AdminVerificationsPage() {
   });
 
   const review = useMutation({
-    mutationFn: ({
-      id,
-      status,
-    }: {
-      id: string;
-      status: "APPROVED" | "REJECTED";
-    }) => reviewAdminVerification(id, status, reasons[id]?.trim() || undefined),
+    mutationFn: ({ id, status }: { id: string; status: "APPROVED" | "REJECTED" }) =>
+      reviewAdminVerification(id, status, reasons[id]?.trim() || undefined),
     onSuccess: (result) => {
       if (result.success) {
         toast.success("Verification decision saved.");
@@ -202,9 +193,7 @@ export default function AdminVerificationsPage() {
                   <Sparkles className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-heading text-lg font-semibold">
-                    No verification submissions
-                  </p>
+                  <p className="font-heading text-lg font-semibold">No verification submissions</p>
                   <p className="text-sm text-muted-foreground">
                     Choose another status to review previous decisions.
                   </p>
@@ -228,15 +217,11 @@ export default function AdminVerificationsPage() {
               {items.map((item, index) => {
                 const user = item.technician.user;
                 const initials =
-                  `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() ||
-                  "?";
+                  `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() || "?";
                 const pending = item.status === "PENDING";
                 const reason = reasons[item.id] ?? "";
-                const deciding =
-                  review.isPending && review.variables?.id === item.id;
-                const submitted = formatDate(
-                  (item as { createdAt?: string }).createdAt,
-                );
+                const deciding = review.isPending && review.variables?.id === item.id;
+                const submitted = formatDate((item as { createdAt?: string }).createdAt);
 
                 return (
                   <motion.li
@@ -262,8 +247,7 @@ export default function AdminVerificationsPage() {
                       <div className="min-w-0 flex-1">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                            STATUS_STYLE[item.status] ??
-                            "bg-foreground/5 text-foreground"
+                            STATUS_STYLE[item.status] ?? "bg-foreground/5 text-foreground"
                           }`}
                         >
                           {capitalize(item.status)}
@@ -276,18 +260,12 @@ export default function AdminVerificationsPage() {
                         </p>
                         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
-                            <Briefcase
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <Briefcase className="size-3.5 text-primary" aria-hidden />
                             {item.technician.experienceYears} years experience
                           </span>
                           {submitted && (
                             <span className="inline-flex items-center gap-1.5">
-                              <CalendarClock
-                                className="size-3.5 text-primary"
-                                aria-hidden
-                              />
+                              <CalendarClock className="size-3.5 text-primary" aria-hidden />
                               Submitted {submitted}
                             </span>
                           )}
@@ -336,9 +314,7 @@ export default function AdminVerificationsPage() {
                           <Button
                             className="h-11 px-5"
                             isDisabled={review.isPending}
-                            onPress={() =>
-                              review.mutate({ id: item.id, status: "APPROVED" })
-                            }
+                            onPress={() => review.mutate({ id: item.id, status: "APPROVED" })}
                           >
                             {deciding && review.variables?.status === "APPROVED"
                               ? "Approving…"
@@ -348,9 +324,7 @@ export default function AdminVerificationsPage() {
                             variant="destructive"
                             className="h-11 px-5"
                             isDisabled={review.isPending || !reason.trim()}
-                            onPress={() =>
-                              review.mutate({ id: item.id, status: "REJECTED" })
-                            }
+                            onPress={() => review.mutate({ id: item.id, status: "REJECTED" })}
                           >
                             {deciding && review.variables?.status === "REJECTED"
                               ? "Rejecting…"

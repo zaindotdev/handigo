@@ -1,9 +1,5 @@
 import { Router } from "express";
-import {
-  createUserAddressSchema,
-  userAddressIdSchema,
-  updateUserAddressSchema,
-} from "validations";
+import { createUserAddressSchema, userAddressIdSchema, updateUserAddressSchema } from "validations";
 import { AddressController } from "../controllers/address.controller";
 import { authenticate } from "../middlewares/authenticate";
 import { validate, validateParams } from "../middlewares/validate";
@@ -19,10 +15,6 @@ router.put(
   validate(updateUserAddressSchema),
   AddressController.update,
 );
-router.delete(
-  "/:id",
-  validateParams(userAddressIdSchema),
-  AddressController.remove,
-);
+router.delete("/:id", validateParams(userAddressIdSchema), AddressController.remove);
 
 export { router as AddressRouter };

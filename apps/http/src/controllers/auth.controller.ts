@@ -10,8 +10,7 @@ import { uploadOnCloudinary } from "../utils/cloudinary";
 const REFRESH_TOKEN_COOKIE = "refreshToken";
 const OAUTH_STATE_COOKIE = "oauthState";
 
-const useSecureCookies =
-  process.env.FRONTEND_URL?.startsWith("https://") ?? false;
+const useSecureCookies = process.env.FRONTEND_URL?.startsWith("https://") ?? false;
 
 const refreshCookieOptions = {
   httpOnly: true,
@@ -86,11 +85,7 @@ function resolveErrorStatus(error: unknown): {
 }
 
 export class AuthController {
-  public static startSocialLogin(
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ) {
+  public static startSocialLogin(req: Request, res: Response, next: NextFunction) {
     try {
       const provider = req.params.provider as string;
       if (!isSocialProviderConfigured(provider)) {
@@ -116,11 +111,7 @@ export class AuthController {
     }
   }
 
-  public static socialLoginCallback(
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ) {
+  public static socialLoginCallback(req: Request, res: Response, next: NextFunction) {
     const fail = (error: unknown, code = "failed") => {
       logger.error("Error completing social login", { error });
       res.clearCookie(OAUTH_STATE_COOKIE, {
@@ -138,9 +129,7 @@ export class AuthController {
             req.cookies?.[OAUTH_STATE_COOKIE],
           ) === "mobile"
         ) {
-          errorUrl = new URL(
-            `${process.env.MOBILE_APP_SCHEME || "handigo"}://oauth/callback`,
-          );
+          errorUrl = new URL(`${process.env.MOBILE_APP_SCHEME || "handigo"}://oauth/callback`);
         }
       } catch {
         // Invalid state is intentionally returned to the web login page.
@@ -167,10 +156,7 @@ export class AuthController {
     if (typeof responseError === "string") {
       return fail(new Error(responseError), "cancelled");
     }
-    if (
-      !isSocialProviderConfigured(provider) ||
-      typeof responseState !== "string"
-    ) {
+    if (!isSocialProviderConfigured(provider) || typeof responseState !== "string") {
       return fail(new Error("Invalid social login response"));
     }
 
@@ -194,9 +180,7 @@ export class AuthController {
             });
             const callbackUrl =
               result.client === "mobile"
-                ? new URL(
-                    `${process.env.MOBILE_APP_SCHEME || "handigo"}://oauth/callback`,
-                  )
+                ? new URL(`${process.env.MOBILE_APP_SCHEME || "handigo"}://oauth/callback`)
                 : frontendAuthUrl("/oauth/callback");
             callbackUrl.searchParams.set("code", result.loginCode);
             if (result.redirect) {
@@ -212,11 +196,7 @@ export class AuthController {
   public static async exchangeSocialLogin(req: Request, res: Response) {
     try {
       const { tokens, user } = await AuthService.exchangeSocialLogin(req.body);
-      res.cookie(
-        REFRESH_TOKEN_COOKIE,
-        tokens.refreshToken,
-        refreshCookieOptions,
-      );
+      res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, refreshCookieOptions);
       return ApiResponse.success(
         res,
         {
@@ -248,14 +228,8 @@ export class AuthController {
 
   public static async nativeAppleLogin(req: Request, res: Response) {
     try {
-      const { tokens, user } = await AuthService.authenticateNativeApple(
-        req.body,
-      );
-      res.cookie(
-        REFRESH_TOKEN_COOKIE,
-        tokens.refreshToken,
-        refreshCookieOptions,
-      );
+      const { tokens, user } = await AuthService.authenticateNativeApple(req.body);
+      res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, refreshCookieOptions);
       return ApiResponse.success(res, {
         user,
         accessToken: tokens.accessToken,
@@ -271,11 +245,7 @@ export class AuthController {
   public static async register(req: Request, res: Response) {
     try {
       const { tokens, user } = await AuthService.register(req.body);
-      res.cookie(
-        REFRESH_TOKEN_COOKIE,
-        tokens.refreshToken,
-        refreshCookieOptions,
-      );
+      res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, refreshCookieOptions);
       return ApiResponse.success(
         res,
         {
@@ -290,24 +260,14 @@ export class AuthController {
     } catch (error) {
       logger.error("Error in register controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Registration Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Registration Failed", error);
     }
   }
 
   public static async login(req: Request, res: Response) {
     try {
       const { tokens, user } = await AuthService.login(req.body);
-      res.cookie(
-        REFRESH_TOKEN_COOKIE,
-        tokens.refreshToken,
-        refreshCookieOptions,
-      );
+      res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, refreshCookieOptions);
       return ApiResponse.success(
         res,
         {
@@ -330,26 +290,14 @@ export class AuthController {
   public static async refreshTokens(req: Request, res: Response) {
     try {
       const mobileRefreshToken =
-        req.get("x-client-platform") === "mobile"
-          ? req.body?.refreshToken
-          : undefined;
-      const refreshToken =
-        mobileRefreshToken ?? req.cookies?.[REFRESH_TOKEN_COOKIE];
+        req.get("x-client-platform") === "mobile" ? req.body?.refreshToken : undefined;
+      const refreshToken = mobileRefreshToken ?? req.cookies?.[REFRESH_TOKEN_COOKIE];
       if (!refreshToken) {
-        return ApiResponse.error(
-          res,
-          "Refresh token missing",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "Refresh token missing", 401, "Unauthorized");
       }
 
       const tokens = await AuthService.refreshTokens(refreshToken);
-      res.cookie(
-        REFRESH_TOKEN_COOKIE,
-        tokens.refreshToken,
-        refreshCookieOptions,
-      );
+      res.cookie(REFRESH_TOKEN_COOKIE, tokens.refreshToken, refreshCookieOptions);
       return ApiResponse.success(
         res,
         {
@@ -361,13 +309,7 @@ export class AuthController {
     } catch (error) {
       logger.error("Error in refreshTokens controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Token Refresh Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Token Refresh Failed", error);
     }
   }
 
@@ -375,29 +317,14 @@ export class AuthController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
       await AuthService.changePassword(userId, req.body);
-      return ApiResponse.success(
-        res,
-        { message: "Password changed successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Password changed successfully" }, 200);
     } catch (error) {
       logger.error("Error in changePassword controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Password Change Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Password Change Failed", error);
     }
   }
 
@@ -405,25 +332,14 @@ export class AuthController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
       const result = await AuthService.updateAccount(userId, req.body);
       return ApiResponse.success(res, result, 200);
     } catch (error) {
       logger.error("Error in updateAccount controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Account Update Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Account Update Failed", error);
     }
   }
 
@@ -431,41 +347,21 @@ export class AuthController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
       const file = req.file;
       if (!file) {
-        return ApiResponse.error(
-          res,
-          "Choose an avatar image",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Choose an avatar image", 400, "Bad Request");
       }
       if (!file.mimetype.startsWith("image/")) {
         await Bun.file(file.path)
           .delete()
           .catch(() => undefined);
-        return ApiResponse.error(
-          res,
-          "Avatar must be an image",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Avatar must be an image", 400, "Bad Request");
       }
       const uploaded = await uploadOnCloudinary(file.path, "handigo/avatars");
       if (!uploaded) {
-        return ApiResponse.error(
-          res,
-          "Avatar upload failed",
-          500,
-          "Upload Failed",
-        );
+        return ApiResponse.error(res, "Avatar upload failed", 500, "Upload Failed");
       }
       const user = await AuthService.updateAvatar(userId, uploaded.secure_url);
       return ApiResponse.success(res, user);
@@ -480,45 +376,27 @@ export class AuthController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
       const result = await AuthService.getMe(userId);
       return ApiResponse.success(res, result, 200);
     } catch (error) {
       logger.error("Error in getMe controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Fetch User Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Fetch User Failed", error);
     }
   }
 
   public static async logout(req: Request, res: Response) {
     try {
       const mobileRefreshToken =
-        req.get("x-client-platform") === "mobile"
-          ? req.body?.refreshToken
-          : undefined;
-      const refreshToken =
-        mobileRefreshToken ?? req.cookies?.[REFRESH_TOKEN_COOKIE];
+        req.get("x-client-platform") === "mobile" ? req.body?.refreshToken : undefined;
+      const refreshToken = mobileRefreshToken ?? req.cookies?.[REFRESH_TOKEN_COOKIE];
       if (refreshToken) {
         await AuthService.logout(refreshToken);
       }
       res.clearCookie(REFRESH_TOKEN_COOKIE, { path: "/" });
-      return ApiResponse.success(
-        res,
-        { message: "Logged out successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Logged out successfully" }, 200);
     } catch (error) {
       logger.error("Error in logout controller:", { error });
       const { status, message } = resolveErrorStatus(error);
@@ -529,22 +407,13 @@ export class AuthController {
   public static async verifyEmail(req: Request, res: Response) {
     try {
       await AuthService.verifyEmail(req.body);
-      return ApiResponse.success(
-        res,
-        { message: "Email verified successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Email verified successfully" }, 200);
     } catch (error) {
-      if (isExpectedAuthFailure(error)) logger.warn("Email verification request rejected", { error });
+      if (isExpectedAuthFailure(error))
+        logger.warn("Email verification request rejected", { error });
       else logger.error("Error in verifyEmail controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Email Verification Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Email Verification Failed", error);
     }
   }
 
@@ -552,29 +421,14 @@ export class AuthController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
       await AuthService.resendVerificationEmail(userId);
-      return ApiResponse.success(
-        res,
-        { message: "Verification email sent" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Verification email sent" }, 200);
     } catch (error) {
       logger.error("Error in resendVerificationEmail controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Resend Verification Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Resend Verification Failed", error);
     }
   }
 
@@ -584,8 +438,7 @@ export class AuthController {
       return ApiResponse.success(
         res,
         {
-          message:
-            "If an account exists for this email, a reset link has been sent.",
+          message: "If an account exists for this email, a reset link has been sent.",
         },
         200,
       );
@@ -593,35 +446,20 @@ export class AuthController {
       if (isExpectedAuthFailure(error)) logger.warn("Password reset request rejected", { error });
       else logger.error("Error in requestPasswordReset controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Password Reset Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Password Reset Failed", error);
     }
   }
 
   public static async confirmPasswordReset(req: Request, res: Response) {
     try {
       await AuthService.confirmPasswordReset(req.body);
-      return ApiResponse.success(
-        res,
-        { message: "Password reset successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Password reset successfully" }, 200);
     } catch (error) {
-      if (isExpectedAuthFailure(error)) logger.warn("Password reset confirmation rejected", { error });
+      if (isExpectedAuthFailure(error))
+        logger.warn("Password reset confirmation rejected", { error });
       else logger.error("Error in confirmPasswordReset controller:", { error });
       const { status, message } = resolveErrorStatus(error);
-      return ApiResponse.error(
-        res,
-        message,
-        status,
-        "Password Reset Failed",
-        error,
-      );
+      return ApiResponse.error(res, message, status, "Password Reset Failed", error);
     }
   }
 }

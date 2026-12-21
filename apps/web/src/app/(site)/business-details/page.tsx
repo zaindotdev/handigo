@@ -11,14 +11,10 @@ import {
 export const metadata: Metadata = { title: "Business Detail" };
 
 export default function BusinessDetailsPage() {
-  const legalName =
-    process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME || "Handigo (trading name)";
-  const registration =
-    process.env.NEXT_PUBLIC_BUSINESS_REGISTRATION_NUMBER || "Not yet published";
-  const address =
-    process.env.NEXT_PUBLIC_BUSINESS_REGISTERED_ADDRESS || "Not yet published";
-  const incomplete =
-    registration === "Not yet published" || address === "Not yet published";
+  const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME || "Handigo (trading name)";
+  const registration = process.env.NEXT_PUBLIC_BUSINESS_REGISTRATION_NUMBER || "Not yet published";
+  const address = process.env.NEXT_PUBLIC_BUSINESS_REGISTERED_ADDRESS || "Not yet published";
+  const incomplete = registration === "Not yet published" || address === "Not yet published";
 
   return (
     <>
@@ -41,9 +37,9 @@ export default function BusinessDetailsPage() {
         {incomplete && (
           <LegalSection title="Release status">
             <p>
-              The operator must configure the legal entity registration number
-              and registered address before commercial release. Handigo does
-              not invent or infer legal identity information.
+              The operator must configure the legal entity registration number and registered
+              address before commercial release. Handigo does not invent or infer legal identity
+              information.
             </p>
           </LegalSection>
         )}

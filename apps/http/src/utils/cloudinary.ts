@@ -1,10 +1,7 @@
 import { enqueueFileUpload } from "@handigo/jobs/client";
 import { appLogger as logger } from "logger";
 
-const uploadOnCloudinary = async (
-  localFilePath: string,
-  folder = "handigo/uploads",
-) => {
+const uploadOnCloudinary = async (localFilePath: string, folder = "handigo/uploads") => {
   if (!localFilePath) return null;
 
   try {
@@ -13,12 +10,11 @@ const uploadOnCloudinary = async (
   } catch (error) {
     logger.error("Queued Cloudinary upload failed", {
       file: localFilePath,
-      error:
-        error instanceof Error
-          ? { message: error.message, stack: error.stack }
-          : error,
+      error: error instanceof Error ? { message: error.message, stack: error.stack } : error,
     });
-    await Bun.file(localFilePath).delete().catch(() => undefined);
+    await Bun.file(localFilePath)
+      .delete()
+      .catch(() => undefined);
     return null;
   }
 };

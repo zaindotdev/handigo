@@ -3,7 +3,7 @@ import {
   JetBrains_Mono,
   Noto_Nastaliq_Urdu,
   Plus_Jakarta_Sans,
-  Bricolage_Grotesque
+  Bricolage_Grotesque,
 } from "next/font/google";
 
 export const heading = Plus_Jakarta_Sans({

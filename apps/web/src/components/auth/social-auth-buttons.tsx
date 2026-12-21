@@ -12,8 +12,7 @@ interface SocialAuthButtonsProps {
   ageConfirmed?: boolean;
 }
 
-const PUBLIC_API_URL =
-  process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:8000/api/v1";
+const PUBLIC_API_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:8000/api/v1";
 
 function socialAuthUrl(
   provider: "apple" | "google" | "facebook",
@@ -42,9 +41,7 @@ export function SocialAuthButtons({
   termsAccepted = true,
   ageConfirmed = true,
 }: SocialAuthButtonsProps) {
-  const handleClick: NonNullable<
-    ComponentProps<typeof LinkButton>["onClick"]
-  > = (event) => {
+  const handleClick: NonNullable<ComponentProps<typeof LinkButton>["onClick"]> = (event) => {
     if (intent !== "register" || (termsAccepted && ageConfirmed)) return;
 
     event.preventDefault();
@@ -59,9 +56,7 @@ export function SocialAuthButtons({
         closeButton: false,
       },
     );
-    const checkbox = document.getElementById(
-      termsAccepted ? "ageConfirmed" : "acceptTerms",
-    );
+    const checkbox = document.getElementById(termsAccepted ? "ageConfirmed" : "acceptTerms");
     checkbox?.scrollIntoView({ behavior: "smooth", block: "center" });
     checkbox?.focus();
   };
@@ -69,14 +64,7 @@ export function SocialAuthButtons({
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       <LinkButton
-        href={socialAuthUrl(
-          "apple",
-          intent,
-          role,
-          redirect,
-          termsAccepted,
-          ageConfirmed,
-        )}
+        href={socialAuthUrl("apple", intent, role, redirect, termsAccepted, ageConfirmed)}
         variant="secondary"
         onClick={handleClick}
       >
@@ -88,14 +76,7 @@ export function SocialAuthButtons({
         Apple
       </LinkButton>
       <LinkButton
-        href={socialAuthUrl(
-          "google",
-          intent,
-          role,
-          redirect,
-          termsAccepted,
-          ageConfirmed,
-        )}
+        href={socialAuthUrl("google", intent, role, redirect, termsAccepted, ageConfirmed)}
         variant="outline"
         onClick={handleClick}
       >
@@ -107,21 +88,11 @@ export function SocialAuthButtons({
         Google
       </LinkButton>
       <LinkButton
-        href={socialAuthUrl(
-          "facebook",
-          intent,
-          role,
-          redirect,
-          termsAccepted,
-          ageConfirmed,
-        )}
+        href={socialAuthUrl("facebook", intent, role, redirect, termsAccepted, ageConfirmed)}
         variant="outline"
         onClick={handleClick}
       >
-        <span
-          aria-hidden="true"
-          className="text-sm normal-case text-info-strong"
-        >
+        <span aria-hidden="true" className="text-sm normal-case text-info-strong">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
             <path d="M240 363.3L240 576L356 576L356 363.3L442.5 363.3L460.5 265.5L356 265.5L356 230.9C356 179.2 376.3 159.4 428.7 159.4C445 159.4 458.1 159.8 465.7 160.6L465.7 71.9C451.4 68 416.4 64 396.2 64C289.3 64 240 114.5 240 223.4L240 265.5L174 265.5L174 363.3L240 363.3z" />
           </svg>

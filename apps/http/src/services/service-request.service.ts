@@ -11,11 +11,7 @@ import {
 import { isNotFoundError } from "../utils/errors/prisma";
 import { enqueueDomainEvent } from "@handigo/jobs/client";
 import { ContractService } from "./contract.service";
-import {
-  cached,
-  hashCacheParams,
-  roundedCoordinate,
-} from "./cache/cache.service";
+import { cached, hashCacheParams, roundedCoordinate } from "./cache/cache.service";
 
 export interface RequestActor {
   id: string;
@@ -54,17 +50,18 @@ const BID_TECHNICIAN_SELECT = {
 } satisfies Prisma.TechnicianProfileSelect;
 
 export class ServiceRequestService {
-  private static async resolveCustomerProfileId(
-    userId: string,
-  ): Promise<string> {
+  private static async resolveCustomerProfileId(userId: string): Promise<string> {
     const profile = await prisma.customerProfile.findUnique({
       where: { userId },
       select: {
-        id: true, user: {
+        id: true,
+        user: {
           select: {
-            firstName: true, lastName: true, avatarUrl: true
-          }
-        }
+            firstName: true,
+            lastName: true,
+            avatarUrl: true,
+          },
+        },
       },
     });
 
@@ -75,15 +72,14 @@ export class ServiceRequestService {
     return profile.id;
   }
 
-  public static async resolveTechnicianProfileId(
-    userId: string,
-  ): Promise<string> {
+  public static async resolveTechnicianProfileId(userId: string): Promise<string> {
     const profile = await prisma.technicianProfile.findUnique({
       where: { userId },
       select: {
-        id: true, user: {
-          select: { firstName: true, lastName: true, avatarUrl: true }
-        }
+        id: true,
+        user: {
+          select: { firstName: true, lastName: true, avatarUrl: true },
+        },
       },
     });
 
@@ -94,9 +90,7 @@ export class ServiceRequestService {
     return profile.id;
   }
 
-  public static async resolveServiceCategoryId(
-    serviceId: string,
-  ): Promise<string> {
+  public static async resolveServiceCategoryId(serviceId: string): Promise<string> {
     const serviceCategory = await prisma.serviceCategory.findUnique({
       where: { id: serviceId },
       select: { id: true },
@@ -152,10 +146,7 @@ export class ServiceRequestService {
 
       return serviceRequest;
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2003"
-      ) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") {
         throw new Error("Invalid service category");
       }
       logger.error("Error creating service request", {
@@ -212,13 +203,9 @@ export class ServiceRequestService {
       }
 
       const isOwner = serviceRequest.customer.userId === requester.id;
-      const isAssignedTechnician =
-        serviceRequest.technician?.userId === requester.id;
+      const isAssignedTechnician = serviceRequest.technician?.userId === requester.id;
       let isOpenForBrowsing = false;
-      if (
-        requester.role === "TECHNICIAN" &&
-        serviceRequest.status === "PENDING"
-      ) {
+      if (requester.role === "TECHNICIAN" && serviceRequest.status === "PENDING") {
         const technician = await prisma.technicianProfile.findUnique({
           where: { userId: requester.id },
           select: {
@@ -232,37 +219,28 @@ export class ServiceRequestService {
         isOpenForBrowsing = Boolean(
           technician &&
           (technician.serviceCategories.length > 0 ||
-            serviceRequest.bids.some(
-              (bid) => bid.technicianId === technician.id,
-            )),
+            serviceRequest.bids.some((bid) => bid.technicianId === technician.id)),
         );
       }
       const isAdmin = requester.role === "ADMIN";
 
       if (!isOwner && !isAssignedTechnician && !isOpenForBrowsing && !isAdmin) {
-        throw new Error(
-          "You do not have permission to view this service request",
-        );
+        throw new Error("You do not have permission to view this service request");
       }
 
       // Backfill jobs accepted before contract creation was introduced.
       if (
         !serviceRequest.contract &&
-        (serviceRequest.status === "IN_PROGRESS" ||
-          serviceRequest.status === "COMPLETED")
+        (serviceRequest.status === "IN_PROGRESS" || serviceRequest.status === "COMPLETED")
       ) {
-        serviceRequest.contract = await ContractService.ensureForExistingJob(
-          serviceRequest.id,
-        );
+        serviceRequest.contract = await ContractService.ensureForExistingJob(serviceRequest.id);
       }
       // The owner and admins see every bid. A technician only sees their own,
       // so bidders can't see each other's details.
       const visibleBids =
         isOwner || isAdmin
           ? serviceRequest.bids
-          : serviceRequest.bids.filter(
-              (bid) => bid.technician.userId === requester.id,
-            );
+          : serviceRequest.bids.filter((bid) => bid.technician.userId === requester.id);
 
       const { addresses, ...customerUser } = serviceRequest.customer.user;
       return {
@@ -298,15 +276,11 @@ export class ServiceRequestService {
       }
 
       if (existing.customerId !== customerProfileId) {
-        throw new Error(
-          "You do not have permission to update this service request",
-        );
+        throw new Error("You do not have permission to update this service request");
       }
 
       if (existing.status !== MUTABLE_STATUS) {
-        throw new Error(
-          "Service request can only be edited while it is pending",
-        );
+        throw new Error("Service request can only be edited while it is pending");
       }
 
       let serviceRequest = existing;
@@ -350,10 +324,7 @@ export class ServiceRequestService {
       if (isNotFoundError(error)) {
         throw new Error("Service request not found");
       }
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2003"
-      ) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") {
         throw new Error("Invalid service category");
       }
       logger.error("Error updating service request", { id, error });
@@ -361,10 +332,7 @@ export class ServiceRequestService {
     }
   }
 
-  public static async deleteServiceRequest(
-    id: string,
-    customerProfileId: string,
-  ): Promise<void> {
+  public static async deleteServiceRequest(id: string, customerProfileId: string): Promise<void> {
     try {
       const existing = await prisma.serviceRequest.findUnique({
         where: { id },
@@ -380,15 +348,11 @@ export class ServiceRequestService {
       }
 
       if (existing.customerId !== customerProfileId) {
-        throw new Error(
-          "You do not have permission to delete this service request",
-        );
+        throw new Error("You do not have permission to delete this service request");
       }
 
       if (existing.status !== MUTABLE_STATUS) {
-        throw new Error(
-          "Service request can only be deleted while it is pending",
-        );
+        throw new Error("Service request can only be deleted while it is pending");
       }
 
       await prisma.serviceRequest.delete({ where: { id } });
@@ -425,9 +389,7 @@ export class ServiceRequestService {
         where.customerId = await this.resolveCustomerProfileId(requester.id);
         if (status) where.status = status;
       } else if (requester.role === "TECHNICIAN") {
-        const technicianId = await this.resolveTechnicianProfileId(
-          requester.id,
-        );
+        const technicianId = await this.resolveTechnicianProfileId(requester.id);
         where.OR = [{ technicianId }, { bids: { some: { technicianId } } }];
         if (status) where.status = status;
       } else if (status) {
@@ -499,34 +461,20 @@ export class ServiceRequestService {
     query: typeof nearbyServiceRequestSchema._output,
   ): Promise<Array<ServiceRequest & { distanceMeters: number }>> {
     try {
-      const {
-        latitude,
-        longitude,
-        radiusKm,
-        page,
-        limit,
-        serviceCategoryId,
-        urgencyLevel,
-      } = query;
+      const { latitude, longitude, radiusKm, page, limit, serviceCategoryId, urgencyLevel } = query;
       const radiusMeters = radiusKm * 1000;
       const skip = (page - 1) * limit;
       const technician = await prisma.technicianProfile.findUnique({
         where: { userId },
         select: { serviceCategories: { select: { id: true } } },
       });
-      const allowedCategoryIds =
-        technician?.serviceCategories.map(({ id }) => id) ?? [];
+      const allowedCategoryIds = technician?.serviceCategories.map(({ id }) => id) ?? [];
       if (allowedCategoryIds.length === 0) return [];
-      if (
-        serviceCategoryId &&
-        !allowedCategoryIds.includes(serviceCategoryId)
-      ) {
+      if (serviceCategoryId && !allowedCategoryIds.includes(serviceCategoryId)) {
         return [];
       }
 
-      const results = await prisma.$queryRaw<
-        Array<ServiceRequest & { distancemeters: number }>
-      >`
+      const results = await prisma.$queryRaw<Array<ServiceRequest & { distancemeters: number }>>`
         SELECT
           sr.id, sr."customerId", sr."technicianId", sr."serviceCategoryId",
           sr.title, sr.description, sr.budget, sr."urgencyLevel", sr.status,

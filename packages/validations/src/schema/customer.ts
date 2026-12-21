@@ -16,17 +16,10 @@ export const updateCustomerProfileSchema = z
     address: addressSchema.partial().optional(),
     location: coordinatesSchema.optional(),
   })
-  .refine(
-    (data) => Object.keys(data).length > 0,
-    {
-      message: "At least one field must be provided to update",
-    },
-  );
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided to update",
+  });
 
-export type CreateCustomerProfileInput = z.infer<
-  typeof createCustomerProfileSchema
->;
+export type CreateCustomerProfileInput = z.infer<typeof createCustomerProfileSchema>;
 
-export type UpdateCustomerProfileInput = z.infer<
-  typeof updateCustomerProfileSchema
->;
+export type UpdateCustomerProfileInput = z.infer<typeof updateCustomerProfileSchema>;

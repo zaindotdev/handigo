@@ -46,13 +46,11 @@ const format = winston.format.combine(
         winston.format.colorize({ all: true }),
         winston.format.printf((info) => {
           const { timestamp, level, message, ...meta } = info;
-          const metaStr = Object.keys(meta).length
-            ? `\n${JSON.stringify(meta, null, 2)}`
-            : "";
+          const metaStr = Object.keys(meta).length ? `\n${JSON.stringify(meta, null, 2)}` : "";
           return `[${timestamp}] [${level}]: ${message}${metaStr}`;
         }),
       )
-    : winston.format.json()
+    : winston.format.json(),
 );
 
 // 4. Create Winston Instance
@@ -60,22 +58,17 @@ export const appLogger = winston.createLogger({
   level: isDevelopment ? "debug" : "info",
   levels,
   format,
-  transports: [
-    new winston.transports.Console()
-  ],
+  transports: [new winston.transports.Console()],
   // Prevent application crash on uncaught runtime errors
-  exitOnError: false, 
+  exitOnError: false,
 });
 
 // 5. Create Production Morgan HTTP Middleware
-export const httpLogger = morgan(
-  isDevelopment ? "dev" : "combined", 
-  {
-    stream: {
-      // Directs Morgan text into Winston's HTTP level log channel
-      write: (message) => appLogger.http(message.trim()),
-    },
-    // Only logs after the request finishes to capture status codes and response time
-    immediate: false, 
-  }
-);
+export const httpLogger = morgan(isDevelopment ? "dev" : "combined", {
+  stream: {
+    // Directs Morgan text into Winston's HTTP level log channel
+    write: (message) => appLogger.http(message.trim()),
+  },
+  // Only logs after the request finishes to capture status codes and response time
+  immediate: false,
+});

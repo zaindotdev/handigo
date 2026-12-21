@@ -59,16 +59,12 @@ export function showNotificationToast({
         </motion.span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">
-            {label}
-          </p>
+          <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">{label}</p>
           <p className="mt-0.5 truncate font-heading text-base font-semibold leading-snug tracking-[-.01em] text-foreground">
             {title}
           </p>
           {body && (
-            <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-muted-foreground">
-              {body}
-            </p>
+            <p className="mt-0.5 line-clamp-2 text-sm leading-5 text-muted-foreground">{body}</p>
           )}
         </div>
 

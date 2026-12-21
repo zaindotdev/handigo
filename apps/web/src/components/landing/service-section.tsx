@@ -130,12 +130,8 @@ function StackCard({
           </span>
 
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <h3 className="font-heading text-4xl font-semibold text-white">
-              {service.name}
-            </h3>
-            <p className="mt-2 max-w-sm text-base leading-6 text-white/75">
-              {service.desc}
-            </p>
+            <h3 className="font-heading text-4xl font-semibold text-white">{service.name}</h3>
+            <p className="mt-2 max-w-sm text-base leading-6 text-white/75">{service.desc}</p>
           </div>
         </Link>
       </motion.div>
@@ -176,12 +172,7 @@ function BentoServices() {
   return (
     <ul className="mx-auto mt-8 hidden auto-rows-72 grid-cols-2 gap-4 px-6 md:grid lg:auto-rows-60 lg:grid-cols-4 lg:gap-5 lg:px-8">
       {SERVICES.map((service, index) => (
-        <Reveal
-          as="li"
-          key={service.name}
-          delay={(index % 3) * 0.08}
-          className={service.span}
-        >
+        <Reveal as="li" key={service.name} delay={(index % 3) * 0.08} className={service.span}>
           <Lift className="h-full">
             <Link
               href={href(service)}
@@ -248,9 +239,7 @@ export function ServicesSection() {
         className="w-full overflow-x-clip bg-brand-paper pb-20 pt-0 [overflow-anchor:none] sm:pb-28"
       >
         <div className="px-3 sm:px-4">
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            Services
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Services</p>
           <div className="mt-3 flex flex-col gap-4 2xl:flex-row 2xl:items-end 2xl:gap-10">
             <motion.h2
               id="services-heading"
@@ -260,10 +249,7 @@ export function ServicesSection() {
               viewport={{ once: true, amount: 0.4 }}
             >
               {WORDS.map((word, index) => (
-                <span
-                  key={word.text}
-                  className="inline-block overflow-hidden pb-[.08em]"
-                >
+                <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                   <motion.span
                     className={`inline-block ${word.color}`}
                     variants={{

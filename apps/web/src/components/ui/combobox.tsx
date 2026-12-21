@@ -28,9 +28,7 @@ export function ComboBoxField({
     <ComboBox
       defaultItems={options}
       selectedKey={selectedKey}
-      onSelectionChange={(key) =>
-        onSelectionChange?.(key == null ? null : String(key))
-      }
+      onSelectionChange={(key) => onSelectionChange?.(key == null ? null : String(key))}
       isDisabled={isDisabled}
       className="space-y-2"
     >
@@ -62,9 +60,7 @@ export function ComboBoxField({
               {({ isSelected }) => (
                 <>
                   <span>{option.label}</span>
-                  {isSelected && (
-                    <Check aria-hidden="true" className="size-4" />
-                  )}
+                  {isSelected && <Check aria-hidden="true" className="size-4" />}
                 </>
               )}
             </ListBoxItem>

@@ -1,7 +1,4 @@
-import {
-  ServiceRequestService,
-  type RequestActor,
-} from "../services/service-request.service";
+import { ServiceRequestService, type RequestActor } from "../services/service-request.service";
 import { prisma } from "@handigo/db";
 import type { Request, Response } from "express";
 import { ZodError } from "zod";
@@ -73,26 +70,20 @@ export class ServiceRequestController {
       const files = (req.files as Express.Multer.File[] | undefined) ?? [];
       const uploadedImages = await Promise.all(
         files.map(async (file) => {
-          const result = await uploadOnCloudinary(
-            file.path,
-            "handigo/service-requests",
-          );
+          const result = await uploadOnCloudinary(file.path, "handigo/service-requests");
           if (!result) {
             throw new Error("Service request image upload failed");
           }
           return result.secure_url;
         }),
       );
-      const serviceRequest = await ServiceRequestService.createServiceRequest(
-        customerProfileId,
-        {
-          ...req.body,
-          imageUrls: [
-            ...(Array.isArray(req.body.imageUrls) ? req.body.imageUrls : []),
-            ...uploadedImages,
-          ],
-        },
-      );
+      const serviceRequest = await ServiceRequestService.createServiceRequest(customerProfileId, {
+        ...req.body,
+        imageUrls: [
+          ...(Array.isArray(req.body.imageUrls) ? req.body.imageUrls : []),
+          ...uploadedImages,
+        ],
+      });
 
       ApiResponse.success(res, serviceRequest, 201);
     } catch (error) {
@@ -134,16 +125,9 @@ export class ServiceRequestController {
       }
 
       const customerProfileId = await resolveCustomerProfileId(userId);
-      await ServiceRequestService.deleteServiceRequest(
-        req.params.id as string,
-        customerProfileId,
-      );
+      await ServiceRequestService.deleteServiceRequest(req.params.id as string, customerProfileId);
 
-      ApiResponse.success(
-        res,
-        { message: "Service request deleted successfully" },
-        200,
-      );
+      ApiResponse.success(res, { message: "Service request deleted successfully" }, 200);
     } catch (error) {
       logger.error("Error deleting service request", { error });
       const { status, message } = resolveErrorStatus(error);

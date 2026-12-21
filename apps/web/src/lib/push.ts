@@ -1,18 +1,11 @@
-import {
-  registerPushToken,
-  unregisterPushToken,
-} from "@/mutations/notifications";
+import { registerPushToken, unregisterPushToken } from "@/mutations/notifications";
 
 const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const DEVICE_KEY = "handigo:web-device-id";
 const TOKEN_KEY = "handigo:web-push-token";
 
 export type WebPushResult =
-  | "registered"
-  | "unsupported"
-  | "not-configured"
-  | "no-permission"
-  | "failed";
+  "registered" | "unsupported" | "not-configured" | "no-permission" | "failed";
 
 export function isPushSupported() {
   return (
@@ -36,9 +29,7 @@ export function toWebUrl(url?: string) {
   }
 
   // Messages open the shared chat page
-  const message = path.match(
-    /^\/(?:c|t|customer|technician)\/messages\/([^/?#]+)/,
-  );
+  const message = path.match(/^\/(?:c|t|customer|technician)\/messages\/([^/?#]+)/);
   if (message) return `/chats/m/${message[1]}`;
 
   // Technician job pages are /t/service-requests/:id on the web
@@ -75,9 +66,7 @@ function getDeviceId() {
   }
 }
 
-export async function registerWebPush(
-  role: "CUSTOMER" | "TECHNICIAN",
-): Promise<WebPushResult> {
+export async function registerWebPush(role: "CUSTOMER" | "TECHNICIAN"): Promise<WebPushResult> {
   if (!isPushSupported()) return "unsupported";
   if (!VAPID_PUBLIC_KEY) return "not-configured";
   if (Notification.permission !== "granted") return "no-permission";

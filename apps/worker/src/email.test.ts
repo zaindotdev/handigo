@@ -23,8 +23,6 @@ describe("queued email rendering", () => {
     });
 
     expect(result.subject).toBe("Verify your email");
-    expect(result.html).toContain(
-      "https://handigo.test/verify?token=abc&amp;role=user",
-    );
+    expect(result.html).toContain("https://handigo.test/verify?token=abc&amp;role=user");
   });
 });

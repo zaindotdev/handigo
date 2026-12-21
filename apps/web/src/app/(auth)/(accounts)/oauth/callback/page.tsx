@@ -50,11 +50,7 @@ function CallbackShell({ error }: { error: string | null }) {
             <div className="relative">
               <span className="flex size-14 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
                 {error ? (
-                  <CircleAlert
-                    className="size-7"
-                    strokeWidth={1.75}
-                    aria-hidden
-                  />
+                  <CircleAlert className="size-7" strokeWidth={1.75} aria-hidden />
                 ) : (
                   <Loader2
                     className="size-7 animate-spin motion-reduce:animate-none"
@@ -67,19 +63,11 @@ function CallbackShell({ error }: { error: string | null }) {
               {error ? (
                 <>
                   <h1 className="mt-6 text-balance font-display text-4xl font-extrabold leading-[.95] tracking-[-.04em] sm:text-5xl">
-                    Couldn&apos;t{" "}
-                    <span className="text-brand-lime">log you in.</span>
+                    Couldn&apos;t <span className="text-brand-lime">log you in.</span>
                   </h1>
-                  <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">
-                    {error}
-                  </p>
+                  <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">{error}</p>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <LinkButton
-                      href="/login"
-                      variant="on-dark"
-                      size="lg"
-                      className="rounded-full"
-                    >
+                    <LinkButton href="/login" variant="on-dark" size="lg" className="rounded-full">
                       Return to login
                     </LinkButton>
                     <Link
@@ -129,17 +117,12 @@ function SocialCallbackContent() {
         return;
       }
       if (!result.data.user.hadOnboarded) {
-        toast.success(
-          "Social sign-up completed. Finish setting up your profile.",
-        );
-        router.replace(
-          `/onboarding?role=${encodeURIComponent(result.data.user.role)}`,
-        );
+        toast.success("Social sign-up completed. Finish setting up your profile.");
+        router.replace(`/onboarding?role=${encodeURIComponent(result.data.user.role)}`);
         return;
       }
       const target =
-        isSafeRedirect(redirect) &&
-        isAllowedRouteForRole(redirect, result.data.user.role)
+        isSafeRedirect(redirect) && isAllowedRouteForRole(redirect, result.data.user.role)
           ? redirect
           : homeForRole(result.data.user.role);
       toast.success("Welcome back.");

@@ -30,9 +30,7 @@ export function PageHero({
         aria-labelledby="page-heading"
         className="w-full overflow-hidden bg-brand-paper px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-36 lg:px-8"
       >
-        <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-          {eyebrow}
-        </p>
+        <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">{eyebrow}</p>
         <Heading
           id="page-heading"
           as="h1"
@@ -58,13 +56,7 @@ export function ContentShell({ children }: { children: ReactNode }) {
 }
 
 // An open, numbered row. No card, just rules, like the safety guidance list.
-export function LegalSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Reveal
       as="section"
@@ -74,9 +66,7 @@ export function LegalSection({
         aria-hidden="true"
         className="min-w-[2.2ch] font-display text-5xl font-extrabold leading-none tracking-[-.04em] text-brand-ink/15 transition-colors duration-300 after:content-[counter(legal,decimal-leading-zero)] group-hover:text-primary sm:text-7xl"
       />
-      <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-        {title}
-      </h2>
+      <h2 className="font-heading text-2xl font-semibold sm:text-3xl">{title}</h2>
       <div className="col-span-2 max-w-3xl space-y-4 text-pretty leading-7 text-muted-foreground sm:text-lg sm:leading-8 lg:col-span-1">
         {children}
       </div>
@@ -85,11 +75,7 @@ export function LegalSection({
 }
 
 // Label and value pairs inside a row
-export function Facts({
-  items,
-}: {
-  items: { label: string; value: ReactNode }[];
-}) {
+export function Facts({ items }: { items: { label: string; value: ReactNode }[] }) {
   return (
     <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-[9rem_1fr] sm:gap-y-5">
       {items.map((item) => (
@@ -137,13 +123,8 @@ export function PageBand({
         aria-labelledby="band-heading"
         className="w-full overflow-hidden bg-brand-ink px-4 pb-20 pt-14 text-white sm:px-6 sm:pb-28 sm:pt-20 lg:px-8"
       >
-        <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">
-          {eyebrow}
-        </p>
-        <Heading
-          id="band-heading"
-          words={toWords(title, "text-white", "text-brand-lime")}
-        />
+        <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">{eyebrow}</p>
+        <Heading id="band-heading" words={toWords(title, "text-white", "text-brand-lime")} />
         <Reveal className="mt-10">{children}</Reveal>
       </section>
     </MotionConfig>
@@ -165,9 +146,7 @@ export function ContactCard({
         <Mail className="size-7" aria-hidden="true" />
       </span>
       <div>
-        <h2 className="font-heading text-2xl font-semibold sm:text-4xl">
-          {title}
-        </h2>
+        <h2 className="font-heading text-2xl font-semibold sm:text-4xl">{title}</h2>
         <p className="mt-3 max-w-2xl text-pretty leading-7 text-brand-ink/80 sm:text-lg sm:leading-8">
           {text}
         </p>
@@ -185,4 +164,4 @@ export function ContactCard({
       </div>
     </div>
   );
-} 
+}

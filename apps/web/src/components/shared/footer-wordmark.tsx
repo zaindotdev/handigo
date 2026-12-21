@@ -3,8 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /* Solid at the top, fading to nothing at the bottom edge */
-const FADE_MASK =
-  "linear-gradient(to bottom, #000 20%, rgba(0,0,0,.55) 55%, transparent 95%)";
+const FADE_MASK = "linear-gradient(to bottom, #000 20%, rgba(0,0,0,.55) 55%, transparent 95%)";
 
 /*
  * A thin, hard-edged strip of light tilted at 105deg.

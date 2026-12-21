@@ -17,7 +17,9 @@ if (!["postgres:", "postgresql:"].includes(databaseUrl.protocol)) {
   throw new Error("DATABASE_URL must be a PostgreSQL URL");
 }
 if ([...databaseUrl.searchParams.keys()].some((key) => key.toLowerCase().startsWith("ssl"))) {
-  throw new Error("DATABASE_URL must not contain SSL parameters; SSL is configured in the database pool");
+  throw new Error(
+    "DATABASE_URL must not contain SSL parameters; SSL is configured in the database pool",
+  );
 }
 
 const max = Number(process.env.DB_POOL_MAX ?? "5");
@@ -26,8 +28,7 @@ if (!Number.isSafeInteger(max) || max < 1) {
 }
 
 const isLocalDatabase =
-  databaseUrl.hostname === "localhost" ||
-  databaseUrl.hostname === "127.0.0.1";
+  databaseUrl.hostname === "localhost" || databaseUrl.hostname === "127.0.0.1";
 
 export const pool = new Pool({
   connectionString,

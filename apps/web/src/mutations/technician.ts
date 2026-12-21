@@ -68,9 +68,7 @@ export interface TechnicianVerification {
   updatedAt: string;
 }
 
-export const getTechnicianProfile = async (): Promise<
-  MutationResult<TechnicianProfile>
-> => {
+export const getTechnicianProfile = async (): Promise<MutationResult<TechnicianProfile>> => {
   return unwrap(
     api.get<{ data: TechnicianProfile }>("/technician", {
       headers: authHeaders(),
@@ -98,9 +96,7 @@ export const updateTechnicianProfile = async (
   );
 };
 
-export const deleteTechnicianProfile = async (): Promise<
-  MutationResult<null>
-> => {
+export const deleteTechnicianProfile = async (): Promise<MutationResult<null>> => {
   return unwrap(
     api.delete<{ data: null }>("/technician", {
       headers: authHeaders(),
@@ -121,12 +117,8 @@ export interface SearchTechniciansQuery {
 export const searchTechnicians = async (
   query: SearchTechniciansQuery,
 ): Promise<MutationResult<TechnicianProfile[]>> => {
-  const params = new URLSearchParams(
-    query as unknown as Record<string, string>,
-  );
-  return unwrap(
-    api.get(`/technician/search?${params}`, { headers: authHeaders() }),
-  );
+  const params = new URLSearchParams(query as unknown as Record<string, string>);
+  return unwrap(api.get(`/technician/search?${params}`, { headers: authHeaders() }));
 };
 
 // Verification

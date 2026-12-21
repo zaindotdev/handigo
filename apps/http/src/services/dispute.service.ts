@@ -59,11 +59,7 @@ function assertAccess(
   }
 }
 
-async function notifyUsers(
-  userIds: string[],
-  message: string,
-  key: string,
-) {
+async function notifyUsers(userIds: string[], message: string, key: string) {
   await Promise.allSettled(
     userIds.map((userId) =>
       enqueueNotification({
@@ -92,10 +88,7 @@ export class DisputeService {
     return dispute;
   }
 
-  static async create(
-    actor: DisputeActor,
-    input: { serviceRequestId: string; reason: string },
-  ) {
+  static async create(actor: DisputeActor, input: { serviceRequestId: string; reason: string }) {
     const request = await prisma.serviceRequest.findUnique({
       where: { id: input.serviceRequestId },
       select: {
@@ -149,7 +142,11 @@ export class DisputeService {
 
   static async listForActor(
     actor: DisputeActor,
-    input: { page: number; limit: number; status?: "OPEN" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED" | "CANCELLED" },
+    input: {
+      page: number;
+      limit: number;
+      status?: "OPEN" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED" | "CANCELLED";
+    },
   ) {
     const skip = (input.page - 1) * input.limit;
     const where = {
@@ -158,10 +155,7 @@ export class DisputeService {
         ? {}
         : {
             serviceRequest: {
-              OR: [
-                { customer: { userId: actor.id } },
-                { technician: { userId: actor.id } },
-              ],
+              OR: [{ customer: { userId: actor.id } }, { technician: { userId: actor.id } }],
             },
           }),
     };

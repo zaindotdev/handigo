@@ -4,12 +4,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 
 import { Reveal } from "@/components/site/motion";
-import {
-  ContactCard,
-  ContentShell,
-  PageBand,
-  PageHero,
-} from "@/components/site/page-shell";
+import { ContactCard, ContentShell, PageBand, PageHero } from "@/components/site/page-shell";
 
 export const metadata: Metadata = {
   title: "Help Center",

@@ -58,19 +58,13 @@ export class RatingService {
 
     if (!request) throw new AppError("Service request not found", 404);
     if (request.customer.userId !== customerUserId) {
-      throw new AppError(
-        "Only the customer who posted this job can rate it",
-        403,
-      );
+      throw new AppError("Only the customer who posted this job can rate it", 403);
     }
     if (!request.technician) {
       throw new AppError("This job has no assigned professional", 409);
     }
     if (request.technician.userId !== data.revieweeId) {
-      throw new AppError(
-        "The selected professional was not assigned to this job",
-        400,
-      );
+      throw new AppError("The selected professional was not assigned to this job", 400);
     }
     if (
       request.status !== "COMPLETED" ||
@@ -78,10 +72,7 @@ export class RatingService {
       !request.completedAt ||
       !request.contract.completedAt
     ) {
-      throw new AppError(
-        "A rating can only be submitted after job completion",
-        409,
-      );
+      throw new AppError("A rating can only be submitted after job completion", 409);
     }
     if (request.rating) {
       throw new AppError("This job has already been rated", 409);
@@ -127,25 +118,16 @@ export class RatingService {
     }
   }
 
-  static async getByServiceRequest(
-    serviceRequestId: string,
-    actor: RatingActor,
-  ) {
+  static async getByServiceRequest(serviceRequestId: string, actor: RatingActor) {
     const rating = await prisma.rating.findUnique({
       where: { serviceRequestId },
       include: ratingInclude,
     });
     if (!rating) throw new AppError("Rating not found", 404);
 
-    const participantIds = [
-      rating.customerProfile.user.id,
-      rating.technicianProfile.user.id,
-    ];
+    const participantIds = [rating.customerProfile.user.id, rating.technicianProfile.user.id];
     if (actor.role !== "ADMIN" && !participantIds.includes(actor.id)) {
-      throw new AppError(
-        "You do not have permission to access this rating",
-        403,
-      );
+      throw new AppError("You do not have permission to access this rating", 403);
     }
 
     return rating;

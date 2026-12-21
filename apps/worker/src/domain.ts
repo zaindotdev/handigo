@@ -24,9 +24,7 @@ const notificationQueue = new Queue<NotificationJobData>(NOTIFICATION_QUEUE, {
 });
 const bidBatchRedis = createWorkerConnection();
 
-function notification(
-  input: Omit<DirectNotificationJobData, "kind">,
-): DirectNotificationJobData {
+function notification(input: Omit<DirectNotificationJobData, "kind">): DirectNotificationJobData {
   return { kind: "direct", ...input };
 }
 
@@ -42,9 +40,7 @@ function jobData(
   };
 }
 
-async function enqueueBidCreated(
-  data: HandigoEvents["bid.created"],
-): Promise<void> {
+async function enqueueBidCreated(data: HandigoEvents["bid.created"]): Promise<void> {
   const markerKey = `notifications:bid-window:${data.serviceRequestId}`;
   const countKey = `${markerKey}:count`;
   const proposedWindowId = Date.now().toString(36);
@@ -107,9 +103,7 @@ async function enqueueBidCreated(
   }
 }
 
-async function notificationsFor(
-  event: DomainEventJob,
-): Promise<DirectNotificationJobData[]> {
+async function notificationsFor(event: DomainEventJob): Promise<DirectNotificationJobData[]> {
   switch (event.event) {
     case "service-request.created": {
       const data = event.payload;
@@ -252,13 +246,9 @@ async function notificationsFor(
         select: { id: true, role: true },
       });
       return recipients
-        .filter(
-          (recipient) =>
-            recipient.role === "CUSTOMER" || recipient.role === "TECHNICIAN",
-        )
+        .filter((recipient) => recipient.role === "CUSTOMER" || recipient.role === "TECHNICIAN")
         .map((recipient) => {
-          const segment =
-            recipient.role === "CUSTOMER" ? "customer" : "technician";
+          const segment = recipient.role === "CUSTOMER" ? "customer" : "technician";
           return notification({
             userId: recipient.id,
             type: "MESSAGE_NEW",
@@ -347,10 +337,7 @@ async function notificationsFor(
   }
 }
 
-export async function processDomainEvent(
-  eventBus: EventBus,
-  job: DomainEventJob,
-): Promise<void> {
+export async function processDomainEvent(eventBus: EventBus, job: DomainEventJob): Promise<void> {
   await eventBus.publish(job.event, job.payload as never);
   if (job.event === "bid.created") {
     await enqueueBidCreated(job.payload);

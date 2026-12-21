@@ -50,12 +50,8 @@ export function OfferCard({
       <div className="flex items-start gap-3">
         <Avatar name={name} src={avatar} />
         <div className="min-w-0 flex-1">
-          <h3 className="break-words font-heading text-h3 font-semibold">
-            {name}
-          </h3>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {verified && <VerifiedBadge />}
-          </div>
+          <h3 className="break-words font-heading text-h3 font-semibold">{name}</h3>
+          <div className="mt-2 flex flex-wrap gap-2">{verified && <VerifiedBadge />}</div>
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
@@ -77,11 +73,7 @@ export function OfferCard({
           {topRated && <Badge variant="highlight">Top rated</Badge>}
         </div>
       </div>
-      {message && (
-        <p className="break-words text-small text-muted-foreground">
-          {message}
-        </p>
-      )}
+      {message && <p className="break-words text-small text-muted-foreground">{message}</p>}
       {onCompareChange && (
         <Checkbox
           isSelected={selected}

@@ -9,9 +9,7 @@ const PREFIX = "/api/v1";
 const routesDir = resolve(import.meta.dir, "../routes");
 const out = resolve(import.meta.dir, "swagger-output.json");
 const serverUrl =
-  process.env.NODE_ENV === "production"
-    ? "https://handigo.me"
-    : "http://localhost:8000";
+  process.env.NODE_ENV === "production" ? "https://handigo.me" : "http://localhost:8000";
 const BODY_METHODS = new Set(["post", "put", "patch"]);
 const mounts: [string, string, string][] = [
   ["healthcheck", "healthcheck.routes.ts", "Healthcheck"],
@@ -44,9 +42,7 @@ type RouteCall = {
 
 function routeCalls(source: string): RouteCall[] {
   const calls: RouteCall[] = [];
-  const routerHasAuthentication = /\brouter\.use\([^)]*\bauthenticate\b/.test(
-    source,
-  );
+  const routerHasAuthentication = /\brouter\.use\([^)]*\bauthenticate\b/.test(source);
   const startPattern = /router\.(get|post|put|patch|delete)\s*\(/g;
   let match: RegExpExecArray | null;
 
@@ -76,12 +72,8 @@ function routeCalls(source: string): RouteCall[] {
     const method = match[1];
     if (!method) continue;
 
-    const bodySchema = argumentsText.match(
-      /\bvalidate\(\s*([A-Za-z_$][\w$]*)\s*\)/,
-    )?.[1];
-    const paramsSchema = argumentsText.match(
-      /\bvalidateParams\(\s*([A-Za-z_$][\w$]*)\s*\)/,
-    )?.[1];
+    const bodySchema = argumentsText.match(/\bvalidate\(\s*([A-Za-z_$][\w$]*)\s*\)/)?.[1];
+    const paramsSchema = argumentsText.match(/\bvalidateParams\(\s*([A-Za-z_$][\w$]*)\s*\)/)?.[1];
     const uploadMatch = argumentsText.match(
       /\b(?:upload|uploadMessageAttachments)\.(single|array)\(\s*["'`]([^"'`]+)["'`]/,
     );
@@ -93,11 +85,12 @@ function routeCalls(source: string): RouteCall[] {
       bodySchema,
       paramsSchema,
       isUpload: Boolean(uploadMatch) || /\buploadMessageAttachments\b/.test(argumentsText),
-      uploadField: uploadMode && uploadName
-        ? { name: uploadName, multiple: uploadMode === "array" }
-        : argumentsText.includes("uploadMessageAttachments")
-          ? { name: "attachments", multiple: true }
-          : undefined,
+      uploadField:
+        uploadMode && uploadName
+          ? { name: uploadName, multiple: uploadMode === "array" }
+          : argumentsText.includes("uploadMessageAttachments")
+            ? { name: "attachments", multiple: true }
+            : undefined,
       protected: routerHasAuthentication || /\bauthenticate\b/.test(argumentsText),
     });
     startPattern.lastIndex = cursor;
@@ -141,8 +134,9 @@ function exampleFor(name: string, schema: Record<string, unknown>): unknown {
   }
   if (schema.type === "object" && schema.properties) {
     return Object.fromEntries(
-      Object.entries(schema.properties as Record<string, Record<string, unknown>>)
-        .map(([key, value]) => [key, exampleFor(key, value)]),
+      Object.entries(schema.properties as Record<string, Record<string, unknown>>).map(
+        ([key, value]) => [key, exampleFor(key, value)],
+      ),
     );
   }
   return undefined;
@@ -165,10 +159,7 @@ function openApiSchema(schema: unknown): Record<string, unknown> {
   };
   normalizeOpenApi(jsonSchema);
   if (jsonSchema.type === "object" && jsonSchema.properties) {
-    jsonSchema.example = exampleFor(
-      "request",
-      jsonSchema as Record<string, unknown>,
-    );
+    jsonSchema.example = exampleFor("request", jsonSchema as Record<string, unknown>);
   }
   return jsonSchema;
 }
@@ -177,11 +168,7 @@ function objectProperties(schema: Record<string, unknown>) {
   return (schema.properties ?? {}) as Record<string, Record<string, unknown>>;
 }
 
-function parametersFromSchema(
-  schema: unknown,
-  location: "path" | "query",
-  routePath: string,
-) {
+function parametersFromSchema(schema: unknown, location: "path" | "query", routePath: string) {
   const jsonSchema = openApiSchema(schema);
   const properties = objectProperties(jsonSchema);
   const names =
@@ -207,10 +194,12 @@ function parametersFromSchema(
 
 function requestBody(call: RouteCall) {
   if (call.isUpload) {
-    const schema = call.bodySchema ? openApiSchema(schemaFor(call.bodySchema)!) : {
-      type: "object",
-      properties: {},
-    };
+    const schema = call.bodySchema
+      ? openApiSchema(schemaFor(call.bodySchema)!)
+      : {
+          type: "object",
+          properties: {},
+        };
     const properties = objectProperties(schema);
     const uploadField = call.uploadField ?? { name: "file", multiple: false };
     properties[uploadField.name] = uploadField.multiple
@@ -226,10 +215,7 @@ function requestBody(call: RouteCall) {
         };
     schema.properties = properties;
     schema.required = [
-      ...new Set([
-        ...((schema.required as string[] | undefined) ?? []),
-        uploadField.name,
-      ]),
+      ...new Set([...((schema.required as string[] | undefined) ?? []), uploadField.name]),
     ];
     return {
       required: true,
@@ -281,21 +267,13 @@ try {
         }
         if (call.paramsSchema) {
           routeParameters.push(
-            ...parametersFromSchema(
-              schemaFor(call.paramsSchema),
-              "path",
-              call.path,
-            ),
+            ...parametersFromSchema(schemaFor(call.paramsSchema), "path", call.path),
           );
         }
         if (m.toLowerCase() === "get" || m.toLowerCase() === "delete") {
           if (call.bodySchema) {
             routeParameters.push(
-              ...parametersFromSchema(
-                schemaFor(call.bodySchema),
-                "query",
-                call.path,
-              ),
+              ...parametersFromSchema(schemaFor(call.bodySchema), "query", call.path),
             );
           }
         } else if (BODY_METHODS.has(m.toLowerCase())) {
@@ -311,16 +289,13 @@ try {
           ...routeParameters.filter(
             (parameter, index, all) =>
               all.findIndex(
-                (candidate) =>
-                  candidate.name === parameter.name &&
-                  candidate.in === parameter.in,
+                (candidate) => candidate.name === parameter.name && candidate.in === parameter.in,
               ) === index,
           ),
         ];
       }
       paths[full] = { ...(paths[full] ?? {}), ...methods };
     }
-
   }
 } finally {
   rmSync(tmp, { recursive: true, force: true });

@@ -28,12 +28,7 @@ router.get(
   ServiceRequestController.listNearby,
 );
 
-router.get(
-  "/",
-  authenticate,
-  validate(serviceRequestListSchema),
-  ServiceRequestController.list,
-);
+router.get("/", authenticate, validate(serviceRequestListSchema), ServiceRequestController.list);
 
 router.post(
   "/",

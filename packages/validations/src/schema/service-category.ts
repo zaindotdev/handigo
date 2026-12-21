@@ -5,11 +5,7 @@ import z from "zod";
 export const createServiceCategorySchema = z.object({
   name: z.string().trim().min(2, "Service name is required").max(100),
 
-  description: z
-    .string()
-    .trim()
-    .min(10, "Description must be at least 10 characters")
-    .max(500),
+  description: z.string().trim().min(10, "Description must be at least 10 characters").max(500),
 });
 
 export const updateServiceCategorySchema = z
@@ -22,7 +18,5 @@ export const updateServiceCategorySchema = z
     message: "At least one field must be provided to update",
   });
 
-export type CreateServiceCategoryInput = z.infer<
-  typeof createServiceCategorySchema
->;
+export type CreateServiceCategoryInput = z.infer<typeof createServiceCategorySchema>;
 export type UpdateServiceCategoryInput = z.infer<typeof updateServiceCategorySchema>;

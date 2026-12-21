@@ -9,17 +9,10 @@ import {
 import { prisma, Prisma } from "@handigo/db";
 import { appLogger as logger } from "logger";
 import { enqueueEmail, enqueueNotification } from "@handigo/jobs/client";
-import {
-  isNotFoundError,
-  isUniqueConstraintError,
-} from "../utils/errors/prisma";
+import { isNotFoundError, isUniqueConstraintError } from "../utils/errors/prisma";
 import { invalidateCachedUser } from "./cache/user-cache.service";
 import { getPrimaryAddress, upsertPrimaryAddress } from "./address.helpers";
-import {
-  cached,
-  hashCacheParams,
-  roundedCoordinate,
-} from "./cache/cache.service";
+import { cached, hashCacheParams, roundedCoordinate } from "./cache/cache.service";
 
 export interface TechnicianSearchFilters {
   available?: boolean;
@@ -48,18 +41,14 @@ const TECHNICIAN_PROFILE_INCLUDE = {
   verification: true,
 } satisfies Prisma.TechnicianProfileInclude;
 
-async function attachPrimaryAddresses<T extends { userId: string }>(
-  profiles: T[],
-) {
+async function attachPrimaryAddresses<T extends { userId: string }>(profiles: T[]) {
   const addresses = await prisma.address.findMany({
     where: {
       userId: { in: profiles.map(({ userId }) => userId) },
       isPrimary: true,
     },
   });
-  const byUserId = new Map(
-    addresses.map((address) => [address.userId, address]),
-  );
+  const byUserId = new Map(addresses.map((address) => [address.userId, address]));
   return profiles.map((profile) => ({
     ...profile,
     address: byUserId.get(profile.userId) ?? null,
@@ -161,9 +150,7 @@ export class TechnicianProfileService {
           where: { userId },
           data: {
             ...scalarFields,
-            serviceCategories: serviceIds
-              ? { set: serviceIds.map((id) => ({ id })) }
-              : undefined,
+            serviceCategories: serviceIds ? { set: serviceIds.map((id) => ({ id })) } : undefined,
           },
           include: TECHNICIAN_PROFILE_INCLUDE,
         });
@@ -219,9 +206,7 @@ export class TechnicianProfileService {
           }),
         ]);
         if (acceptedBids > 0 || activeContracts > 0) {
-          throw new Error(
-            "Cannot delete profile with accepted bids or active jobs",
-          );
+          throw new Error("Cannot delete profile with accepted bids or active jobs");
         }
 
         await tx.bid.deleteMany({
@@ -247,30 +232,19 @@ export class TechnicianProfileService {
   // Both branches now return TECHNICIAN_PROFILE_INCLUDE and a
   // distanceMeters field (null when there's no geo filter), so callers get
   // one consistent shape regardless of which filters were supplied.
-  public static async searchTechnicianProfiles(
-    filters: TechnicianSearchFilters,
-  ) {
+  public static async searchTechnicianProfiles(filters: TechnicianSearchFilters) {
     const keyFilters = {
       ...filters,
-      latitude:
-        filters.latitude === undefined
-          ? undefined
-          : roundedCoordinate(filters.latitude, 3),
+      latitude: filters.latitude === undefined ? undefined : roundedCoordinate(filters.latitude, 3),
       longitude:
-        filters.longitude === undefined
-          ? undefined
-          : roundedCoordinate(filters.longitude, 3),
+        filters.longitude === undefined ? undefined : roundedCoordinate(filters.longitude, 3),
     };
-    return cached(
-      `tech:search:${hashCacheParams(keyFilters)}`,
-      45,
-      () => this.searchTechnicianProfilesUncached(filters),
+    return cached(`tech:search:${hashCacheParams(keyFilters)}`, 45, () =>
+      this.searchTechnicianProfilesUncached(filters),
     );
   }
 
-  private static async searchTechnicianProfilesUncached(
-    filters: TechnicianSearchFilters,
-  ) {
+  private static async searchTechnicianProfilesUncached(filters: TechnicianSearchFilters) {
     try {
       const {
         available,
@@ -296,9 +270,7 @@ export class TechnicianProfileService {
       if (hasValidGeoFilter) {
         const radiusMeters = radiusKm * 1000;
 
-        const results = await prisma.$queryRaw<
-          Array<{ id: string; distancemeters: number }>
-        >`
+        const results = await prisma.$queryRaw<Array<{ id: string; distancemeters: number }>>`
           SELECT tp.id,
             ST_Distance(
               tp."currentLocation",
@@ -320,9 +292,7 @@ export class TechnicianProfileService {
         if (results.length === 0) return [];
 
         const ids = results.map((r) => r.id);
-        const distanceById = new Map(
-          results.map((r) => [r.id, Number(r.distancemeters)]),
-        );
+        const distanceById = new Map(results.map((r) => [r.id, Number(r.distancemeters)]));
 
         const profiles = await prisma.technicianProfile.findMany({
           where: {
@@ -375,10 +345,7 @@ export class TechnicianProfileService {
   }
 
   // Verification
-  public static async submitVerification(
-    userId: string,
-    documentUrls: string[],
-  ) {
+  public static async submitVerification(userId: string, documentUrls: string[]) {
     try {
       const data = submitVerificationSchema.parse({ documentUrls });
 
@@ -449,8 +416,7 @@ export class TechnicianProfileService {
           where: { technicianId: technicianProfile.id },
           data: {
             status: data.status,
-            rejectionReason:
-              data.status === "REJECTED" ? data.rejectionReason : null,
+            rejectionReason: data.status === "REJECTED" ? data.rejectionReason : null,
             reviewedById,
             reviewedAt: new Date(),
           },
@@ -462,14 +428,9 @@ export class TechnicianProfileService {
         enqueueNotification({
           kind: "direct",
           userId,
-          type:
-            data.status === "APPROVED"
-              ? "VERIFICATION_APPROVED"
-              : "VERIFICATION_REJECTED",
+          type: data.status === "APPROVED" ? "VERIFICATION_APPROVED" : "VERIFICATION_REJECTED",
           title:
-            data.status === "APPROVED"
-              ? "Verification approved"
-              : "Verification needs attention",
+            data.status === "APPROVED" ? "Verification approved" : "Verification needs attention",
           body:
             data.status === "APPROVED"
               ? "You can now receive and bid on matching jobs."

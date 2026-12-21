@@ -28,9 +28,7 @@ export function DropdownMenu({
         <Menu
           aria-label={label}
           onAction={(key) => onAction(String(key))}
-          disabledKeys={items
-            .filter((item) => item.disabled)
-            .map((item) => item.id)}
+          disabledKeys={items.filter((item) => item.disabled).map((item) => item.id)}
           className="outline-none"
         >
           {items.map((item) => (

@@ -50,11 +50,7 @@ export function SiteHeader() {
     mass: 0.4,
   });
 
-  const maxWidth = useTransform(
-    progress,
-    [0, SCROLL_RANGE],
-    [MAX_WIDTH_TOP, MAX_WIDTH_SCROLLED],
-  );
+  const maxWidth = useTransform(progress, [0, SCROLL_RANGE], [MAX_WIDTH_TOP, MAX_WIDTH_SCROLLED]);
   const scrolledOpacity = useTransform(progress, [0, SCROLL_RANGE], [0, 1]);
 
   useEffect(() => {
@@ -255,10 +251,7 @@ export function SiteHeader() {
                   Handigo
                 </motion.p>
 
-                <nav
-                  aria-label="Mobile navigation"
-                  className="mt-12 flex flex-col items-end gap-3"
-                >
+                <nav aria-label="Mobile navigation" className="mt-12 flex flex-col items-end gap-3">
                   {mobileLinks.map((link, index) => (
                     <motion.div
                       key={link.href + link.label}

@@ -6,19 +6,12 @@ import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
 
-export function Breadcrumbs({
-  items,
-}: {
-  items: Array<{ label: string; href?: string }>;
-}) {
+export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-2 text-small">
         {items.map((item, index) => (
-          <li
-            key={`${index}-${item.label}`}
-            className="inline-flex items-center gap-2"
-          >
+          <li key={`${index}-${item.label}`} className="inline-flex items-center gap-2">
             {index > 0 && (
               <ChevronRight
                 aria-hidden="true"
@@ -56,14 +49,8 @@ export function Pagination({
   isLoading?: boolean;
 }) {
   return (
-    <nav
-      aria-label="Pagination"
-      className="flex flex-wrap items-center justify-between gap-3"
-    >
-      <p
-        aria-live="polite"
-        className="text-small text-muted-foreground tabular-nums"
-      >
+    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3">
+      <p aria-live="polite" className="text-small text-muted-foreground tabular-nums">
         Page {page} of {Math.max(1, totalPages)}
       </p>
       <div className="flex gap-2">
@@ -88,13 +75,7 @@ export function Pagination({
   );
 }
 
-export function Stepper({
-  steps,
-  currentStep,
-}: {
-  steps: string[];
-  currentStep: number;
-}) {
+export function Stepper({ steps, currentStep }: { steps: string[]; currentStep: number }) {
   return (
     <nav aria-label="Progress">
       <ol className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4">
@@ -104,23 +85,16 @@ export function Stepper({
             aria-current={index === currentStep ? "step" : undefined}
             className={cn(
               "flex min-w-0 items-center gap-2 text-small",
-              index === currentStep
-                ? "font-semibold text-primary"
-                : "text-muted-foreground",
+              index === currentStep ? "font-semibold text-primary" : "text-muted-foreground",
             )}
           >
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full border border-input-border tabular-nums",
-                index <= currentStep &&
-                  "border-primary bg-primary-soft text-primary",
+                index <= currentStep && "border-primary bg-primary-soft text-primary",
               )}
             >
-              {index < currentStep ? (
-                <Check aria-hidden="true" className="size-4" />
-              ) : (
-                index + 1
-              )}
+              {index < currentStep ? <Check aria-hidden="true" className="size-4" /> : index + 1}
             </span>
             <span>{step}</span>
             <span className="sr-only">
@@ -151,9 +125,7 @@ export function PageHeader({
       <div className="min-w-0">
         <h1 className="font-heading text-h1 font-semibold">{title}</h1>
         {description && (
-          <p className="mt-3 max-w-2xl text-body text-muted-foreground">
-            {description}
-          </p>
+          <p className="mt-3 max-w-2xl text-body text-muted-foreground">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

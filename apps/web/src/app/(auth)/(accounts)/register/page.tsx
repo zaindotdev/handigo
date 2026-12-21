@@ -42,13 +42,11 @@ const RegisterPage = () => {
       acceptTerms: false,
       ageConfirmed: false,
     } as RegisterValues,
-     onSubmit: async ({ value }) => {
+    onSubmit: async ({ value }) => {
       const result = await RegisterMutation(value);
 
       if (!result.success) {
-        toast.error(
-          result.errors.form?.[0] ?? "Could not create your account. Try again.",
-        );
+        toast.error(result.errors.form?.[0] ?? "Could not create your account. Try again.");
         return;
       }
 
@@ -136,8 +134,7 @@ const RegisterPage = () => {
               <form.Field
                 name="firstName"
                 validators={{
-                  onBlur: ({ value }) =>
-                    value.trim() ? undefined : "First name is required.",
+                  onBlur: ({ value }) => (value.trim() ? undefined : "First name is required."),
                 }}
               >
                 {(field) => {
@@ -153,17 +150,13 @@ const RegisterPage = () => {
                         placeholder="First name"
                         value={field.state.value}
                         aria-invalid={errors.length > 0}
-                        aria-describedby={
-                          errors.length > 0 ? `${field.name}-error` : undefined
-                        }
+                        aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         className={authInputClass}
                       />
                       {errors.length > 0 && (
-                        <FieldError id={`${field.name}-error`}>
-                          {errors[0]}
-                        </FieldError>
+                        <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                       )}
                     </Field>
                   );
@@ -173,8 +166,7 @@ const RegisterPage = () => {
               <form.Field
                 name="lastName"
                 validators={{
-                  onBlur: ({ value }) =>
-                    value.trim() ? undefined : "Last name is required.",
+                  onBlur: ({ value }) => (value.trim() ? undefined : "Last name is required."),
                 }}
               >
                 {(field) => {
@@ -190,17 +182,13 @@ const RegisterPage = () => {
                         placeholder="Last name"
                         value={field.state.value}
                         aria-invalid={errors.length > 0}
-                        aria-describedby={
-                          errors.length > 0 ? `${field.name}-error` : undefined
-                        }
+                        aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         className={authInputClass}
                       />
                       {errors.length > 0 && (
-                        <FieldError id={`${field.name}-error`}>
-                          {errors[0]}
-                        </FieldError>
+                        <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                       )}
                     </Field>
                   );
@@ -213,8 +201,7 @@ const RegisterPage = () => {
               validators={{
                 onBlur: ({ value }) => {
                   if (!value) return "Email is required.";
-                  if (!EMAIL_RE.test(value))
-                    return "Enter a valid email address.";
+                  if (!EMAIL_RE.test(value)) return "Enter a valid email address.";
                   return undefined;
                 },
               }}
@@ -232,17 +219,13 @@ const RegisterPage = () => {
                       placeholder="you@example.com"
                       value={field.state.value}
                       aria-invalid={errors.length > 0}
-                      aria-describedby={
-                        errors.length > 0 ? `${field.name}-error` : undefined
-                      }
+                      aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       className={authInputClass}
                     />
                     {errors.length > 0 && (
-                      <FieldError id={`${field.name}-error`}>
-                        {errors[0]}
-                      </FieldError>
+                      <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                     )}
                   </Field>
                 );
@@ -255,8 +238,7 @@ const RegisterPage = () => {
                 validators={{
                   onBlur: ({ value }) => {
                     if (!value) return "Password is required.";
-                    if (value.length < 8)
-                      return "Password must be at least 8 characters.";
+                    if (value.length < 8) return "Password must be at least 8 characters.";
                     return undefined;
                   },
                 }}
@@ -272,16 +254,12 @@ const RegisterPage = () => {
                         value={field.state.value}
                         autoComplete="new-password"
                         invalid={errors.length > 0}
-                        describedBy={
-                          errors.length > 0 ? `${field.name}-error` : undefined
-                        }
+                        describedBy={errors.length > 0 ? `${field.name}-error` : undefined}
                         onBlur={field.handleBlur}
                         onChange={field.handleChange}
                       />
                       {errors.length > 0 && (
-                        <FieldError id={`${field.name}-error`}>
-                          {errors[0]}
-                        </FieldError>
+                        <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                       )}
                     </Field>
                   );
@@ -293,10 +271,7 @@ const RegisterPage = () => {
                 validators={{
                   onChangeListenTo: ["password"],
                   onChange: ({ value, fieldApi }) => {
-                    if (
-                      value &&
-                      value !== fieldApi.form.getFieldValue("password")
-                    )
+                    if (value && value !== fieldApi.form.getFieldValue("password"))
                       return "Passwords don't match.";
                     return undefined;
                   },
@@ -312,25 +287,19 @@ const RegisterPage = () => {
                   const errors = field.state.meta.errors.filter(Boolean);
                   return (
                     <Field data-invalid={errors.length > 0 || undefined}>
-                      <FieldLabel htmlFor={field.name}>
-                        Confirm password
-                      </FieldLabel>
+                      <FieldLabel htmlFor={field.name}>Confirm password</FieldLabel>
                       <PasswordInput
                         id={field.name}
                         name={field.name}
                         value={field.state.value}
                         autoComplete="new-password"
                         invalid={errors.length > 0}
-                        describedBy={
-                          errors.length > 0 ? `${field.name}-error` : undefined
-                        }
+                        describedBy={errors.length > 0 ? `${field.name}-error` : undefined}
                         onBlur={field.handleBlur}
                         onChange={field.handleChange}
                       />
                       {errors.length > 0 && (
-                        <FieldError id={`${field.name}-error`}>
-                          {errors[0]}
-                        </FieldError>
+                        <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                       )}
                     </Field>
                   );
@@ -346,9 +315,7 @@ const RegisterPage = () => {
                 name="ageConfirmed"
                 validators={{
                   onChange: ({ value }) =>
-                    value
-                      ? undefined
-                      : "You must confirm that you are at least 18 years old.",
+                    value ? undefined : "You must confirm that you are at least 18 years old.",
                 }}
               >
                 {(field) => {
@@ -359,14 +326,8 @@ const RegisterPage = () => {
                         <Checkbox
                           id={field.name}
                           isSelected={field.state.value}
-                          onChange={(checked: boolean) =>
-                            field.handleChange(checked)
-                          }
-                          aria-describedby={
-                            errors.length > 0
-                              ? `${field.name}-error`
-                              : undefined
-                          }
+                          onChange={(checked: boolean) => field.handleChange(checked)}
+                          aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                         />
                         <FieldLabel
                           htmlFor={field.name}
@@ -392,9 +353,7 @@ const RegisterPage = () => {
                 name="acceptTerms"
                 validators={{
                   onChange: ({ value }) =>
-                    value
-                      ? undefined
-                      : "You must accept the terms to continue.",
+                    value ? undefined : "You must accept the terms to continue.",
                 }}
               >
                 {(field) => {
@@ -405,14 +364,8 @@ const RegisterPage = () => {
                         <Checkbox
                           id={field.name}
                           isSelected={field.state.value}
-                          onChange={(checked: boolean) =>
-                            field.handleChange(checked)
-                          }
-                          aria-describedby={
-                            errors.length > 0
-                              ? `${field.name}-error`
-                              : undefined
-                          }
+                          onChange={(checked: boolean) => field.handleChange(checked)}
+                          aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                         />
                         <FieldLabel
                           htmlFor={field.name}
@@ -448,9 +401,7 @@ const RegisterPage = () => {
               </form.Field>
             </div>
 
-            <form.Subscribe
-              selector={(state) => [state.canSubmit, state.isSubmitting]}
-            >
+            <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
               {([canSubmit, isSubmitting]) => (
                 <Button
                   type="submit"
@@ -467,11 +418,7 @@ const RegisterPage = () => {
 
             <form.Subscribe
               selector={(state) =>
-                [
-                  state.values.role,
-                  state.values.acceptTerms,
-                  state.values.ageConfirmed,
-                ] as const
+                [state.values.role, state.values.acceptTerms, state.values.ageConfirmed] as const
               }
             >
               {([role, acceptTerms, ageConfirmed]) => (

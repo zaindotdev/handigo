@@ -9,10 +9,7 @@ export class AdminController {
   }
 
   static async listUsers(req: Request, res: Response) {
-    return ApiResponse.success(
-      res,
-      await AdminService.listUsers(req.query as never),
-    );
+    return ApiResponse.success(res, await AdminService.listUsers(req.query as never));
   }
 
   static async updateUserStatus(req: Request, res: Response) {
@@ -25,17 +22,11 @@ export class AdminController {
   }
 
   static async getUser(req: Request, res: Response) {
-    return ApiResponse.success(
-      res,
-      await AdminService.getUser(req.params.id as string),
-    );
+    return ApiResponse.success(res, await AdminService.getUser(req.params.id as string));
   }
 
   static async listVerifications(req: Request, res: Response) {
-    return ApiResponse.success(
-      res,
-      await AdminService.listVerifications(req.query as never),
-    );
+    return ApiResponse.success(res, await AdminService.listVerifications(req.query as never));
   }
 
   static async reviewVerification(req: Request, res: Response) {
@@ -51,10 +42,7 @@ export class AdminController {
   static async listDisputes(req: Request, res: Response) {
     return ApiResponse.success(
       res,
-      await DisputeService.listForActor(
-        { id: req.user!.id, role: "ADMIN" },
-        req.query as never,
-      ),
+      await DisputeService.listForActor({ id: req.user!.id, role: "ADMIN" }, req.query as never),
     );
   }
 
@@ -78,11 +66,7 @@ export class AdminController {
   static async resolveDispute(req: Request, res: Response) {
     return ApiResponse.success(
       res,
-      await DisputeService.resolve(
-        req.params.id as string,
-        req.user!.id,
-        req.body,
-      ),
+      await DisputeService.resolve(req.params.id as string, req.user!.id, req.body),
     );
   }
 }

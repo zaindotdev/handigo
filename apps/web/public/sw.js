@@ -7,9 +7,7 @@ function toWebUrl(url) {
     return "/notifications";
   }
 
-  const message = path.match(
-    /^\/(?:c|t|customer|technician)\/messages\/([^/?#]+)/,
-  );
+  const message = path.match(/^\/(?:c|t|customer|technician)\/messages\/([^/?#]+)/);
   if (message) return "/chats/m/" + message[1];
 
   const request = path.match(/^\/(?:t|technician)\/requests\/([^/?#]+)/);

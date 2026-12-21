@@ -40,16 +40,10 @@ export class TechnicianProfileController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
-      const profile =
-        await TechnicianProfileService.getTechnicianProfile(userId);
+      const profile = await TechnicianProfileService.getTechnicianProfile(userId);
       return ApiResponse.success(res, profile);
     } catch (error) {
       logger.error("Error fetching technician profile", { error });
@@ -62,18 +56,10 @@ export class TechnicianProfileController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
-      const profile = await TechnicianProfileService.createTechnicianProfile(
-        userId,
-        req.body,
-      );
+      const profile = await TechnicianProfileService.createTechnicianProfile(userId, req.body);
       return ApiResponse.success(res, profile, 201);
     } catch (error) {
       logger.error("Error creating technician profile", { error });
@@ -86,18 +72,10 @@ export class TechnicianProfileController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
-      const profile = await TechnicianProfileService.updateTechnicianProfile(
-        userId,
-        req.body,
-      );
+      const profile = await TechnicianProfileService.updateTechnicianProfile(userId, req.body);
       return ApiResponse.success(res, profile);
     } catch (error) {
       logger.error("Error updating technician profile", { error });
@@ -110,20 +88,11 @@ export class TechnicianProfileController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
       await TechnicianProfileService.deleteTechnicianProfile(userId);
-      return ApiResponse.success(
-        res,
-        { message: "Technician profile deleted successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Technician profile deleted successfully" }, 200);
     } catch (error) {
       logger.error("Error deleting technician profile", { error });
       const { status, message } = resolveErrorStatus(error);
@@ -146,21 +115,14 @@ export class TechnicianProfileController {
       const filters: TechnicianSearchFilters = {};
 
       if (available !== undefined) filters.available = available === "true";
-      if (minExperience !== undefined)
-        filters.minExperience = Number(minExperience);
-      if (maxExperience !== undefined)
-        filters.maxExperience = Number(maxExperience);
-      if (serviceCategoryId !== undefined)
-        filters.serviceCategoryId = String(serviceCategoryId);
+      if (minExperience !== undefined) filters.minExperience = Number(minExperience);
+      if (maxExperience !== undefined) filters.maxExperience = Number(maxExperience);
+      if (serviceCategoryId !== undefined) filters.serviceCategoryId = String(serviceCategoryId);
 
       const hasAnyGeoParam =
-        latitude !== undefined ||
-        longitude !== undefined ||
-        radiusKm !== undefined;
+        latitude !== undefined || longitude !== undefined || radiusKm !== undefined;
       const hasAllGeoParams =
-        latitude !== undefined &&
-        longitude !== undefined &&
-        radiusKm !== undefined;
+        latitude !== undefined && longitude !== undefined && radiusKm !== undefined;
 
       if (hasAnyGeoParam && !hasAllGeoParams) {
         return ApiResponse.error(
@@ -190,8 +152,7 @@ export class TechnicianProfileController {
         filters.radiusKm = radius;
       }
 
-      const profiles =
-        await TechnicianProfileService.searchTechnicianProfiles(filters);
+      const profiles = await TechnicianProfileService.searchTechnicianProfiles(filters);
       return ApiResponse.success(res, profiles);
     } catch (error) {
       logger.error("Error searching technician profiles", { error });
@@ -205,45 +166,25 @@ export class TechnicianProfileController {
     try {
       const userId = req.user?.id;
       if (!userId) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
       const files = req.files as Express.Multer.File[] | undefined;
       if (!files || files.length === 0) {
-        return ApiResponse.error(
-          res,
-          "At least one document is required",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "At least one document is required", 400, "Bad Request");
       }
 
-      const results = await Promise.all(
-        files.map((file) => uploadOnCloudinary(file.path)),
-      );
+      const results = await Promise.all(files.map((file) => uploadOnCloudinary(file.path)));
 
       const documentUrls = results
         .filter((r): r is NonNullable<typeof r> => r !== null)
         .map((r) => r.secure_url);
 
       if (documentUrls.length === 0) {
-        return ApiResponse.error(
-          res,
-          "All document uploads failed",
-          500,
-          "Internal Server Error",
-        );
+        return ApiResponse.error(res, "All document uploads failed", 500, "Internal Server Error");
       }
 
-      const verification = await TechnicianProfileService.submitVerification(
-        userId,
-        documentUrls,
-      );
+      const verification = await TechnicianProfileService.submitVerification(userId, documentUrls);
       return ApiResponse.success(res, verification, 201);
     } catch (error) {
       logger.error("Error submitting technician verification", { error });
@@ -257,24 +198,14 @@ export class TechnicianProfileController {
     try {
       const reviewedById = req.user?.id;
       if (!reviewedById) {
-        return ApiResponse.error(
-          res,
-          "User not authenticated",
-          401,
-          "Unauthorized",
-        );
+        return ApiResponse.error(res, "User not authenticated", 401, "Unauthorized");
       }
 
       const { userId } = req.params; // technician's userId, not the admin's
       const { action, reason } = req.body;
 
       if (!userId || typeof userId !== "string") {
-        return ApiResponse.error(
-          res,
-          "Technician userId is required",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Technician userId is required", 400, "Bad Request");
       }
 
       if (!["approve", "reject"].includes(action)) {

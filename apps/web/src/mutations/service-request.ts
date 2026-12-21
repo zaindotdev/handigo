@@ -5,11 +5,7 @@ import type { Contract } from "./contract";
 import type { Dispute } from "./dispute";
 
 export type ServiceRequestStatus =
-  | "PENDING"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "CANCELLED"
-  | "EXPIRED";
+  "PENDING" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED" | "EXPIRED";
 
 export type UrgencyLevel = "LOW" | "MEDIUM" | "HIGH";
 
@@ -181,8 +177,7 @@ type UpdateFields = {
 
 // The server rejects an empty update, so at least one field is required
 export type UpdateServiceRequestInput = {
-  [K in keyof UpdateFields]: Pick<UpdateFields, K> &
-    Partial<Omit<UpdateFields, K>>;
+  [K in keyof UpdateFields]: Pick<UpdateFields, K> & Partial<Omit<UpdateFields, K>>;
 }[keyof UpdateFields];
 
 // POST /service-requests/  (customer, multipart so photos can be uploaded)
@@ -240,9 +235,7 @@ export const getServiceRequests = async (
 };
 
 // GET /service-requests/:id
-export const getServiceRequest = async (
-  id: string,
-): Promise<MutationResult<ServiceRequest>> => {
+export const getServiceRequest = async (id: string): Promise<MutationResult<ServiceRequest>> => {
   return unwrap(
     api.get(`/service-requests/${id}`, {
       headers: authHeaders(),

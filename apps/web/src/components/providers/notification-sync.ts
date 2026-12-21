@@ -7,15 +7,8 @@ import { toast } from "sonner";
 
 import { useSocket } from "@/context/socket-context";
 import { GetMeQuery } from "@/mutations/auth";
-import {
-  notificationKeys,
-  type NotificationItem,
-} from "@/mutations/notifications";
-import {
-  getSession,
-  SESSION_CHANGED_EVENT,
-  type Session,
-} from "@/lib/session";
+import { notificationKeys, type NotificationItem } from "@/mutations/notifications";
+import { getSession, SESSION_CHANGED_EVENT, type Session } from "@/lib/session";
 import { isPushSupported, registerWebPush, toWebUrl } from "@/lib/push";
 import { playNotificationSound } from "@/lib/notification-sound";
 import { showNotificationToast } from "@/components/notifications/notification-toast";
@@ -31,9 +24,7 @@ export function NotificationsSync() {
   const { socket } = useSocket();
   const [session, setSession] = useState<Session | null>(null);
   const [permission, setPermission] = useState<Permission>(() =>
-    typeof Notification === "undefined"
-      ? "unsupported"
-      : Notification.permission,
+    typeof Notification === "undefined" ? "unsupported" : Notification.permission,
   );
   const promptedRef = useRef(false);
   const registeredRef = useRef(false);
@@ -66,7 +57,7 @@ export function NotificationsSync() {
       let dismissed = false;
       try {
         dismissed = localStorage.getItem(PROMPT_DISMISSED_KEY) === "1";
-      } catch { }
+      } catch {}
       if (dismissed) return;
 
       promptedRef.current = true;
@@ -85,7 +76,7 @@ export function NotificationsSync() {
           onClick: () => {
             try {
               localStorage.setItem(PROMPT_DISMISSED_KEY, "1");
-            } catch { }
+            } catch {}
           },
         },
       });
@@ -97,7 +88,7 @@ export function NotificationsSync() {
       try {
         if (sessionStorage.getItem(DENIED_WARNED_KEY)) return;
         sessionStorage.setItem(DENIED_WARNED_KEY, "1");
-      } catch { }
+      } catch {}
       toast.warning(
         "Notifications are blocked. Enable them in your browser settings to get updates.",
       );

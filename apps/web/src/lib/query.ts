@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  QueryClient,
-  MutationCache,
-  QueryCache,
-  type DefaultOptions,
-} from "@tanstack/react-query";
+import { QueryClient, MutationCache, QueryCache, type DefaultOptions } from "@tanstack/react-query";
 
 const isDev = process.env.NODE_ENV !== "production";
 

@@ -14,7 +14,13 @@ const router = Router();
 
 router.post("/", authenticate, validate(createReportSchema), ReportController.create);
 router.get("/mine", authenticate, validate(reportListSchema), ReportController.mine);
-router.get("/admin", authenticate, requireRole("ADMIN"), validate(reportListSchema), ReportController.adminList);
+router.get(
+  "/admin",
+  authenticate,
+  requireRole("ADMIN"),
+  validate(reportListSchema),
+  ReportController.adminList,
+);
 router.patch(
   "/admin/:id",
   authenticate,

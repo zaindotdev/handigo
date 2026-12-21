@@ -42,9 +42,7 @@ export interface CreateRatingInput {
   feedback?: string;
 }
 
-export const createRating = async (
-  input: CreateRatingInput,
-): Promise<MutationResult<Rating>> => {
+export const createRating = async (input: CreateRatingInput): Promise<MutationResult<Rating>> => {
   return unwrap(
     api.post("/ratings", input, {
       headers: authHeaders(),

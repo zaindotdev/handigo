@@ -19,9 +19,7 @@ export function FaqSection() {
         className="w-full overflow-hidden bg-brand-paper pb-20 pt-4 sm:pb-28 sm:pt-6"
       >
         <div className="px-3 sm:px-4">
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            FAQ
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">FAQ</p>
           <div className="mt-3 flex flex-col gap-4 2xl:flex-row 2xl:items-end 2xl:gap-10">
             <motion.h2
               id="faq-heading"
@@ -31,10 +29,7 @@ export function FaqSection() {
               viewport={{ once: true, amount: 0.4 }}
             >
               {WORDS.map((word, index) => (
-                <span
-                  key={word.text}
-                  className="inline-block overflow-hidden pb-[.08em]"
-                >
+                <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                   <motion.span
                     className={`inline-block ${word.color}`}
                     variants={{
@@ -81,9 +76,9 @@ export function FaqSection() {
                     <Plus className="size-5" aria-hidden="true" />
                   </span>
                 </summary>
-              <p className="mt-5 ps-18 pe-0 text-pretty text-lg leading-8 text-muted-foreground sm:ps-32 sm:pe-18">
-  {faq.answer}
-</p>
+                <p className="mt-5 ps-18 pe-0 text-pretty text-lg leading-8 text-muted-foreground sm:ps-32 sm:pe-18">
+                  {faq.answer}
+                </p>
               </details>
             </Reveal>
           ))}

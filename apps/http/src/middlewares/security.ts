@@ -3,7 +3,10 @@ import helmet from "helmet";
 
 export function apiCors(allowedOrigins: string) {
   return cors({
-    origin: allowedOrigins.split(",").map((origin) => origin.trim()).filter(Boolean),
+    origin: allowedOrigins
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
     credentials: true,
     allowedHeaders: ["Content-Type", "Authorization", "X-Client-Platform"],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

@@ -65,10 +65,7 @@ export function MarketplaceSection() {
               viewport={{ once: true, amount: 0.4 }}
             >
               {WORDS.map((word, index) => (
-                <span
-                  key={word.text}
-                  className="inline-block overflow-hidden pb-[.08em]"
-                >
+                <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                   <motion.span
                     className={`inline-block ${word.color}`}
                     variants={{
@@ -107,10 +104,7 @@ export function MarketplaceSection() {
                 {feature.kind === "image" ? (
                   <div className="group relative h-full overflow-hidden rounded-3xl bg-brand-ink">
                     <Image
-                      src={imageUrl(
-                        feature.image.id,
-                        feature.span ? 1200 : 800,
-                      )}
+                      src={imageUrl(feature.image.id, feature.span ? 1200 : 800)}
                       alt={feature.image.alt}
                       fill
                       sizes={
@@ -147,27 +141,21 @@ export function MarketplaceSection() {
                   >
                     <feature.icon
                       className={`size-8 ${
-                        feature.kind === "lime"
-                          ? "text-brand-ink"
-                          : "text-brand-lime"
+                        feature.kind === "lime" ? "text-brand-ink" : "text-brand-lime"
                       }`}
                       aria-hidden="true"
                     />
                     <div>
                       <h3
                         className={`font-heading font-semibold ${
-                          feature.kind === "lime"
-                            ? "text-3xl sm:text-4xl"
-                            : "text-xl"
+                          feature.kind === "lime" ? "text-3xl sm:text-4xl" : "text-xl"
                         }`}
                       >
                         {feature.title}
                       </h3>
                       <p
                         className={`mt-2 max-w-sm text-sm leading-6 ${
-                          feature.kind === "lime"
-                            ? "text-brand-ink/75"
-                            : "text-white/60"
+                          feature.kind === "lime" ? "text-brand-ink/75" : "text-white/60"
                         }`}
                       >
                         {feature.desc}

@@ -11,8 +11,10 @@ export function createWorkerConnection(): IORedis {
 }
 
 export async function closeWorkerConnections() {
-  await Promise.all([...connections].map(async (connection) => {
-    if (connection.status !== "end") await connection.quit();
-  }));
+  await Promise.all(
+    [...connections].map(async (connection) => {
+      if (connection.status !== "end") await connection.quit();
+    }),
+  );
   connections.clear();
 }

@@ -28,8 +28,7 @@ import { PasswordInput } from "@/components/auth/password-input";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const isSafeRedirect = (path: string) =>
-  path.startsWith("/") && !path.startsWith("//");
+const isSafeRedirect = (path: string) => path.startsWith("/") && !path.startsWith("//");
 
 const LoginPageContent = () => {
   const router = useRouter();
@@ -65,9 +64,7 @@ const LoginPageContent = () => {
     }
 
     const target =
-      redirect &&
-      isSafeRedirect(redirect) &&
-      isAllowedRouteForRole(redirect, user.data.role)
+      redirect && isSafeRedirect(redirect) && isAllowedRouteForRole(redirect, user.data.role)
         ? redirect
         : homeForRole(user.data.role);
 
@@ -84,9 +81,7 @@ const LoginPageContent = () => {
       const result = await LoginMutation(value);
 
       if (!result.success) {
-        toast.error(
-          result.errors.form?.[0] ?? "Login failed. Please try again.",
-        );
+        toast.error(result.errors.form?.[0] ?? "Login failed. Please try again.");
         return;
       }
 
@@ -146,8 +141,7 @@ const LoginPageContent = () => {
               validators={{
                 onBlur: ({ value }) => {
                   if (!value) return "Email is required.";
-                  if (!EMAIL_RE.test(value))
-                    return "Enter a valid email address.";
+                  if (!EMAIL_RE.test(value)) return "Enter a valid email address.";
                   return undefined;
                 },
               }}
@@ -155,10 +149,7 @@ const LoginPageContent = () => {
               {(field) => {
                 const errors = field.state.meta.errors.filter(Boolean);
                 return (
-                  <Field
-                    className="gap-2"
-                    data-invalid={errors.length > 0 || undefined}
-                  >
+                  <Field className="gap-2" data-invalid={errors.length > 0 || undefined}>
                     <FieldLabel htmlFor={field.name}>Email</FieldLabel>
                     <Input
                       id={field.name}
@@ -168,17 +159,13 @@ const LoginPageContent = () => {
                       placeholder="you@example.com"
                       value={field.state.value}
                       aria-invalid={errors.length > 0}
-                      aria-describedby={
-                        errors.length > 0 ? `${field.name}-error` : undefined
-                      }
+                      aria-describedby={errors.length > 0 ? `${field.name}-error` : undefined}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       className={authInputClass}
                     />
                     {errors.length > 0 && (
-                      <FieldError id={`${field.name}-error`}>
-                        {errors[0]}
-                      </FieldError>
+                      <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                     )}
                   </Field>
                 );
@@ -190,8 +177,7 @@ const LoginPageContent = () => {
               validators={{
                 onBlur: ({ value }) => {
                   if (!value) return "Password is required.";
-                  if (value.length < 8)
-                    return "Password must be at least 8 characters.";
+                  if (value.length < 8) return "Password must be at least 8 characters.";
                   return undefined;
                 },
               }}
@@ -199,10 +185,7 @@ const LoginPageContent = () => {
               {(field) => {
                 const errors = field.state.meta.errors.filter(Boolean);
                 return (
-                  <Field
-                    className="gap-2"
-                    data-invalid={errors.length > 0 || undefined}
-                  >
+                  <Field className="gap-2" data-invalid={errors.length > 0 || undefined}>
                     <div className="flex items-center justify-between">
                       <FieldLabel htmlFor={field.name}>Password</FieldLabel>
                       <Link
@@ -218,16 +201,12 @@ const LoginPageContent = () => {
                       value={field.state.value}
                       autoComplete="current-password"
                       invalid={errors.length > 0}
-                      describedBy={
-                        errors.length > 0 ? `${field.name}-error` : undefined
-                      }
+                      describedBy={errors.length > 0 ? `${field.name}-error` : undefined}
                       onBlur={field.handleBlur}
                       onChange={field.handleChange}
                     />
                     {errors.length > 0 && (
-                      <FieldError id={`${field.name}-error`}>
-                        {errors[0]}
-                      </FieldError>
+                      <FieldError id={`${field.name}-error`}>{errors[0]}</FieldError>
                     )}
                   </Field>
                 );
@@ -249,9 +228,7 @@ const LoginPageContent = () => {
               )}
             </form.Field>
 
-            <form.Subscribe
-              selector={(state) => [state.canSubmit, state.isSubmitting]}
-            >
+            <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
               {([canSubmit, isSubmitting]) => (
                 <Button
                   type="submit"

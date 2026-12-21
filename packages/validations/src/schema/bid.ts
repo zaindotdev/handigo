@@ -2,23 +2,12 @@
 
 import z from "zod";
 import { paginationSchema } from "./common";
-export const bidStatusSchema = z.enum([
-  "PENDING",
-  "ACCEPTED",
-  "REJECTED",
-]);
+export const bidStatusSchema = z.enum(["PENDING", "ACCEPTED", "REJECTED"]);
 
 export const createBidSchema = z.object({
-  amount: z
-    .number()
-    .positive("Bid amount must be greater than zero")
-    .max(99999999),
+  amount: z.number().positive("Bid amount must be greater than zero").max(99999999),
 
-  message: z
-    .string()
-    .trim()
-    .max(2000, "Message must not exceed 2000 characters")
-    .optional(),
+  message: z.string().trim().max(2000, "Message must not exceed 2000 characters").optional(),
 
   expiresInHours: z.number().int().min(1).max(72).optional().default(24),
 });

@@ -1,14 +1,7 @@
 // components/navigations/app-navigation.tsx
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -43,11 +36,7 @@ import {
 
 import { GetMeQuery } from "@/mutations/auth";
 import { useLogout } from "@/hooks/use-logout";
-import {
-  getDisplayName,
-  UserAvatar,
-  type AvatarUser,
-} from "@/components/shared/user-avatar";
+import { getDisplayName, UserAvatar, type AvatarUser } from "@/components/shared/user-avatar";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STORAGE_KEY = "handigo:sidebar-collapsed";
@@ -99,9 +88,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
     });
 
   return (
-    <SidebarContext.Provider value={{ collapsed, toggle }}>
-      {children}
-    </SidebarContext.Provider>
+    <SidebarContext.Provider value={{ collapsed, toggle }}>{children}</SidebarContext.Provider>
   );
 }
 
@@ -191,13 +178,9 @@ const ROLE_CONFIG: Record<Role, RoleConfig> = {
     ],
     account: {
       href: "/c/profile",
-      isActive: (p) =>
-        p.startsWith("/c/profile") || p.startsWith("/c/addresses"),
+      isActive: (p) => p.startsWith("/c/profile") || p.startsWith("/c/addresses"),
     },
-    menuLinks: [
-      { label: "Profile", href: "/c/profile", icon: UserIcon },
-      HELP_LINK,
-    ],
+    menuLinks: [{ label: "Profile", href: "/c/profile", icon: UserIcon }, HELP_LINK],
   },
 
   TECHNICIAN: {
@@ -235,10 +218,7 @@ const ROLE_CONFIG: Record<Role, RoleConfig> = {
       href: "/t/profile",
       isActive: (p) => p.startsWith("/t/profile"),
     },
-    menuLinks: [
-      { label: "Profile", href: "/t/profile", icon: UserIcon },
-      HELP_LINK,
-    ],
+    menuLinks: [{ label: "Profile", href: "/t/profile", icon: UserIcon }, HELP_LINK],
   },
 
   ADMIN: {
@@ -304,9 +284,7 @@ function AccountMenuItems({
     <>
       <div className="px-4 pb-2 pt-3">
         <p className="truncate text-sm font-semibold text-foreground">{name}</p>
-        {user?.email && (
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-        )}
+        {user?.email && <p className="truncate text-xs text-muted-foreground">{user.email}</p>}
       </div>
 
       <div className="my-1 h-px bg-border" />
@@ -411,10 +389,7 @@ function SidebarPanel({
           {!config ? (
             <div className="flex flex-col gap-1" aria-hidden>
               {[0, 1, 2, 3].map((i) => (
-                <span
-                  key={i}
-                  className="block h-11 animate-pulse rounded-full bg-foreground/5"
-                />
+                <span key={i} className="block h-11 animate-pulse rounded-full bg-foreground/5" />
               ))}
             </div>
           ) : (
@@ -433,11 +408,7 @@ function SidebarPanel({
                       onBlur={() => setHovered(null)}
                       className={`relative flex min-h-11 items-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         collapsed ? "justify-center" : "gap-3 px-4"
-                      } ${
-                        active
-                          ? "text-white"
-                          : "text-foreground/70 hover:text-foreground"
-                      }`}
+                      } ${active ? "text-white" : "text-foreground/70 hover:text-foreground"}`}
                     >
                       {!collapsed && hovered === item.href && !active && (
                         <motion.span
@@ -466,9 +437,7 @@ function SidebarPanel({
                         size={20}
                         strokeWidth={active ? 2 : 1.6}
                         aria-hidden="true"
-                        className={`relative shrink-0 ${
-                          active ? "text-brand-lime" : ""
-                        }`}
+                        className={`relative shrink-0 ${active ? "text-brand-lime" : ""}`}
                       />
                       <span className={label}>{item.label}</span>
                     </Link>
@@ -480,10 +449,7 @@ function SidebarPanel({
         </nav>
 
         {/* Profile */}
-        <div
-          ref={footerRef}
-          className="relative shrink-0 border-t border-border p-3"
-        >
+        <div ref={footerRef} className="relative shrink-0 border-t border-border p-3">
           <AnimatePresence>
             {menuOpen && config && (
               <motion.div
@@ -497,9 +463,7 @@ function SidebarPanel({
                   transformOrigin: collapsed ? "bottom left" : "bottom center",
                 }}
                 className={`absolute rounded-3xl border border-border bg-background p-2 shadow-lg ${
-                  collapsed
-                    ? "bottom-3 inset-s-full ms-2 w-60"
-                    : "inset-x-3 bottom-full mb-2"
+                  collapsed ? "bottom-3 inset-s-full ms-2 w-60" : "inset-x-3 bottom-full mb-2"
                 }`}
               >
                 <AccountMenuItems
@@ -520,9 +484,7 @@ function SidebarPanel({
               aria-hidden
             >
               <span className="size-10 rounded-full bg-foreground/10" />
-              {!collapsed && (
-                <span className="h-4 w-24 rounded-full bg-foreground/10" />
-              )}
+              {!collapsed && <span className="h-4 w-24 rounded-full bg-foreground/10" />}
             </div>
           ) : (
             <motion.button
@@ -544,9 +506,7 @@ function SidebarPanel({
                     <span className="block truncate text-sm font-semibold text-foreground">
                       {name}
                     </span>
-                    <span className="block text-xs text-muted-foreground">
-                      {config.roleLabel}
-                    </span>
+                    <span className="block text-xs text-muted-foreground">{config.roleLabel}</span>
                   </span>
                   <HugeiconsIcon
                     icon={UnfoldMoreIcon}
@@ -786,8 +746,7 @@ function MobileTabBar({
   const slotClass =
     "relative block h-full w-full cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   // Extends the active slot upward so tapping the circle works too
-  const reach =
-    "before:absolute before:inset-x-0 before:-top-7 before:h-7 before:content-['']";
+  const reach = "before:absolute before:inset-x-0 before:-top-7 before:h-7 before:content-['']";
 
   const accountVisual = loading ? (
     <span className="size-6 animate-pulse rounded-full bg-foreground/10" />
@@ -973,12 +932,7 @@ export function AppNavigation() {
           collapsed ? "w-20" : "w-64"
         }`}
       >
-        <SidebarPanel
-          collapsed={collapsed}
-          config={config}
-          user={user}
-          loading={isLoading}
-        />
+        <SidebarPanel collapsed={collapsed} config={config} user={user} loading={isLoading} />
 
         <motion.button
           type="button"

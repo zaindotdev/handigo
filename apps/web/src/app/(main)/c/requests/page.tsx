@@ -16,10 +16,7 @@ import {
 } from "lucide-react";
 
 import { ErrorState } from "@/components/ui/data-state";
-import {
-  getServiceRequests,
-  type ServiceRequest,
-} from "@/mutations/service-request";
+import { getServiceRequests, type ServiceRequest } from "@/mutations/service-request";
 import { getServiceCategories } from "@/mutations/service-category";
 import { PostJobDialog } from "@/components/customer/post-job-dialog";
 import { useSocket } from "@/context/socket-context";
@@ -38,13 +35,7 @@ import {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Priority = "HIGH" | "MEDIUM" | "LOW";
-type RequestFilter =
-  | "ALL"
-  | "PENDING"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "EXPIRED"
-  | Priority;
+type RequestFilter = "ALL" | "PENDING" | "IN_PROGRESS" | "COMPLETED" | "EXPIRED" | Priority;
 
 const filters: Array<{ key: RequestFilter; label: string }> = [
   { key: "ALL", label: "All" },
@@ -119,10 +110,7 @@ function StageTracker({ request }: { request: ServiceRequest }) {
       <div>
         <div className="flex gap-1" aria-hidden>
           {STAGES.map((stage) => (
-            <span
-              key={stage}
-              className="h-1.5 flex-1 rounded-full bg-foreground/10"
-            />
+            <span key={stage} className="h-1.5 flex-1 rounded-full bg-foreground/10" />
           ))}
         </div>
         <p className="mt-2 text-xs font-semibold text-muted-foreground">
@@ -201,10 +189,7 @@ function RequestsPage() {
     };
   }, [queryClient, socket]);
 
-  const requests = useMemo(
-    () => (query.data?.success ? query.data.data.data : []),
-    [query.data],
-  );
+  const requests = useMemo(() => (query.data?.success ? query.data.data.data : []), [query.data]);
 
   const term = search.trim().toLowerCase();
   const visibleRequests = requests.filter(
@@ -285,17 +270,12 @@ function RequestsPage() {
               </h1>
               {hasRequests && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {requests.length} {requests.length === 1 ? "job" : "jobs"} in
-                  total
+                  {requests.length} {requests.length === 1 ? "job" : "jobs"} in total
                 </p>
               )}
             </div>
 
-            <Button
-              size="lg"
-              className="gap-2 rounded-full"
-              onPress={() => setDialogOpen(true)}
-            >
+            <Button size="lg" className="gap-2 rounded-full" onPress={() => setDialogOpen(true)}>
               <Plus className="size-5" aria-hidden />
               New request
             </Button>
@@ -337,10 +317,7 @@ function RequestsPage() {
                 {summary.map((s) => (
                   <div key={s.label}>
                     <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <span
-                        className={`size-2.5 rounded-full ${s.dot}`}
-                        aria-hidden
-                      />
+                      <span className={`size-2.5 rounded-full ${s.dot}`} aria-hidden />
                       {s.label}
                     </dt>
                     <dd className="mt-1 font-display text-3xl font-extrabold leading-none tracking-[-.03em]">
@@ -362,9 +339,7 @@ function RequestsPage() {
               >
                 {filters.map((filter) => {
                   const active = activeFilter === filter.key;
-                  const count = requests.filter((r) =>
-                    matchesFilter(r, filter.key),
-                  ).length;
+                  const count = requests.filter((r) => matchesFilter(r, filter.key)).length;
                   return (
                     <button
                       key={filter.key}
@@ -373,17 +348,13 @@ function RequestsPage() {
                       aria-selected={active}
                       onClick={() => setActiveFilter(filter.key)}
                       className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 pb-3 pt-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                        active
-                          ? "text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
+                        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {filter.label}
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                          active
-                            ? "bg-brand-ink text-white"
-                            : "bg-foreground/5 text-foreground/60"
+                          active ? "bg-brand-ink text-white" : "bg-foreground/5 text-foreground/60"
                         }`}
                       >
                         {count}
@@ -424,9 +395,7 @@ function RequestsPage() {
                   aria-label="Filter requests by priority"
                   value={isPriority(activeFilter) ? activeFilter : "all"}
                   onChange={(value) =>
-                    setActiveFilter(
-                      value === "all" ? "ALL" : (value as Priority),
-                    )
+                    setActiveFilter(value === "all" ? "ALL" : (value as Priority))
                   }
                 >
                   <SelectTrigger className="h-11 w-full rounded-full border border-border px-5 text-sm font-semibold sm:w-44">
@@ -506,9 +475,7 @@ function RequestsPage() {
           {hasRequests && visibleRequests.length === 0 && (
             <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-dashed border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                <p className="font-heading text-lg font-semibold">
-                  Nothing matches this view.
-                </p>
+                <p className="font-heading text-lg font-semibold">Nothing matches this view.</p>
               </div>
               <Button
                 variant="outline"
@@ -573,8 +540,7 @@ function RequestsPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              STATUS_STYLE[request.status] ??
-                              "bg-foreground/5 text-foreground"
+                              STATUS_STYLE[request.status] ?? "bg-foreground/5 text-foreground"
                             }`}
                           >
                             {STATUS_LABEL[request.status] ?? request.status}
@@ -593,17 +559,11 @@ function RequestsPage() {
                         </p>
                         <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
-                            <HandCoins
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <HandCoins className="size-3.5 text-primary" aria-hidden />
                             {offers} {offers === 1 ? "offer" : "offers"}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <CalendarClock
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <CalendarClock className="size-3.5 text-primary" aria-hidden />
                             Until {formatDate(request.bidDeadline)}
                           </span>
                         </p>
@@ -620,9 +580,7 @@ function RequestsPage() {
                           Budget
                         </span>
                         <p className="font-display text-2xl font-extrabold leading-none tracking-[-.03em]">
-                          <span className="me-1 text-xs font-bold text-muted-foreground">
-                            PKR
-                          </span>
+                          <span className="me-1 text-xs font-bold text-muted-foreground">PKR</span>
                           {Number(request.budget).toLocaleString()}
                         </p>
                       </div>

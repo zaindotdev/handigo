@@ -22,8 +22,7 @@ const cookies = [
   {
     name: "oauthState",
     setBy: "Handigo API",
-    purpose:
-      "Protects Google, Facebook, and Apple sign-in from request forgery",
+    purpose: "Protects Google, Facebook, and Apple sign-in from request forgery",
     duration: "Up to 10 minutes",
     category: "Essential",
   },
@@ -52,20 +51,17 @@ export default function CookiePolicyPage() {
         ))}
         <LegalSection title="Your choices">
           <p>
-            These cookies are required to sign in securely and are not used for
-            advertising or cross-site tracking. Blocking them may prevent
-            account features from working. Signing out invalidates the refresh
-            session and clears the applicable authentication cookie.
+            These cookies are required to sign in securely and are not used for advertising or
+            cross-site tracking. Blocking them may prevent account features from working. Signing
+            out invalidates the refresh session and clears the applicable authentication cookie.
           </p>
         </LegalSection>
         <LegalSection title="Other storage and changes">
           <p>
-            The website keeps the short-lived access token and account role in
-            browser storage. The mobile app uses encrypted device storage for
-            session credentials rather than browser cookies. If Handigo
-            introduces optional analytics or advertising technology, this
-            inventory and the consent controls will be updated before that
-            technology is enabled.
+            The website keeps the short-lived access token and account role in browser storage. The
+            mobile app uses encrypted device storage for session credentials rather than browser
+            cookies. If Handigo introduces optional analytics or advertising technology, this
+            inventory and the consent controls will be updated before that technology is enabled.
           </p>
         </LegalSection>
       </ContentShell>

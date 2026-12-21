@@ -51,8 +51,7 @@ export interface CreateBidInput {
 
 // The server rejects an empty update, so at least one field is required
 export type UpdateBidInput =
-  | { amount: number; message?: string }
-  | { amount?: number; message: string };
+  { amount: number; message?: string } | { amount?: number; message: string };
 
 export interface BidListFilters {
   serviceRequestId?: string;
@@ -63,9 +62,7 @@ export const isBidExpired = (bid: Pick<Bid, "expiresAt">) =>
   new Date(bid.expiresAt).getTime() <= Date.now();
 
 // GET /bids  (customers see bids on their requests, technicians see their own)
-export const listBids = (
-  filters: BidListFilters = {},
-): Promise<MutationResult<Bid[]>> =>
+export const listBids = (filters: BidListFilters = {}): Promise<MutationResult<Bid[]>> =>
   unwrap(
     api.get("/bids", {
       headers: authHeaders(),
@@ -82,15 +79,10 @@ export const placeBid = (
   serviceRequestId: string,
   data: CreateBidInput,
 ): Promise<MutationResult<Bid>> =>
-  unwrap(
-    api.post(`/bids/${serviceRequestId}`, data, { headers: authHeaders() }),
-  );
+  unwrap(api.post(`/bids/${serviceRequestId}`, data, { headers: authHeaders() }));
 
 // PUT /bids/:bidId  (technician, only while PENDING and not expired)
-export const updateBid = (
-  bidId: string,
-  data: UpdateBidInput,
-): Promise<MutationResult<Bid>> =>
+export const updateBid = (bidId: string, data: UpdateBidInput): Promise<MutationResult<Bid>> =>
   unwrap(api.put(`/bids/${bidId}`, data, { headers: authHeaders() }));
 
 // POST /bids/:bidId/accept  (customer)

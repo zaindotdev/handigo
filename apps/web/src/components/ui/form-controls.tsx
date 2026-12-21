@@ -1,12 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import {
-  Radio,
-  RadioGroup,
-  Label as AriaLabel,
-  Text,
-} from "react-aria-components";
+import { Radio, RadioGroup, Label as AriaLabel, Text } from "react-aria-components";
 import { Input } from "./input";
 import { Label } from "./label";
 
@@ -24,12 +19,7 @@ export function RadioOptions({
   isDisabled?: boolean;
 }) {
   return (
-    <RadioGroup
-      value={value}
-      onChange={onChange}
-      isDisabled={isDisabled}
-      className="space-y-3"
-    >
+    <RadioGroup value={value} onChange={onChange} isDisabled={isDisabled} className="space-y-3">
       <AriaLabel className="text-small font-semibold">{label}</AriaLabel>
       <div className="grid gap-3 sm:grid-cols-2">
         {options.map((option) => (
@@ -44,14 +34,10 @@ export function RadioOptions({
                   aria-hidden="true"
                   className="flex size-5 shrink-0 items-center justify-center rounded-full border border-input-border"
                 >
-                  {isSelected && (
-                    <span className="size-3 rounded-full bg-primary" />
-                  )}
+                  {isSelected && <span className="size-3 rounded-full bg-primary" />}
                 </span>
                 <span>
-                  <span className="block text-small font-medium">
-                    {option.label}
-                  </span>
+                  <span className="block text-small font-medium">{option.label}</span>
                   {option.description && (
                     <span className="mt-1 block text-small text-muted-foreground">
                       {option.description}
@@ -111,12 +97,7 @@ export function DateTimeField({
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
-      <Input
-        {...props}
-        id={id}
-        type={type}
-        aria-describedby={helper ? `${id}-hint` : undefined}
-      />
+      <Input {...props} id={id} type={type} aria-describedby={helper ? `${id}-hint` : undefined} />
       {helper && (
         <p id={`${id}-hint`} className="text-small text-muted-foreground">
           {helper}
@@ -139,19 +120,9 @@ export function SearchBar({
   );
 }
 
-export function FormHint({
-  id,
-  children,
-}: {
-  id: string;
-  children: ReactNode;
-}) {
+export function FormHint({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <Text
-      slot="description"
-      id={id}
-      className="text-small text-muted-foreground"
-    >
+    <Text slot="description" id={id} className="text-small text-muted-foreground">
       {children}
     </Text>
   );

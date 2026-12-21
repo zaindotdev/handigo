@@ -3,12 +3,7 @@ import { BidController } from "../controllers/bid.controller";
 import { authenticate } from "../middlewares/authenticate";
 import { validate, validateParams } from "../middlewares/validate";
 import { requireRole } from "../middlewares/requireRole";
-import {
-  createBidSchema,
-  updateBidSchema,
-  bidIdSchema,
-  bidListSchema,
-} from "validations";
+import { createBidSchema, updateBidSchema, bidIdSchema, bidListSchema } from "validations";
 
 const router = Router();
 
@@ -20,12 +15,7 @@ router.get(
   BidController.list,
 );
 
-router.get(
-  "/:id",
-  authenticate,
-  validateParams(bidIdSchema),
-  BidController.getById,
-);
+router.get("/:id", authenticate, validateParams(bidIdSchema), BidController.getById);
 
 router.post(
   "/:id",

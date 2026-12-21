@@ -14,11 +14,7 @@ const defaults = {
 export type AuthRateAction = keyof typeof defaults;
 export interface AuthRateStore {
   status?: string;
-  eval(
-    script: string,
-    keyCount: number,
-    ...args: (string | number)[]
-  ): Promise<unknown>;
+  eval(script: string, keyCount: number, ...args: (string | number)[]): Promise<unknown>;
 }
 
 // One atomic operation counts both buckets and preserves their original TTLs.
@@ -36,9 +32,7 @@ return retry
 
 function positiveEnv(name: string, fallback: number, maximum: number) {
   const value = Number(process.env[name]);
-  return Number.isInteger(value) && value > 0 && value <= maximum
-    ? value
-    : fallback;
+  return Number.isInteger(value) && value > 0 && value <= maximum ? value : fallback;
 }
 
 export function authRateOptions(action: AuthRateAction) {
@@ -70,14 +64,11 @@ export function createAuthRateLimit(
     }),
 ): RequestHandler {
   return async (req, res, next) => {
-    const hash = (value: string) =>
-      createHash("sha256").update(value).digest("hex");
+    const hash = (value: string) => createHash("sha256").update(value).digest("hex");
     const ip = req.ip ?? req.socket.remoteAddress ?? "unknown";
     const keys = [`rate:auth:${action}:ip:${hash(ip)}`];
     const limits = [options.limit * options.ipMultiplier];
-    const email =
-      req.user?.email ??
-      (typeof req.body?.email === "string" ? req.body.email : "");
+    const email = req.user?.email ?? (typeof req.body?.email === "string" ? req.body.email : "");
     const normalizedEmail = email.trim().toLowerCase();
 
     if (normalizedEmail) {
@@ -87,32 +78,19 @@ export function createAuthRateLimit(
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      if (store.status && store.status !== "ready")
-        throw new Error("Rate store not ready");
+      if (store.status && store.status !== "ready") throw new Error("Rate store not ready");
       const timeout = new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(
-          () => reject(new Error("Rate store timeout")),
-          options.timeoutMs,
-        );
+        timer = setTimeout(() => reject(new Error("Rate store timeout")), options.timeoutMs);
       });
       const result = await Promise.race([
-        store.eval(
-          authRateScript,
-          keys.length,
-          ...keys,
-          options.windowSeconds,
-          ...limits,
-        ),
+        store.eval(authRateScript, keys.length, ...keys, options.windowSeconds, ...limits),
         timeout,
       ]);
       const retryAfter = Number(result);
       if (!Number.isFinite(retryAfter) || retryAfter < 0)
         throw new Error("Invalid rate store result");
       if (retryAfter > 0) {
-        res.setHeader(
-          "Retry-After",
-          String(Math.max(1, Math.ceil(retryAfter))),
-        );
+        res.setHeader("Retry-After", String(Math.max(1, Math.ceil(retryAfter))));
         ApiResponse.error(
           res,
           "Too many authentication attempts. Try again later.",

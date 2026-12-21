@@ -7,13 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { toast } from "sonner";
 
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -45,10 +39,7 @@ import {
   submitTechnicianVerification,
   type TechnicianProfile,
 } from "@/mutations/technician";
-import {
-  getServiceCategories,
-  type ServiceCategory,
-} from "@/mutations/service-category";
+import { getServiceCategories, type ServiceCategory } from "@/mutations/service-category";
 import type { Address, MutationResult } from "@/mutations/helper";
 import { reverseGeocodeAddress } from "@/mutations/geocoding";
 
@@ -97,9 +88,7 @@ function useGeolocation() {
     };
 
     if (!navigator.geolocation) {
-      toast.error(
-        "Location is not supported by this browser. Fill in your address by hand.",
-      );
+      toast.error("Location is not supported by this browser. Fill in your address by hand.");
       return;
     }
     setStatus("locating");
@@ -110,10 +99,7 @@ function useGeolocation() {
           longitude: pos.coords.longitude,
         };
         setCoords(coordinates);
-        const result = await reverseGeocodeAddress(
-          coordinates.latitude,
-          coordinates.longitude,
-        );
+        const result = await reverseGeocodeAddress(coordinates.latitude, coordinates.longitude);
         if (!result.success) {
           fail(result.errors.form?.[0] ?? "The address could not be resolved.");
           return;
@@ -219,18 +205,11 @@ function StateCard({
       <h2 className="mt-6 text-balance font-display text-3xl font-extrabold leading-[.95] tracking-[-.04em] sm:text-5xl">
         {title}
       </h2>
-      <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">
-        {description}
-      </p>
+      <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">{description}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         {primary.href ? (
-          <LinkButton
-            href={primary.href}
-            variant="on-dark"
-            size="lg"
-            className="rounded-full"
-          >
+          <LinkButton href={primary.href} variant="on-dark" size="lg" className="rounded-full">
             {primary.label}
           </LinkButton>
         ) : (
@@ -242,10 +221,7 @@ function StateCard({
             onClick={primary.onClick}
             isDisabled={primary.loading}
           >
-            <RotateCw
-              className={`size-4 ${primary.loading ? "animate-spin" : ""}`}
-              aria-hidden
-            />
+            <RotateCw className={`size-4 ${primary.loading ? "animate-spin" : ""}`} aria-hidden />
             {primary.label}
           </Button>
         )}
@@ -297,12 +273,8 @@ function InlineState({
           <Icon className="size-5" aria-hidden />
         </span>
         <div>
-          <p className="font-heading text-base font-semibold text-brand-ink">
-            {title}
-          </p>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            {description}
-          </p>
+          <p className="font-heading text-base font-semibold text-brand-ink">{title}</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">{description}</p>
         </div>
       </div>
       <Button
@@ -312,10 +284,7 @@ function InlineState({
         onClick={onAction}
         isDisabled={loading}
       >
-        <RotateCw
-          className={`size-4 ${loading ? "animate-spin" : ""}`}
-          aria-hidden
-        />
+        <RotateCw className={`size-4 ${loading ? "animate-spin" : ""}`} aria-hidden />
         {actionLabel}
       </Button>
     </div>
@@ -374,10 +343,7 @@ function StepBar({
       {steps.length === 0 ? (
         <div className="grid grid-cols-3 gap-2 px-4 py-4 sm:px-8" aria-hidden>
           {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="h-10 animate-pulse rounded-full bg-foreground/10"
-            />
+            <span key={i} className="h-10 animate-pulse rounded-full bg-foreground/10" />
           ))}
         </div>
       ) : (
@@ -418,11 +384,7 @@ function StepBar({
                   className={[
                     "truncate text-sm font-semibold transition-colors",
                     active ? "inline" : "hidden sm:inline",
-                    active
-                      ? "text-foreground"
-                      : done
-                        ? "text-foreground/70"
-                        : "text-foreground/40",
+                    active ? "text-foreground" : done ? "text-foreground/70" : "text-foreground/40",
                   ].join(" ")}
                 >
                   {s.label}
@@ -461,8 +423,7 @@ export const OnboardingClient = () => {
     MutationResult<CustomerProfile> | MutationResult<TechnicianProfile>
   >({
     queryKey: ["profile", role],
-    queryFn: () =>
-      role === "CUSTOMER" ? getCustomerProfile() : getTechnicianProfile(),
+    queryFn: () => (role === "CUSTOMER" ? getCustomerProfile() : getTechnicianProfile()),
     enabled: !!role,
     retry: false,
   });
@@ -477,11 +438,7 @@ export const OnboardingClient = () => {
   const stillDeciding = meLoading || (!!role && profileLoading);
 
   const steps =
-    role === "CUSTOMER"
-      ? CUSTOMER_STEPS
-      : role === "TECHNICIAN"
-        ? TECHNICIAN_STEPS
-        : [];
+    role === "CUSTOMER" ? CUSTOMER_STEPS : role === "TECHNICIAN" ? TECHNICIAN_STEPS : [];
   const meta = steps[step - 1];
 
   return (
@@ -507,8 +464,7 @@ export const OnboardingClient = () => {
                   transition={{ duration: 0.3, ease: EASE }}
                 >
                   <h1 className="mt-3 text-balance font-display text-5xl font-extrabold leading-[.92] tracking-[-.04em] text-brand-ink sm:text-7xl">
-                    {meta?.title}{" "}
-                    <span className="text-primary">{meta?.accent}</span>
+                    {meta?.title} <span className="text-primary">{meta?.accent}</span>
                   </h1>
                   <p className="mt-5 max-w-md text-pretty leading-7 text-muted-foreground">
                     {meta?.hint}
@@ -589,10 +545,9 @@ const CustomerOnboarding = ({ step, setStep }: StepProps) => {
       }),
     onSuccess: async (result) => {
       if (!result.success) {
-        toast.error(
-          result.errors.form?.[0] ?? "Something went wrong. Please try again.",
-          { action: { label: "Try again", onClick: () => mutation.mutate() } },
-        );
+        toast.error(result.errors.form?.[0] ?? "Something went wrong. Please try again.", {
+          action: { label: "Try again", onClick: () => mutation.mutate() },
+        });
         return;
       }
       await UpdateAccountMutation({ hadOnboarded: true });
@@ -736,15 +691,11 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
     retry: false,
   });
 
-  const categories: ServiceCategory[] = categoriesResult?.success
-    ? categoriesResult.data
-    : [];
+  const categories: ServiceCategory[] = categoriesResult?.success ? categoriesResult.data : [];
 
   const categoriesFailed =
-    !categoriesLoading &&
-    (categoriesError || categoriesResult?.success === false);
-  const categoriesEmpty =
-    !categoriesLoading && !categoriesFailed && categories.length === 0;
+    !categoriesLoading && (categoriesError || categoriesResult?.success === false);
+  const categoriesEmpty = !categoriesLoading && !categoriesFailed && categories.length === 0;
 
   const profileMutation = useMutation({
     mutationFn: () =>
@@ -759,15 +710,12 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
       }),
     onSuccess: (result) => {
       if (!result.success) {
-        toast.error(
-          result.errors.form?.[0] ?? "Something went wrong. Please try again.",
-          {
-            action: {
-              label: "Try again",
-              onClick: () => profileMutation.mutate(),
-            },
+        toast.error(result.errors.form?.[0] ?? "Something went wrong. Please try again.", {
+          action: {
+            label: "Try again",
+            onClick: () => profileMutation.mutate(),
           },
-        );
+        });
         return;
       }
       // No invalidateQueries here. A saved profile should not trigger the
@@ -786,15 +734,12 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
     mutationFn: (files: File[]) => submitTechnicianVerification(files),
     onSuccess: async (result, files) => {
       if (!result.success) {
-        toast.error(
-          result.errors.form?.[0] ?? "Something went wrong. Please try again.",
-          {
-            action: {
-              label: "Try again",
-              onClick: () => verificationMutation.mutate(files),
-            },
+        toast.error(result.errors.form?.[0] ?? "Something went wrong. Please try again.", {
+          action: {
+            label: "Try again",
+            onClick: () => verificationMutation.mutate(files),
           },
-        );
+        });
         return;
       }
       await UpdateAccountMutation({ hadOnboarded: true });
@@ -819,11 +764,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
     draft.serviceRadiusInKm.length > 0 &&
     draft.serviceCategoryIds.length > 0;
 
-  const canSubmitStep2 = !!(
-    draft.address.street &&
-    draft.address.city &&
-    draft.address.country
-  );
+  const canSubmitStep2 = !!(draft.address.street && draft.address.city && draft.address.country);
 
   const canVerify = !!cnicFront && !!cnicBack;
 
@@ -857,23 +798,17 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                   placeholder="Tell customers about your experience and specialties"
                   rows={4}
                   value={draft.bio}
-                  onChange={(e) =>
-                    setDraft((d) => ({ ...d, bio: e.target.value }))
-                  }
+                  onChange={(e) => setDraft((d) => ({ ...d, bio: e.target.value }))}
                   className={textareaClass}
                 />
-                <FieldDescription
-                  className={bioShort ? "text-danger-strong" : undefined}
-                >
+                <FieldDescription className={bioShort ? "text-danger-strong" : undefined}>
                   {bioLength}/{BIO_MIN_LENGTH} characters minimum
                 </FieldDescription>
               </Field>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="experienceYears">
-                    Years of experience
-                  </FieldLabel>
+                  <FieldLabel htmlFor="experienceYears">Years of experience</FieldLabel>
                   <Input
                     id="experienceYears"
                     type="number"
@@ -889,9 +824,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                   />
                 </Field>
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="serviceRadiusInKm">
-                    Service radius (km)
-                  </FieldLabel>
+                  <FieldLabel htmlFor="serviceRadiusInKm">Service radius (km)</FieldLabel>
                   <Input
                     id="serviceRadiusInKm"
                     type="number"
@@ -952,14 +885,9 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                 <Switch
                   id="availabilityStatus"
                   isSelected={draft.availabilityStatus}
-                  onChange={(checked) =>
-                    setDraft((d) => ({ ...d, availabilityStatus: checked }))
-                  }
+                  onChange={(checked) => setDraft((d) => ({ ...d, availabilityStatus: checked }))}
                 />
-                <FieldLabel
-                  htmlFor="availabilityStatus"
-                  className="font-normal"
-                >
+                <FieldLabel htmlFor="availabilityStatus" className="font-normal">
                   Available for new jobs right away
                 </FieldLabel>
               </Field>
@@ -971,8 +899,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                 isDisabled={!canContinueStep1}
                 className={`${primaryBtn} w-full gap-2`}
               >
-                Continue to address{" "}
-                <ArrowRight className="size-5" aria-hidden />
+                Continue to address <ArrowRight className="size-5" aria-hidden />
               </Button>
             </FieldGroup>
           </FieldSet>
@@ -992,9 +919,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                 coords={coords}
                 status={geoStatus}
                 onLocate={() =>
-                  locate((address) =>
-                    setDraft((current) => ({ ...current, address })),
-                  )
+                  locate((address) => setDraft((current) => ({ ...current, address })))
                 }
               />
 
@@ -1015,9 +940,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                   isDisabled={!canSubmitStep2 || profileMutation.isPending}
                   className={`${primaryBtn} flex-1`}
                 >
-                  {profileMutation.isPending
-                    ? "Saving…"
-                    : "Continue to verification"}
+                  {profileMutation.isPending ? "Saving…" : "Continue to verification"}
                 </Button>
               </div>
             </FieldGroup>
@@ -1034,21 +957,13 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                   <ShieldCheck className="size-5" aria-hidden />
                 </span>
                 <p className="pt-1 text-sm leading-6 text-white/75">
-                  Upload clear photos of both sides of your CNIC or national ID
-                  card. This helps customers trust who they&apos;re booking.
+                  Upload clear photos of both sides of your CNIC or national ID card. This helps
+                  customers trust who they&apos;re booking.
                 </p>
               </div>
 
-              <DocumentUpload
-                label="CNIC front"
-                file={cnicFront}
-                onChange={setCnicFront}
-              />
-              <DocumentUpload
-                label="CNIC back"
-                file={cnicBack}
-                onChange={setCnicBack}
-              />
+              <DocumentUpload label="CNIC front" file={cnicFront} onChange={setCnicFront} />
+              <DocumentUpload label="CNIC back" file={cnicBack} onChange={setCnicBack} />
 
               <div className="flex gap-3 pt-2">
                 <Button
@@ -1067,9 +982,7 @@ const TechnicianOnboarding = ({ step, setStep }: StepProps) => {
                   isDisabled={!canVerify || verificationMutation.isPending}
                   className={`${primaryBtn} flex-1`}
                 >
-                  {verificationMutation.isPending
-                    ? "Submitting…"
-                    : "Submit for verification"}
+                  {verificationMutation.isPending ? "Submitting…" : "Submit for verification"}
                 </Button>
               </div>
             </FieldGroup>
@@ -1113,11 +1026,7 @@ const LocationField = ({
         ) : (
           <LocateFixed className="size-4" aria-hidden />
         )}
-        {status === "locating"
-          ? "Locating…"
-          : coords
-            ? "Update"
-            : "Use my location"}
+        {status === "locating" ? "Locating…" : coords ? "Update" : "Use my location"}
       </Button>
     </div>
   </Field>
@@ -1209,20 +1118,12 @@ const DocumentUpload = ({
       >
         <span className="flex min-w-0 items-center gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
-            {file ? (
-              <Check className="size-4" strokeWidth={3} />
-            ) : (
-              <Upload className="size-4" />
-            )}
+            {file ? <Check className="size-4" strokeWidth={3} /> : <Upload className="size-4" />}
           </span>
           <span className="truncate">{file ? file.name : "Choose a file"}</span>
         </span>
-        {file && (
-          <span className="shrink-0 text-xs font-semibold text-primary">
-            Replace
-          </span>
-        )}
-      </motion.label      >
+        {file && <span className="shrink-0 text-xs font-semibold text-primary">Replace</span>}
+      </motion.label>
       <Input
         id={inputId}
         type="file"

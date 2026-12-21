@@ -23,10 +23,7 @@ export function HeroSection() {
             className="flex w-full justify-start gap-[.25em] whitespace-nowrap text-left font-display text-[12.4vw] font-extrabold leading-none tracking-[-.04em]"
           >
             {WORDS.map((word, index) => (
-              <span
-                key={word.text}
-                className="inline-block overflow-hidden pb-[.08em] pt-[.14em]"
-              >
+              <span key={word.text} className="inline-block overflow-hidden pb-[.08em] pt-[.14em]">
                 <motion.span
                   className={`inline-block ${word.color}`}
                   initial={{ y: "110%", opacity: 0 }}

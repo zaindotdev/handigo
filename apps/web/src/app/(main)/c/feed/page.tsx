@@ -19,10 +19,7 @@ import {
 import { GetMeQuery } from "@/mutations/auth";
 import { getServiceRequests } from "@/mutations/service-request";
 import { getServiceCategories } from "@/mutations/service-category";
-import {
-  getUnreadNotificationCount,
-  notificationKeys,
-} from "@/mutations/notifications";
+import { getUnreadNotificationCount, notificationKeys } from "@/mutations/notifications";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/data-state";
@@ -148,11 +145,7 @@ const CustomerFeedPage = () => {
       });
     };
 
-    const events = [
-      "job.completion-requested",
-      "job.completion-rejected",
-      "job.completed",
-    ];
+    const events = ["job.completion-requested", "job.completion-rejected", "job.completed"];
 
     events.forEach((event) => {
       socket.on(event, refreshRequests);
@@ -176,11 +169,8 @@ const CustomerFeedPage = () => {
   const firstName = meData?.success ? meData.data.firstName : null;
 
   const stats = useMemo(() => {
-    const count = (s: string[]) =>
-      requests.filter((r) => s.includes(r.status)).length;
-    const needsReview = requests.filter(
-      (r) => r.contract?.status === "COMPLETION_REQUESTED",
-    );
+    const count = (s: string[]) => requests.filter((r) => s.includes(r.status)).length;
+    const needsReview = requests.filter((r) => r.contract?.status === "COMPLETION_REQUESTED");
     return {
       open: count(["PENDING"]),
       offers: requests.reduce((sum, r) => sum + (r.bids?.length ?? 0), 0),
@@ -192,9 +182,7 @@ const CustomerFeedPage = () => {
 
   const activeFilter = FILTERS.find((f) => f.key === filter)!;
   const visible = activeFilter.statuses
-    ? requests.filter((r) =>
-        (activeFilter.statuses as readonly string[]).includes(r.status),
-      )
+    ? requests.filter((r) => (activeFilter.statuses as readonly string[]).includes(r.status))
     : requests;
 
   const failed = requestsError || requestsData?.success === false;
@@ -268,9 +256,7 @@ const CustomerFeedPage = () => {
   const heroContent = (
     <>
       <div className="flex items-start justify-between gap-4">
-        <span className="text-base font-semibold sm:text-lg">
-          {heroTile.label}
-        </span>
+        <span className="text-base font-semibold sm:text-lg">{heroTile.label}</span>
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none">
           <ArrowUpRight className="size-5" aria-hidden />
         </span>
@@ -310,10 +296,7 @@ const CustomerFeedPage = () => {
                     { text: "Hi,", color: "text-brand-ink" },
                     { text: `${firstName ?? "there"}.`, color: "text-primary" },
                   ].map((word, index) => (
-                    <span
-                      key={word.text}
-                      className="inline-block overflow-hidden pb-[.08em]"
-                    >
+                    <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                       <motion.span
                         className={`inline-block ${word.color}`}
                         variants={{
@@ -427,9 +410,7 @@ const CustomerFeedPage = () => {
                     index === 2 ? "col-span-2" : ""
                   }`}
                 >
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {tile.label}
-                  </span>
+                  <span className="text-sm font-medium text-muted-foreground">{tile.label}</span>
                   <span className="font-display text-5xl font-extrabold leading-none tracking-[-.04em] text-primary sm:text-6xl">
                     {tile.value}
                   </span>
@@ -440,11 +421,7 @@ const CustomerFeedPage = () => {
 
           {/* Filters */}
           {hasRequests && (
-            <div
-              role="tablist"
-              aria-label="Filter jobs"
-              className="mt-10 flex flex-wrap gap-2"
-            >
+            <div role="tablist" aria-label="Filter jobs" className="mt-10 flex flex-wrap gap-2">
               {FILTERS.map((f) => {
                 const active = filter === f.key;
                 return (
@@ -532,9 +509,7 @@ const CustomerFeedPage = () => {
           {/* Filter empty */}
           {hasRequests && visible.length === 0 && (
             <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-dashed border-border bg-background/60 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-heading text-lg font-semibold text-brand-ink">
-                Nothing here yet.
-              </p>
+              <p className="font-heading text-lg font-semibold text-brand-ink">Nothing here yet.</p>
               <Button
                 variant="outline"
                 className="h-11 rounded-full px-5"
@@ -549,11 +524,8 @@ const CustomerFeedPage = () => {
           {hasRequests && visible.length > 0 && (
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {visible.map((request, index) => {
-                const category = categories.find(
-                  (item) => item.id === request.serviceCategoryId,
-                );
-                const needsReview =
-                  request.contract?.status === "COMPLETION_REQUESTED";
+                const category = categories.find((item) => item.id === request.serviceCategoryId);
+                const needsReview = request.contract?.status === "COMPLETION_REQUESTED";
                 const offers = request.bids?.length ?? 0;
                 const high = request.urgencyLevel?.toUpperCase() === "HIGH";
                 const coverImage = request.imageUrls?.[0];
@@ -599,10 +571,7 @@ const CustomerFeedPage = () => {
                               className="flex size-full items-center justify-center text-white/25"
                               aria-hidden
                             >
-                              <ImageIcon
-                                className="size-10"
-                                strokeWidth={1.4}
-                              />
+                              <ImageIcon className="size-10" strokeWidth={1.4} />
                             </div>
                           )}
 
@@ -615,8 +584,7 @@ const CustomerFeedPage = () => {
                             <div className="flex flex-wrap items-center gap-2">
                               <span
                                 className={`rounded-full px-3 py-1.5 text-[11px] font-bold shadow-sm backdrop-blur-sm ${
-                                  STATUS_STYLE[request.status] ??
-                                  "bg-card text-foreground"
+                                  STATUS_STYLE[request.status] ?? "bg-card text-foreground"
                                 }`}
                               >
                                 {STATUS_LABEL[request.status] ?? request.status}
@@ -660,9 +628,7 @@ const CustomerFeedPage = () => {
 
                           {/* Price */}
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-xs font-semibold text-muted-foreground">
-                              PKR
-                            </span>
+                            <span className="text-xs font-semibold text-muted-foreground">PKR</span>
                             <span className="font-display text-3xl font-extrabold leading-none tracking-tight text-brand-ink">
                               {Number(request.budget).toLocaleString()}
                             </span>
@@ -671,18 +637,12 @@ const CustomerFeedPage = () => {
                           {/* Metadata */}
                           <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/70 pt-3">
                             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                              <Send
-                                className="size-3.5 text-primary"
-                                aria-hidden
-                              />
+                              <Send className="size-3.5 text-primary" aria-hidden />
                               {offers} {offers === 1 ? "offer" : "offers"}
                             </span>
 
                             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                              <CalendarClock
-                                className="size-3.5 text-primary"
-                                aria-hidden
-                              />
+                              <CalendarClock className="size-3.5 text-primary" aria-hidden />
                               {formatShortDate(request.bidDeadline)}
                             </span>
                           </div>
@@ -690,9 +650,7 @@ const CustomerFeedPage = () => {
                           {/* Review CTA */}
                           {needsReview && (
                             <div className="flex items-center justify-between gap-3 rounded-xl bg-brand-ink px-3.5 py-3 text-white transition-colors group-hover:bg-brand-ink/90">
-                              <span className="text-xs font-semibold">
-                                Review completed work
-                              </span>
+                              <span className="text-xs font-semibold">Review completed work</span>
 
                               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
                                 <ArrowRight className="size-3.5" aria-hidden />

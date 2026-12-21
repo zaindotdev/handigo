@@ -6,11 +6,6 @@ import { validate } from "../middlewares/validate";
 
 const router = Router();
 
-router.get(
-  "/reverse",
-  authenticate,
-  validate(reverseGeocodeSchema),
-  GeocodingController.reverse,
-);
+router.get("/reverse", authenticate, validate(reverseGeocodeSchema), GeocodingController.reverse);
 
 export { router as GeocodingRouter };

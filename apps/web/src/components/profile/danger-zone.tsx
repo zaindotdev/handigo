@@ -5,15 +5,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { CircleAlert, Loader2 } from "lucide-react";
-import { Dialog, DialogHeader, DialogDescription, DialogFooter, DialogTitle,  } from "../ui/dialog";
+import { Dialog, DialogHeader, DialogDescription, DialogFooter, DialogTitle } from "../ui/dialog";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { Alert, AlertDescription } from "../ui/alert";
 
-
-
 const dateFormat = new Intl.DateTimeFormat("en-PK", { dateStyle: "long" });
-
 
 export function DangerZone({
   scheduledFor,
@@ -81,9 +78,7 @@ export function DangerZone({
             isDisabled={cancelMutation.isPending}
             onPress={() => cancelMutation.mutate()}
           >
-            {cancelMutation.isPending && (
-              <Loader2 className="size-4 animate-spin" />
-            )}
+            {cancelMutation.isPending && <Loader2 className="size-4 animate-spin" />}
             Cancel deletion
           </Button>
         ) : (
@@ -105,8 +100,8 @@ export function DangerZone({
           <DialogHeader>
             <DialogTitle>Delete your account?</DialogTitle>
             <DialogDescription>
-              Your account will be scheduled for permanent deletion and you
-              will be logged out. Type DELETE to confirm.
+              Your account will be scheduled for permanent deletion and you will be logged out. Type
+              DELETE to confirm.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -135,23 +130,15 @@ export function DangerZone({
               </Alert>
             )}
             <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onPress={() => setOpen(false)}
-              >
+              <Button type="button" variant="outline" onPress={() => setOpen(false)}>
                 Keep my account
               </Button>
               <Button
                 type="submit"
                 className="bg-destructive text-white hover:bg-destructive/90"
-                isDisabled={
-                  confirmText !== "DELETE" || requestMutation.isPending
-                }
+                isDisabled={confirmText !== "DELETE" || requestMutation.isPending}
               >
-                {requestMutation.isPending && (
-                  <Loader2 className="size-4 animate-spin" />
-                )}
+                {requestMutation.isPending && <Loader2 className="size-4 animate-spin" />}
                 Delete account
               </Button>
             </DialogFooter>

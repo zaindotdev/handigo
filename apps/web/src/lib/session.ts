@@ -27,8 +27,12 @@ export function getSession(): Session | null {
     if (!["customer", "technician", "admin"].includes(parsed.accountType)) return null;
     const metadata = JSON.stringify({ accountType: parsed.accountType });
     if (raw !== metadata) localStorage.setItem(SESSION_KEY, metadata);
-    const cookie = document.cookie.split(";").find((value) => value.trim().startsWith("accessToken="));
-    const accessToken = cookie ? decodeURIComponent(cookie.trim().slice("accessToken=".length)) : "";
+    const cookie = document.cookie
+      .split(";")
+      .find((value) => value.trim().startsWith("accessToken="));
+    const accessToken = cookie
+      ? decodeURIComponent(cookie.trim().slice("accessToken=".length))
+      : "";
     return { accountType: parsed.accountType, accessToken };
   } catch {
     return null;

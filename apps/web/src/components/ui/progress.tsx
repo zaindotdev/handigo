@@ -90,20 +90,13 @@ function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
-function ProgressIndicator({
-  className,
-  style,
-  ...props
-}: React.ComponentProps<"span">) {
+function ProgressIndicator({ className, style, ...props }: React.ComponentProps<"span">) {
   const { percentage, isIndeterminate } = useProgress();
 
   return (
     <span
       data-slot="progress-indicator"
-      className={cn(
-        "h-full bg-primary transition-[width] duration-220 ease-standard",
-        className,
-      )}
+      className={cn("h-full bg-primary transition-[width] duration-220 ease-standard", className)}
       style={{
         ...style,
         width: `${isIndeterminate ? 100 : (percentage ?? 0)}%`,
@@ -133,10 +126,7 @@ function ProgressValue({
   const { valueText } = useProgress();
   return (
     <span
-      className={cn(
-        "ms-auto text-sm text-muted-foreground tabular-nums",
-        className,
-      )}
+      className={cn("ms-auto text-sm text-muted-foreground tabular-nums", className)}
       data-slot="progress-value"
       {...props}
     >
@@ -145,10 +135,4 @@ function ProgressValue({
   );
 }
 
-export {
-  Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
-};
+export { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue };

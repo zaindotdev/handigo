@@ -20,11 +20,7 @@ const router = Router();
 router.use(authenticate, requireRole("ADMIN"));
 router.get("/dashboard", AdminController.dashboard);
 router.get("/users", validate(adminUserListSchema), AdminController.listUsers);
-router.get(
-  "/users/:id",
-  validateParams(adminIdSchema),
-  AdminController.getUser,
-);
+router.get("/users/:id", validateParams(adminIdSchema), AdminController.getUser);
 router.patch(
   "/users/:id/status",
   validateParams(adminIdSchema),
@@ -42,16 +38,8 @@ router.patch(
   validate(reviewVerificationByIdSchema),
   AdminController.reviewVerification,
 );
-router.get(
-  "/disputes",
-  validate(disputeListSchema),
-  AdminController.listDisputes,
-);
-router.get(
-  "/disputes/:id",
-  validateParams(disputeIdSchema),
-  AdminController.getDispute,
-);
+router.get("/disputes", validate(disputeListSchema), AdminController.listDisputes);
+router.get("/disputes/:id", validateParams(disputeIdSchema), AdminController.getDispute);
 router.patch(
   "/disputes/:id/review",
   validateParams(disputeIdSchema),

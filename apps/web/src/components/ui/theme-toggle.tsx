@@ -22,8 +22,7 @@ function isDark() {
   const theme = document.documentElement.dataset.theme;
   return (
     theme === "dark" ||
-    (theme !== "light" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches)
+    (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)
   );
 }
 

@@ -16,9 +16,7 @@ export function AdminPageHeader({
       <div>
         <p className="text-small font-medium text-primary">{eyebrow}</p>
         <h1 className="mt-2 font-heading text-h1 font-semibold">{title}</h1>
-        <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">
-          {description}
-        </p>
+        <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">{description}</p>
       </div>
       {actions}
     </header>

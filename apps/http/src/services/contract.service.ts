@@ -22,8 +22,7 @@ const contractInclude = {
 } as const;
 
 async function publishStatus(
-  name:
-    "job.completion-requested" | "job.completion-rejected" | "job.completed",
+  name: "job.completion-requested" | "job.completion-rejected" | "job.completed",
   payload: JobStatusEvent,
 ) {
   try {
@@ -60,8 +59,7 @@ export class ContractService {
     if (
       !serviceRequest ||
       !acceptedBid ||
-      (serviceRequest.status !== "IN_PROGRESS" &&
-        serviceRequest.status !== "COMPLETED")
+      (serviceRequest.status !== "IN_PROGRESS" && serviceRequest.status !== "COMPLETED")
     ) {
       return null;
     }
@@ -98,26 +96,19 @@ export class ContractService {
     actor: ContractActor,
   ) {
     const isCustomer = contract.serviceRequest.customer.userId === actor.id;
-    const isTechnician =
-      contract.serviceRequest.technician?.userId === actor.id;
+    const isTechnician = contract.serviceRequest.technician?.userId === actor.id;
     if (!isCustomer && !isTechnician && actor.role !== "ADMIN") {
       throw new Error("You do not have permission to access this contract");
     }
   }
 
-  public static async getByServiceRequest(
-    serviceRequestId: string,
-    actor: ContractActor,
-  ) {
+  public static async getByServiceRequest(serviceRequestId: string, actor: ContractActor) {
     const contract = await this.findContract(serviceRequestId);
     this.authorize(contract, actor);
     return contract;
   }
 
-  public static async requestCompletion(
-    serviceRequestId: string,
-    technicianUserId: string,
-  ) {
+  public static async requestCompletion(serviceRequestId: string, technicianUserId: string) {
     const contract = await this.findContract(serviceRequestId);
     if (contract.serviceRequest.technician?.userId !== technicianUserId) {
       throw new Error("Only the assigned technician can request completion");
@@ -150,18 +141,12 @@ export class ContractService {
     return result;
   }
 
-  public static async confirmCompletion(
-    serviceRequestId: string,
-    customerUserId: string,
-  ) {
+  public static async confirmCompletion(serviceRequestId: string, customerUserId: string) {
     const contract = await this.findContract(serviceRequestId);
     if (contract.serviceRequest.customer.userId !== customerUserId) {
       throw new Error("Only the customer can confirm completion");
     }
-    if (
-      contract.status === "COMPLETED" &&
-      contract.serviceRequest.status === "COMPLETED"
-    ) {
+    if (contract.status === "COMPLETED" && contract.serviceRequest.status === "COMPLETED") {
       return contract;
     }
     if (
@@ -196,10 +181,7 @@ export class ContractService {
     return this.findContract(serviceRequestId);
   }
 
-  public static async rejectCompletion(
-    serviceRequestId: string,
-    customerUserId: string,
-  ) {
+  public static async rejectCompletion(serviceRequestId: string, customerUserId: string) {
     const contract = await this.findContract(serviceRequestId);
     if (contract.serviceRequest.customer.userId !== customerUserId) {
       throw new Error("Only the customer can reject completion");
@@ -231,9 +213,7 @@ export class ContractService {
     return result;
   }
 
-  public static async getContractsForCustomer(
-    customerUserId: string
-  ): Promise<Contract[]> {
+  public static async getContractsForCustomer(customerUserId: string): Promise<Contract[]> {
     const contracts = await prisma.contract.findMany({
       where: {
         serviceRequest: {
@@ -254,9 +234,7 @@ export class ContractService {
     return contracts;
   }
 
-  public static async getContractsForTechnician(
-    technicianUserId: string
-  ): Promise<Contract[]> {
+  public static async getContractsForTechnician(technicianUserId: string): Promise<Contract[]> {
     const contracts = await prisma.contract.findMany({
       where: {
         serviceRequest: {
@@ -269,7 +247,7 @@ export class ContractService {
         serviceRequest: {
           include: {
             customer: true,
-            technician: true, 
+            technician: true,
           },
         },
       },

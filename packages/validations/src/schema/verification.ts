@@ -2,11 +2,7 @@
 
 import z from "zod";
 
-export const verificationStatusSchema = z.enum([
-  "PENDING",
-  "APPROVED",
-  "REJECTED",
-]);
+export const verificationStatusSchema = z.enum(["PENDING", "APPROVED", "REJECTED"]);
 
 export const submitVerificationSchema = z.object({
   documentUrls: z
@@ -19,17 +15,10 @@ export const reviewVerificationSchema = z
   .object({
     status: z.enum(["APPROVED", "REJECTED"]),
 
-    rejectionReason: z
-      .string()
-      .trim()
-      .max(1000)
-      .optional(),
+    rejectionReason: z.string().trim().max(1000).optional(),
   })
   .superRefine((data, ctx) => {
-    if (
-      data.status === "REJECTED" &&
-      !data.rejectionReason
-    ) {
+    if (data.status === "REJECTED" && !data.rejectionReason) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Rejection reason is required",

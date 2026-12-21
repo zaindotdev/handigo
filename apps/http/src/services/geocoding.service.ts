@@ -52,10 +52,7 @@ function component(results: GoogleGeocodingResult[], ...types: string[]) {
 }
 
 export class GeocodingService {
-  static async reverse({
-    latitude,
-    longitude,
-  }: ReverseGeocodeInput): Promise<GeocodedAddress> {
+  static async reverse({ latitude, longitude }: ReverseGeocodeInput): Promise<GeocodedAddress> {
     const key = `geo:${roundedCoordinate(latitude, 4)}:${roundedCoordinate(longitude, 4)}`;
     return cached(key, 86400, () => this.reverseUncached({ latitude, longitude }));
   }
@@ -98,11 +95,7 @@ export class GeocodingService {
 
     const body = (await response.json()) as GoogleGeocodingResponse;
     if (body.status === "ZERO_RESULTS" || !body.results.length) {
-      throw new GeocodingError(
-        "No address was found for this location",
-        404,
-        "ADDRESS_NOT_FOUND",
-      );
+      throw new GeocodingError("No address was found for this location", 404, "ADDRESS_NOT_FOUND");
     }
     if (body.status !== "OK") {
       const quotaExceeded = body.status === "OVER_QUERY_LIMIT";
@@ -117,31 +110,17 @@ export class GeocodingService {
 
     const primary =
       body.results.find((result) =>
-        result.types.some((type) =>
-          ["street_address", "premise", "route"].includes(type),
-        ),
+        result.types.some((type) => ["street_address", "premise", "route"].includes(type)),
       ) ?? body.results[0];
     if (!primary) {
-      throw new GeocodingError(
-        "No address was found for this location",
-        404,
-        "ADDRESS_NOT_FOUND",
-      );
+      throw new GeocodingError("No address was found for this location", 404, "ADDRESS_NOT_FOUND");
     }
-    const primaryResults = [
-      primary,
-      ...body.results.filter((item) => item !== primary),
-    ];
+    const primaryResults = [primary, ...body.results.filter((item) => item !== primary)];
     const streetNumber = component(primaryResults, "street_number");
     const route = component(primaryResults, "route");
     const street =
       [streetNumber, route].filter(Boolean).join(" ") ||
-      component(
-        primaryResults,
-        "premise",
-        "neighborhood",
-        "sublocality_level_1",
-      ) ||
+      component(primaryResults, "premise", "neighborhood", "sublocality_level_1") ||
       primary.formatted_address.split(",")[0]?.trim() ||
       "";
 

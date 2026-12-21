@@ -3,12 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import {
-  Heading,
-  Dialog as AriaDialog,
-  Modal,
-  ModalOverlay,
-} from "react-aria-components";
+import { Heading, Dialog as AriaDialog, Modal, ModalOverlay } from "react-aria-components";
 import {
   CalendarClock,
   CheckCircle2,
@@ -34,10 +29,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { ErrorState } from "@/components/ui/data-state";
 import { Rating } from "@/components/ui/marketplace";
-import {
-  searchTechnicians,
-  SearchTechniciansQuery,
-} from "@/mutations/technician";
+import { searchTechnicians, SearchTechniciansQuery } from "@/mutations/technician";
 import { getServiceCategories } from "@/mutations/service-category";
 import { reverseGeocodeAddress } from "@/mutations/geocoding";
 
@@ -60,12 +52,7 @@ const EXPERIENCE_OPTIONS = [
 
 type DraftFilters = Pick<
   SearchTechniciansQuery,
-  | "serviceCategoryId"
-  | "minExperience"
-  | "radiusKm"
-  | "latitude"
-  | "longitude"
-  | "available"
+  "serviceCategoryId" | "minExperience" | "radiusKm" | "latitude" | "longitude" | "available"
 >;
 
 type LocationStatus = "loading" | "success" | "error" | "unsupported";
@@ -98,9 +85,7 @@ function Choice({
 
 function SheetLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-xs font-bold uppercase tracking-[.16em] text-muted-foreground">
-      {children}
-    </p>
+    <p className="text-xs font-bold uppercase tracking-[.16em] text-muted-foreground">{children}</p>
   );
 }
 
@@ -108,8 +93,7 @@ const ProfessionalsPage = () => {
   const [openSheet, setOpenSheet] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [appliedSearchTerm, setAppliedSearchTerm] = useState("");
-  const [locationStatus, setLocationStatus] =
-    useState<LocationStatus>("loading");
+  const [locationStatus, setLocationStatus] = useState<LocationStatus>("loading");
   const [resolvedLocation, setResolvedLocation] = useState<{
     key: string;
     address: string | null;
@@ -158,11 +142,7 @@ const ProfessionalsPage = () => {
         (error) => {
           // GeolocationPositionError's code/message are inherited getters, so
           // logging the error object directly prints "{}" - read the fields.
-          console.error(
-            "Error getting current location:",
-            error.code,
-            error.message,
-          );
+          console.error("Error getting current location:", error.code, error.message);
           setLocationStatus("error");
         },
       );
@@ -228,9 +208,7 @@ const ProfessionalsPage = () => {
       professional.user.firstName,
       professional.user.lastName,
       professional.bio,
-      ...(professional.serviceCategories ?? []).map(
-        (category) => category.name,
-      ),
+      ...(professional.serviceCategories ?? []).map((category) => category.name),
     ]
       .filter(Boolean)
       .join(" ")
@@ -280,11 +258,7 @@ const ProfessionalsPage = () => {
         toast.success("Location updated.");
       },
       (error) => {
-        console.error(
-          "Error getting current location:",
-          error.code,
-          error.message,
-        );
+        console.error("Error getting current location:", error.code, error.message);
         toast.error("Couldn't get your location. Check browser permissions.");
       },
     );
@@ -305,15 +279,11 @@ const ProfessionalsPage = () => {
     }));
   };
 
-  const hasCustomLocation =
-    draftFilters.latitude !== 0 || draftFilters.longitude !== 0;
+  const hasCustomLocation = draftFilters.latitude !== 0 || draftFilters.longitude !== 0;
   const locationKey = `${searchQuery.latitude}:${searchQuery.longitude}`;
-  const hasCoordinates =
-    searchQuery.latitude !== 0 || searchQuery.longitude !== 0;
-  const isResolvingAddress =
-    hasCoordinates && resolvedLocation?.key !== locationKey;
-  const locationAddress =
-    resolvedLocation?.key === locationKey ? resolvedLocation.address : null;
+  const hasCoordinates = searchQuery.latitude !== 0 || searchQuery.longitude !== 0;
+  const isResolvingAddress = hasCoordinates && resolvedLocation?.key !== locationKey;
+  const locationAddress = resolvedLocation?.key === locationKey ? resolvedLocation.address : null;
 
   const activeFilterCount =
     (searchQuery.serviceCategoryId ? 1 : 0) +
@@ -321,8 +291,7 @@ const ProfessionalsPage = () => {
     (searchQuery.radiusKm !== DEFAULT_RADIUS ? 1 : 0) +
     (searchQuery.available ? 0 : 1);
 
-  const showLocationNote =
-    locationStatus === "error" || locationStatus === "unsupported";
+  const showLocationNote = locationStatus === "error" || locationStatus === "unsupported";
   const settled = locationStatus !== "loading" && !isLoading;
 
   return (
@@ -335,9 +304,7 @@ const ProfessionalsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-              Find a pro
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Find a pro</p>
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-[-.04em] sm:text-5xl">
               Nearby pros
             </h1>
@@ -388,9 +355,7 @@ const ProfessionalsPage = () => {
               }}
             >
               <label className="block">
-                <span className="sr-only">
-                  Search professionals by name or service
-                </span>
+                <span className="sr-only">Search professionals by name or service</span>
                 <Search
                   className="pointer-events-none absolute inset-s-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                   aria-hidden
@@ -433,10 +398,7 @@ const ProfessionalsPage = () => {
           {settled && !errorMessage && visibleProfessionals && (
             <p className="mt-5 text-sm font-medium text-muted-foreground">
               {visibleProfessionals.length}{" "}
-              {visibleProfessionals.length === 1
-                ? "professional"
-                : "professionals"}{" "}
-              found
+              {visibleProfessionals.length === 1 ? "professional" : "professionals"} found
             </p>
           )}
 
@@ -448,10 +410,7 @@ const ProfessionalsPage = () => {
               aria-label="Loading professionals"
             >
               {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-                <div
-                  key={i}
-                  className="rounded-3xl border border-border bg-card p-5"
-                >
+                <div key={i} className="rounded-3xl border border-border bg-card p-5">
                   <div className="flex items-center gap-3">
                     <Skeleton className="size-12 shrink-0 rounded-full" />
                     <div className="flex-1 space-y-2">
@@ -487,8 +446,7 @@ const ProfessionalsPage = () => {
                 const ratings = pro.ratings ?? [];
                 const avgRating =
                   ratings.length > 0
-                    ? ratings.reduce((sum, r) => sum + r.rating, 0) /
-                      ratings.length
+                    ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
                     : null;
                 const distanceLabel =
                   pro.distanceMeters !== null
@@ -561,10 +519,7 @@ const ProfessionalsPage = () => {
                         {distanceLabel}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <CalendarClock
-                          className="size-3.5 text-primary"
-                          aria-hidden
-                        />
+                        <CalendarClock className="size-3.5 text-primary" aria-hidden />
                         {pro.experienceYears} yrs experience
                       </span>
                     </p>
@@ -577,19 +532,12 @@ const ProfessionalsPage = () => {
 
                     <div className="mt-5 flex gap-2 border-t border-border pt-4">
                       {pro.phone ? (
-                        <LinkButton
-                          href={`tel:${pro.phone}`}
-                          className="flex-1 gap-2"
-                        >
+                        <LinkButton href={`tel:${pro.phone}`} className="flex-1 gap-2">
                           <Phone className="size-4" aria-hidden />
                           Call
                         </LinkButton>
                       ) : (
-                        <Button
-                          isDisabled
-                          variant="outline"
-                          className="flex-1 gap-2"
-                        >
+                        <Button isDisabled variant="outline" className="flex-1 gap-2">
                           <Phone className="size-4" aria-hidden />
                           No phone
                         </Button>
@@ -613,9 +561,7 @@ const ProfessionalsPage = () => {
             <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-dashed border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div>
-                  <p className="font-heading text-lg font-semibold">
-                    No matching professionals
-                  </p>
+                  <p className="font-heading text-lg font-semibold">No matching professionals</p>
                   <p className="text-sm text-muted-foreground">
                     Try a wider distance or fewer filters.
                   </p>
@@ -774,11 +720,7 @@ const ProfessionalsPage = () => {
                   <section aria-label="Location">
                     <SheetLabel>Location</SheetLabel>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
-                      <Button
-                        variant="outline"
-                        className="gap-2"
-                        onPress={handleCurrentLocation}
-                      >
+                      <Button variant="outline" className="gap-2" onPress={handleCurrentLocation}>
                         <LocateFixed className="size-4" aria-hidden />
                         Use current location
                       </Button>
@@ -792,10 +734,7 @@ const ProfessionalsPage = () => {
                   </section>
 
                   <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4">
-                    <label
-                      htmlFor="available-only"
-                      className="text-sm font-semibold"
-                    >
+                    <label htmlFor="available-only" className="text-sm font-semibold">
                       Only show available now
                     </label>
                     <Switch
@@ -815,11 +754,7 @@ const ProfessionalsPage = () => {
                   <Button variant="outline" onPress={handleResetFilters}>
                     Reset
                   </Button>
-                  <Button
-                    size="lg"
-                    className="flex-1"
-                    onPress={handleApplyFilters}
-                  >
+                  <Button size="lg" className="flex-1" onPress={handleApplyFilters}>
                     Show results
                   </Button>
                 </div>

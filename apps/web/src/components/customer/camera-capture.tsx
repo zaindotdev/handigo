@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Camera, CameraOff, ImagePlus, Plus, X } from "lucide-react";
 import { toast } from "sonner";
@@ -45,14 +39,8 @@ export function CameraCapture({
   const listRef = useRef<HTMLUListElement>(null);
   const pickerRef = useRef<HTMLInputElement>(null);
 
-  const previews = useMemo(
-    () => files.map((f) => URL.createObjectURL(f)),
-    [files],
-  );
-  useEffect(
-    () => () => previews.forEach((url) => URL.revokeObjectURL(url)),
-    [previews],
-  );
+  const previews = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
+  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
 
   useEffect(() => {
     const list = listRef.current;
@@ -153,10 +141,7 @@ export function CameraCapture({
     canvas.toBlob(
       (blob) => {
         if (!blob) return;
-        const next = [
-          ...files,
-          new File([blob], `job-${Date.now()}.jpg`, { type: "image/jpeg" }),
-        ];
+        const next = [...files, new File([blob], `job-${Date.now()}.jpg`, { type: "image/jpeg" })];
         onChange(next);
         if (next.length >= MAX_PHOTOS) setPanel(null);
       },
@@ -203,12 +188,7 @@ export function CameraCapture({
           >
             {panel === "live" ? (
               <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-brand-ink">
-                <video
-                  ref={videoRef}
-                  playsInline
-                  muted
-                  className="size-full object-cover"
-                />
+                <video ref={videoRef} playsInline muted className="size-full object-cover" />
                 {!ready && (
                   <p className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
                     Starting camera…
@@ -256,8 +236,7 @@ export function CameraCapture({
                   {panel === "unavailable" && "Camera unavailable"}
                 </h3>
                 <p className="mt-1 max-w-sm text-sm leading-6 text-white/70">
-                  {panel === "ask" &&
-                    "We only use it to take photos of the job."}
+                  {panel === "ask" && "We only use it to take photos of the job."}
                   {panel === "blocked" &&
                     "Tap the lock icon in the address bar and set Camera to Allow."}
                   {panel === "unavailable" && note}
@@ -265,18 +244,12 @@ export function CameraCapture({
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {panel === "ask" && (
-                    <Button
-                      variant="on-dark"
-                      onPress={() => setPanel("live")}
-                    >
+                    <Button variant="on-dark" onPress={() => setPanel("live")}>
                       Allow camera
                     </Button>
                   )}
                   {panel === "blocked" && (
-                    <Button
-                      variant="on-dark"
-                      onPress={() => setPanel("live")}
-                    >
+                    <Button variant="on-dark" onPress={() => setPanel("live")}>
                       Try again
                     </Button>
                   )}
@@ -288,11 +261,7 @@ export function CameraCapture({
                     <ImagePlus className="size-4" aria-hidden />
                     Choose from gallery
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setPanel(null)}
-                    className={ghostPill}
-                  >
+                  <button type="button" onClick={() => setPanel(null)} className={ghostPill}>
                     Not now
                   </button>
                 </div>
@@ -314,11 +283,7 @@ export function CameraCapture({
             className="relative size-32 shrink-0 snap-start overflow-hidden rounded-2xl"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={src}
-              alt={`Job photo ${index + 1}`}
-              className="size-full object-cover"
-            />
+            <img src={src} alt={`Job photo ${index + 1}`} className="size-full object-cover" />
             <button
               type="button"
               aria-label={`Remove photo ${index + 1}`}

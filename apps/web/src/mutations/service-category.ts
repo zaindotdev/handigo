@@ -29,15 +29,11 @@ export const createServiceCategory = async (
   );
 };
 
-export const getServiceCategories = async (): Promise<
-  MutationResult<ServiceCategory[]>
-> => {
+export const getServiceCategories = async (): Promise<MutationResult<ServiceCategory[]>> => {
   return unwrap(api.get("/service-categories/"));
 };
 
-export const getServiceCategory = async (
-  id: string,
-): Promise<MutationResult<ServiceCategory>> => {
+export const getServiceCategory = async (id: string): Promise<MutationResult<ServiceCategory>> => {
   return unwrap(api.get(`/service-categories/${id}`));
 };
 

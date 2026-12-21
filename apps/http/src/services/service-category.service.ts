@@ -38,9 +38,7 @@ export class ServiceCategoryService {
     }
   }
 
-  public static async createServiceCategory(
-    categoryData: CreateServiceCategoryInput,
-  ) {
+  public static async createServiceCategory(categoryData: CreateServiceCategoryInput) {
     try {
       const data = createServiceCategorySchema.parse(categoryData);
 
@@ -55,10 +53,7 @@ export class ServiceCategoryService {
     }
   }
 
-  public static async updateServiceCategory(
-    id: string,
-    categoryData: UpdateServiceCategoryInput,
-  ) {
+  public static async updateServiceCategory(id: string, categoryData: UpdateServiceCategoryInput) {
     try {
       const data = updateServiceCategorySchema.parse(categoryData);
 

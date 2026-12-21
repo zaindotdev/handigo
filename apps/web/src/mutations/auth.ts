@@ -1,11 +1,6 @@
 import { z } from "zod";
 import { api } from "@/lib/api";
-import {
-  clearSession,
-  setSession,
-  type Session,
-  type AccountType,
-} from "@/lib/session";
+import { clearSession, setSession, type Session, type AccountType } from "@/lib/session";
 import { MutationResult, authHeaders, unwrap } from "./helper";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -13,9 +8,7 @@ const emailField = z
   .string()
   .email("Enter a valid email address.")
   .regex(EMAIL_RE, "Enter a valid email address.");
-const passwordField = z
-  .string()
-  .min(8, "Password must be at least 8 characters.");
+const passwordField = z.string().min(8, "Password must be at least 8 characters.");
 
 // Matches the SafeUser shape returned by the backend — keep in sync with AuthService's SafeUser
 export interface AuthUser {
@@ -58,11 +51,7 @@ export const LoginMutation = async (
 
   const { email, password, rememberMe } = parsed.data;
   const result = await unwrap<{ user: AuthUser; accessToken: string }>(
-    api.post(
-      "/auth/login",
-      { email, password, rememberMe },
-      { withCredentials: true },
-    ),
+    api.post("/auth/login", { email, password, rememberMe }, { withCredentials: true }),
   );
 
   if (result.success) {
@@ -126,15 +115,7 @@ export const RegisterMutation = async (
     return { success: false, errors: parsed.error.flatten().fieldErrors };
   }
 
-  const {
-    firstName,
-    lastName,
-    email,
-    password,
-    role,
-    acceptTerms,
-    ageConfirmed,
-  } = parsed.data;
+  const { firstName, lastName, email, password, role, acceptTerms, ageConfirmed } = parsed.data;
 
   const result = await unwrap<{ user: AuthUser; accessToken: string }>(
     api.post(
@@ -168,9 +149,7 @@ export const RegisterMutation = async (
    it doesn't require an access token, so no Authorization header is needed.
    withCredentials ensures the refreshToken cookie is actually sent. */
 
-export const LogoutMutation = async (): Promise<
-  MutationResult<{ message: string }>
-> => {
+export const LogoutMutation = async (): Promise<MutationResult<{ message: string }>> => {
   const result = await unwrap<{ message: string }>(
     api.post("/auth/logout", {}, { withCredentials: true }),
   );
@@ -182,9 +161,7 @@ export const LogoutMutation = async (): Promise<
 /* Cookie is httpOnly, so the browser attaches it automatically — no body
    needed. Call this once on app load to mint a fresh access token. */
 
-export const RefreshTokenMutation = async (): Promise<
-  MutationResult<{ accessToken: string }>
-> => {
+export const RefreshTokenMutation = async (): Promise<MutationResult<{ accessToken: string }>> => {
   const result = await unwrap<{ accessToken: string }>(
     api.post("/auth/refresh", {}, { withCredentials: true }),
   );
@@ -195,11 +172,8 @@ export const RefreshTokenMutation = async (): Promise<
       // accountType isn't returned by /refresh — preserve whatever
       // was already stored rather than guessing
       accountType:
-        (
-          JSON.parse(
-            localStorage.getItem("session") ?? "{}",
-          ) as Partial<Session>
-        ).accountType ?? "customer",
+        (JSON.parse(localStorage.getItem("session") ?? "{}") as Partial<Session>).accountType ??
+        "customer",
     });
   }
 
@@ -212,9 +186,7 @@ const requestPasswordResetSchema = z.object({
   email: emailField,
 });
 
-export type RequestPasswordResetValues = z.infer<
-  typeof requestPasswordResetSchema
->;
+export type RequestPasswordResetValues = z.infer<typeof requestPasswordResetSchema>;
 
 export const RequestPasswordResetMutation = async (
   values: RequestPasswordResetValues,
@@ -224,9 +196,7 @@ export const RequestPasswordResetMutation = async (
     return { success: false, errors: parsed.error.flatten().fieldErrors };
   }
 
-  return unwrap<{ message: string }>(
-    api.post("/auth/password-reset", parsed.data),
-  );
+  return unwrap<{ message: string }>(api.post("/auth/password-reset", parsed.data));
 };
 
 /* ─────────────────────── Confirm password reset ────────────────── */
@@ -242,9 +212,7 @@ const confirmPasswordResetSchema = z
     path: ["confirmNewPassword"],
   });
 
-export type ConfirmPasswordResetValues = z.infer<
-  typeof confirmPasswordResetSchema
->;
+export type ConfirmPasswordResetValues = z.infer<typeof confirmPasswordResetSchema>;
 
 export const ConfirmPasswordResetMutation = async (
   values: ConfirmPasswordResetValues,
@@ -315,11 +283,7 @@ export const ChangePasswordMutation = async (
 
   const { currentPassword, newPassword } = parsed.data;
   return unwrap<{ message: string }>(
-    api.post(
-      "/auth/change-password",
-      { currentPassword, newPassword },
-      { headers: authHeaders() },
-    ),
+    api.post("/auth/change-password", { currentPassword, newPassword }, { headers: authHeaders() }),
   );
 };
 
@@ -333,11 +297,8 @@ export const UpdateAccountMutation = async (
     hadOnboarded: boolean;
   }>,
 ): Promise<MutationResult<AuthUser>> => {
-  return unwrap<AuthUser>(
-    api.put("/auth/update-account", values, { headers: authHeaders() }),
-  );
+  return unwrap<AuthUser>(api.put("/auth/update-account", values, { headers: authHeaders() }));
 };
-
 
 export interface AccountDeletionRequest {
   id: string;
@@ -359,9 +320,7 @@ export const requestAccountDeletion = async (input: {
   );
 };
 
-export const cancelAccountDeletion = async (): Promise<
-  MutationResult<AccountDeletionRequest>
-> => {
+export const cancelAccountDeletion = async (): Promise<MutationResult<AccountDeletionRequest>> => {
   return unwrap<AccountDeletionRequest>(
     api.delete("/auth/account-deletion", {
       headers: authHeaders(),

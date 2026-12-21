@@ -9,19 +9,9 @@ interface NearbyTechnician {
   distanceMeters: number;
 }
 
-export function registerServiceRequestEvents(
-  eventBus: EventBus,
-  io: Server,
-): void {
+export function registerServiceRequestEvents(eventBus: EventBus, io: Server): void {
   eventBus.subscribe("service-request.created", async (event) => {
-    const {
-      serviceRequestId,
-      customerId,
-      latitude,
-      longitude,
-      serviceId,
-      urgencyLevel,
-    } = event;
+    const { serviceRequestId, customerId, latitude, longitude, serviceId, urgencyLevel } = event;
 
     /*
      * Validate event payload.
@@ -100,16 +90,13 @@ export function registerServiceRequestEvents(
        * technicians who matched the geographic query.
        */
       for (const technician of technicians) {
-        io.to(`technician:${technician.userId}`).emit(
-          "service-request.created",
-          {
-            serviceRequestId,
-            customerId,
-            serviceId,
-            urgencyLevel,
-            distanceMeters: Number(technician.distanceMeters),
-          },
-        );
+        io.to(`technician:${technician.userId}`).emit("service-request.created", {
+          serviceRequestId,
+          customerId,
+          serviceId,
+          urgencyLevel,
+          distanceMeters: Number(technician.distanceMeters),
+        });
       }
 
       logger.info("Service request delivered to technicians", {

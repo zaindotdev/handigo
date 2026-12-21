@@ -32,8 +32,7 @@ export const POSTS: BlogPost[] = [
       "A practical checklist for comparing technicians and agreeing on home-service work.",
     lead: "Choosing a technician is easier when you compare evidence instead of relying on the lowest number alone.",
     image: "/blog/trusted-technician.svg",
-    imageAlt:
-      "A customer reviewing a technician profile and home repair checklist",
+    imageAlt: "A customer reviewing a technician profile and home repair checklist",
     category: "Hiring",
     date: "2026-09-13",
     readTime: "5 min read",
@@ -41,8 +40,7 @@ export const POSTS: BlogPost[] = [
   {
     slug: "prepare-your-home-for-a-service-visit",
     title: "Prepare your home for a service visit",
-    description:
-      "Simple preparation that saves time and gives technicians room to work safely.",
+    description: "Simple preparation that saves time and gives technicians room to work safely.",
     image: "/blog/service-visit.svg",
     // TODO: copy the alt text, lead sentence and read time from this
     // article's old page.mdx
@@ -53,10 +51,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: "essential-home-maintenance-checklist",
     title: "An essential home maintenance checklist",
-    description:
-      "A seasonal routine for spotting small problems before they become urgent jobs.",
-    seoDescription:
-      "A practical seasonal checklist for identifying home maintenance needs early.",
+    description: "A seasonal routine for spotting small problems before they become urgent jobs.",
+    seoDescription: "A practical seasonal checklist for identifying home maintenance needs early.",
     lead: "Regular checks help you spot leaks, wear, electrical trouble, and ventilation problems before they become urgent.",
     image: "/blog/maintenance-checklist.svg",
     imageAlt: "Home maintenance tools arranged around a seasonal checklist",

@@ -16,8 +16,16 @@ const WORDS = [
 const BENEFITS = [
   { icon: MapPinned, title: "Work nearby", desc: "Requests that match your service area." },
   { icon: ListChecks, title: "Choose your work", desc: "Send offers only when the job fits." },
-  { icon: HandCoins, title: "Name your price", desc: "Set a fair quote and explain your approach." },
-  { icon: TrendingUp, title: "Grow your name", desc: "Turn great work into ratings and repeat customers." },
+  {
+    icon: HandCoins,
+    title: "Name your price",
+    desc: "Set a fair quote and explain your approach.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Grow your name",
+    desc: "Turn great work into ratings and repeat customers.",
+  },
 ];
 
 export function ProsSection() {
@@ -93,12 +101,7 @@ export function ProsSection() {
                 <p className="mt-2 max-w-sm text-pretty text-white/75">
                   Join verified pros who win work one project at a time.
                 </p>
-                <LinkButton
-                  href="/register"
-                  variant="on-dark"
-                  size="lg"
-                  className="mt-6"
-                >
+                <LinkButton href="/register" variant="on-dark" size="lg" className="mt-6">
                   Become a Handigo Pro <ArrowUpRight aria-hidden="true" />
                 </LinkButton>
               </div>
@@ -123,12 +126,8 @@ export function ProsSection() {
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-heading text-xl font-semibold">
-                      {benefit.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-white/65">
-                      {benefit.desc}
-                    </p>
+                    <h3 className="font-heading text-xl font-semibold">{benefit.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/65">{benefit.desc}</p>
                   </div>
                 </div>
               </Lift>

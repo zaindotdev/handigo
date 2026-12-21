@@ -1,21 +1,10 @@
 "use client";
 
-import React, {
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import {
-  useInfiniteQuery,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
   Check,
@@ -37,10 +26,7 @@ import {
 } from "lucide-react";
 
 import { useConversationActions } from "@/hooks/use-conversation-actions";
-import {
-  DeleteChatDialog,
-  MenuItem,
-} from "@/components/chat/conversation-menu";
+import { DeleteChatDialog, MenuItem } from "@/components/chat/conversation-menu";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { useSocket } from "@/context/socket-context";
@@ -104,13 +90,8 @@ function formatTime(iso: string) {
   });
 }
 
-function mergeMessages(
-  current: ConversationMessage[],
-  incoming: ConversationMessage[],
-) {
-  const messagesById = new Map(
-    [...current, ...incoming].map((message) => [message.id, message]),
-  );
+function mergeMessages(current: ConversationMessage[], incoming: ConversationMessage[]) {
+  const messagesById = new Map([...current, ...incoming].map((message) => [message.id, message]));
 
   return [...messagesById.values()].sort(
     (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
@@ -139,11 +120,7 @@ function formatFileSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function MessageDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function MessageDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id: routeId } = use(params);
 
   const router = useRouter();
@@ -153,9 +130,7 @@ export default function MessageDetailPage({
 
   const [liveMessages, setLiveMessages] = useState<DisplayMessage[]>([]);
 
-  const [optimisticMessages, setOptimisticMessages] = useState<
-    OptimisticMessage[]
-  >([]);
+  const [optimisticMessages, setOptimisticMessages] = useState<OptimisticMessage[]>([]);
 
   const [messageStatuses, setMessageStatuses] = useState<
     Record<
@@ -181,9 +156,7 @@ export default function MessageDetailPage({
 
   const [participantOnline, setParticipantOnline] = useState(false);
 
-  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(
-    null,
-  );
+  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(null);
 
   const [isPageActive, setIsPageActive] = useState(false);
 
@@ -204,14 +177,10 @@ export default function MessageDetailPage({
   const settledIdsRef = useRef<Set<string>>(new Set());
   const [settledIds, setSettledIds] = useState<Set<string>>(new Set());
 
-  const typingTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
-    new Map(),
-  );
+  const typingTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const optimisticRef = useRef<Map<string, string>>(new Map());
-  const [optimisticMatches, setOptimisticMatches] = useState<
-    Map<string, string>
-  >(new Map());
+  const [optimisticMatches, setOptimisticMatches] = useState<Map<string, string>>(new Map());
 
   const objectUrlsRef = useRef<Set<string>>(new Set());
 
@@ -244,9 +213,7 @@ export default function MessageDetailPage({
       const created = await getOrCreateDirectConversation(routeId);
 
       if (!created.success) {
-        throw new Error(
-          created.errors.form?.[0] ?? "Couldn't open this conversation.",
-        );
+        throw new Error(created.errors.form?.[0] ?? "Couldn't open this conversation.");
       }
 
       return created.data;
@@ -306,14 +273,10 @@ export default function MessageDetailPage({
     enabled: Boolean(conversationId),
   });
 
-  const messagesResultFailed = messagePages?.pages.some(
-    (page) => !page.success,
-  );
+  const messagesResultFailed = messagePages?.pages.some((page) => !page.success);
 
   const messages = useMemo<DisplayMessage[]>(() => {
-    const fetched =
-      messagePages?.pages.flatMap((page) => (page.success ? page.data : [])) ??
-      [];
+    const fetched = messagePages?.pages.flatMap((page) => (page.success ? page.data : [])) ?? [];
 
     const merged = mergeMessages(
       fetched.map((message) => ({
@@ -331,24 +294,16 @@ export default function MessageDetailPage({
     const pending = optimisticMessages
       .filter(
         (message) =>
-          !existingIds.has(message.id) &&
-          !existingIds.has(optimisticMatches.get(message.id) ?? ""),
+          !existingIds.has(message.id) && !existingIds.has(optimisticMatches.get(message.id) ?? ""),
       )
       .map((message) => ({
         ...message,
       })) as DisplayMessage[];
 
     return [...merged, ...pending].sort(
-      (a, b) =>
-        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     );
-  }, [
-    messagePages,
-    liveMessages,
-    messageStatuses,
-    optimisticMessages,
-    optimisticMatches,
-  ]);
+  }, [messagePages, liveMessages, messageStatuses, optimisticMessages, optimisticMatches]);
 
   // --------------------------------------------------
   // CLEANUP ON CONVERSATION CHANGE
@@ -404,17 +359,13 @@ export default function MessageDetailPage({
     });
   }, []);
 
-  
-
   // --------------------------------------------------
   // PAGE VISIBILITY
   // --------------------------------------------------
 
   useEffect(() => {
     const updateActivity = () => {
-      setIsPageActive(
-        document.visibilityState === "visible" && document.hasFocus(),
-      );
+      setIsPageActive(document.visibilityState === "visible" && document.hasFocus());
     };
 
     updateActivity();
@@ -451,10 +402,8 @@ export default function MessageDetailPage({
           (item) =>
             item.senderId === message.senderId &&
             item.content === message.content &&
-            Math.abs(
-              new Date(item.createdAt).getTime() -
-                new Date(message.createdAt).getTime(),
-            ) < 15000,
+            Math.abs(new Date(item.createdAt).getTime() - new Date(message.createdAt).getTime()) <
+              15000,
         );
 
         if (!matched) return current;
@@ -516,10 +465,7 @@ export default function MessageDetailPage({
     () =>
       [...messages]
         .reverse()
-        .find(
-          (message) =>
-            message.senderId !== currentUserId && !message.optimistic,
-        )?.id,
+        .find((message) => message.senderId !== currentUserId && !message.optimistic)?.id,
     [messages, currentUserId],
   );
 
@@ -534,9 +480,7 @@ export default function MessageDetailPage({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsLatestIncomingVisible(
-          entry.isIntersecting && entry.intersectionRatio >= 0.6,
-        );
+        setIsLatestIncomingVisible(entry.isIntersecting && entry.intersectionRatio >= 0.6);
       },
       {
         root: container,
@@ -589,10 +533,7 @@ export default function MessageDetailPage({
     messages.forEach((message) => {
       settledIdsRef.current.add(message.id);
     });
-    const timer = window.setTimeout(
-      () => setSettledIds(new Set(settledIdsRef.current)),
-      0,
-    );
+    const timer = window.setTimeout(() => setSettledIds(new Set(settledIdsRef.current)), 0);
     return () => window.clearTimeout(timer);
   }, [messages, areMessagesLoading, conversationId]);
 
@@ -644,10 +585,7 @@ export default function MessageDetailPage({
     if (!socket || !conversationId || !currentUserId) return;
 
     const onTyping = (event: { conversationId: string; userId: string }) => {
-      if (
-        event.conversationId !== conversationId ||
-        event.userId === currentUserId
-      ) {
+      if (event.conversationId !== conversationId || event.userId === currentUserId) {
         return;
       }
 
@@ -672,10 +610,7 @@ export default function MessageDetailPage({
       );
     };
 
-    const onStopTyping = (event: {
-      conversationId: string;
-      userId: string;
-    }) => {
+    const onStopTyping = (event: { conversationId: string; userId: string }) => {
       if (event.conversationId !== conversationId) return;
 
       const pending = typingTimersRef.current.get(event.userId);
@@ -726,10 +661,7 @@ export default function MessageDetailPage({
         },
       );
 
-    const onPresenceChanged = (event: {
-      userId: string;
-      isOnline: boolean;
-    }) => {
+    const onPresenceChanged = (event: { userId: string; isOnline: boolean }) => {
       if (event.userId === targetUserId) {
         setParticipantOnline(event.isOnline);
       }
@@ -782,9 +714,7 @@ export default function MessageDetailPage({
 
     const availableSlots = MAX_ATTACHMENTS - attachments.length;
 
-    const validFiles = selected.filter(
-      (file) => file.size <= MAX_ATTACHMENT_BYTES,
-    );
+    const validFiles = selected.filter((file) => file.size <= MAX_ATTACHMENT_BYTES);
 
     const accepted = validFiles.slice(0, availableSlots);
 
@@ -824,12 +754,7 @@ export default function MessageDetailPage({
   const handleSend = async () => {
     const content = draft.trim();
 
-    if (
-      (!content && attachments.length === 0) ||
-      isSending ||
-      !conversationId ||
-      !currentUserId
-    ) {
+    if ((!content && attachments.length === 0) || isSending || !conversationId || !currentUserId) {
       return;
     }
 
@@ -881,9 +806,7 @@ export default function MessageDetailPage({
 
         setLiveMessages((current) => mergeMessages(current, [result.data]));
 
-        setOptimisticMessages((current) =>
-          current.filter((message) => message.id !== temporaryId),
-        );
+        setOptimisticMessages((current) => current.filter((message) => message.id !== temporaryId));
 
         optimisticRef.current.delete(temporaryId);
         setOptimisticMatches(new Map(optimisticRef.current));
@@ -921,36 +844,24 @@ export default function MessageDetailPage({
     if (!conversationId) return;
 
     setOptimisticMessages((current) =>
-      current.map((item) =>
-        item.id === message.id ? { ...item, failed: false } : item,
-      ),
+      current.map((item) => (item.id === message.id ? { ...item, failed: false } : item)),
     );
 
     try {
-      const result = await sendMessage(
-        conversationId,
-        message.content,
-        message.files,
-      );
+      const result = await sendMessage(conversationId, message.content, message.files);
 
       if (result.success) {
         setLiveMessages((current) => mergeMessages(current, [result.data]));
 
-        setOptimisticMessages((current) =>
-          current.filter((item) => item.id !== message.id),
-        );
+        setOptimisticMessages((current) => current.filter((item) => item.id !== message.id));
       } else {
         setOptimisticMessages((current) =>
-          current.map((item) =>
-            item.id === message.id ? { ...item, failed: true } : item,
-          ),
+          current.map((item) => (item.id === message.id ? { ...item, failed: true } : item)),
         );
       }
     } catch {
       setOptimisticMessages((current) =>
-        current.map((item) =>
-          item.id === message.id ? { ...item, failed: true } : item,
-        ),
+        current.map((item) => (item.id === message.id ? { ...item, failed: true } : item)),
       );
     }
   };
@@ -981,8 +892,7 @@ export default function MessageDetailPage({
     ? `${otherParticipant.user.firstName} ${otherParticipant.user.lastName}`
     : (conversation?.serviceRequest?.title ?? "Conversation");
 
-  const hasLoadError =
-    isConversationError || areMessagesError || messagesResultFailed;
+  const hasLoadError = isConversationError || areMessagesError || messagesResultFailed;
 
   const statusText =
     typingUserIds.size > 0
@@ -1045,9 +955,7 @@ export default function MessageDetailPage({
 
               <p
                 className={`text-xs font-medium ${
-                  participantOnline && connected
-                    ? "text-primary"
-                    : "text-muted-foreground"
+                  participantOnline && connected ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {statusText}
@@ -1060,13 +968,9 @@ export default function MessageDetailPage({
               pinned={isPinned}
               busy={isActionPending}
               onOpenChange={setShowMoreOptions}
-              onTogglePin={() =>
-                conversationId &&
-                run(conversationId, isPinned ? "unpin" : "pin")
-              }
+              onTogglePin={() => conversationId && run(conversationId, isPinned ? "unpin" : "pin")}
               onMarkUnread={() =>
-                conversationId &&
-                run(conversationId, "unread", () => router.push("/chats"))
+                conversationId && run(conversationId, "unread", () => router.push("/chats"))
               }
               onDelete={() => setShowDeleteChat(true)}
               onCloseChat={() => router.push("/chats")}
@@ -1091,9 +995,7 @@ export default function MessageDetailPage({
                 isDisabled={isFetchingNextPage}
                 onPress={() => void handleLoadOlder()}
               >
-                {isFetchingNextPage && (
-                  <Loader2 size={14} className="animate-spin" />
-                )}
+                {isFetchingNextPage && <Loader2 size={14} className="animate-spin" />}
                 Load older messages
               </Button>
             </div>
@@ -1114,9 +1016,7 @@ export default function MessageDetailPage({
 
               <p className="font-semibold">Start a conversation</p>
 
-              <p className="text-sm text-muted-foreground">
-                Send a message to get things going.
-              </p>
+              <p className="text-sm text-muted-foreground">Send a message to get things going.</p>
             </div>
           )}
 
@@ -1134,11 +1034,7 @@ export default function MessageDetailPage({
             return (
               <div
                 key={message.id}
-                ref={
-                  message.id === latestIncomingMessageId
-                    ? latestIncomingRef
-                    : undefined
-                }
+                ref={message.id === latestIncomingMessageId ? latestIncomingRef : undefined}
                 className={`flex ${isMine ? "justify-end" : "justify-start"}`}
               >
                 <div
@@ -1220,12 +1116,8 @@ export default function MessageDetailPage({
                           </span>
 
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-semibold">
-                              {attachment.name}
-                            </span>
-                            <span className="block text-xs opacity-70">
-                              Attachment
-                            </span>
+                            <span className="block truncate font-semibold">{attachment.name}</span>
+                            <span className="block text-xs opacity-70">Attachment</span>
                           </span>
 
                           <Download size={17} />
@@ -1236,9 +1128,7 @@ export default function MessageDetailPage({
                     {/* MESSAGE CONTENT */}
 
                     {message.content && (
-                      <p className="whitespace-pre-wrap wrap-break-words">
-                        {message.content}
-                      </p>
+                      <p className="whitespace-pre-wrap wrap-break-words">{message.content}</p>
                     )}
 
                     {/* OPTIMISTIC LOCAL FILES */}
@@ -1246,9 +1136,7 @@ export default function MessageDetailPage({
                     {message.optimistic &&
                       message.files?.length === 0 &&
                       message.content === "" && (
-                        <p className="text-xs opacity-70">
-                          Preparing attachment…
-                        </p>
+                        <p className="text-xs opacity-70">Preparing attachment…</p>
                       )}
                   </motion.div>
 
@@ -1373,10 +1261,7 @@ export default function MessageDetailPage({
           }}
         >
           {sendError && (
-            <p
-              className="mb-2 px-1 text-xs font-medium text-destructive"
-              role="alert"
-            >
+            <p className="mb-2 px-1 text-xs font-medium text-destructive" role="alert">
               {sendError}
             </p>
           )}
@@ -1419,9 +1304,7 @@ export default function MessageDetailPage({
               size="icon"
               aria-label="Send message"
               className="size-11 shrink-0 rounded-full bg-brand-lime text-brand-ink shadow-sm transition-transform hover:scale-105 hover:bg-brand-lime/80 active:scale-95"
-              isDisabled={
-                (!draft.trim() && attachments.length === 0) || isSending
-              }
+              isDisabled={(!draft.trim() && attachments.length === 0) || isSending}
             >
               <SendHorizontal size={19} />
             </Button>
@@ -1580,9 +1463,7 @@ export default function MessageDetailPage({
                     size="icon"
                     aria-label="Send attachments"
                     className="size-12 shrink-0 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-lime/80"
-                    isDisabled={
-                      (!draft.trim() && attachments.length === 0) || isSending
-                    }
+                    isDisabled={(!draft.trim() && attachments.length === 0) || isSending}
                     onPress={() => void handleSend()}
                   >
                     <SendHorizontal size={20} />
@@ -1660,21 +1541,15 @@ const MoreOptionsMenu = ({
         className="w-64 gap-0 overflow-hidden rounded-3xl border border-border bg-card p-0"
       >
         <div className="border-b border-border px-4 py-3">
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">
-            Conversation
-          </p>
-          <p className="mt-0.5 truncate text-sm font-semibold">
-            {participantName}
-          </p>
+          <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">Conversation</p>
+          <p className="mt-0.5 truncate text-sm font-semibold">{participantName}</p>
         </div>
 
         <div className="p-1.5">
           <MenuItem
             icon={pinned ? PinOff : Pin}
             label={pinned ? "Unpin chat" : "Pin chat"}
-            description={
-              pinned ? "Remove from the top" : "Keep at the top (max 3)"
-            }
+            description={pinned ? "Remove from the top" : "Keep at the top (max 3)"}
             isDisabled={busy}
             onPress={close(onTogglePin)}
           />
@@ -1734,9 +1609,7 @@ function PreviewTile({
             src={attachment.preview}
             alt={attachment.file.name}
             className={
-              large
-                ? "max-h-[65dvh] w-auto max-w-full object-contain"
-                : "size-full object-cover"
+              large ? "max-h-[65dvh] w-auto max-w-full object-contain" : "size-full object-cover"
             }
           />
         </button>
@@ -1750,12 +1623,8 @@ function PreviewTile({
             <FileText size={30} />
           </span>
           <div className="w-full text-center">
-            <p className="max-w-56 truncate text-sm font-semibold">
-              {attachment.file.name}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {formatFileSize(attachment.file.size)}
-            </p>
+            <p className="max-w-56 truncate text-sm font-semibold">{attachment.file.name}</p>
+            <p className="text-xs text-muted-foreground">{formatFileSize(attachment.file.size)}</p>
           </div>
         </div>
       )}

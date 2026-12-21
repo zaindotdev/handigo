@@ -30,7 +30,10 @@ function initials(name: string) {
 const PALETTES = [
   { bg: "linear-gradient(135deg, var(--brand-lime), var(--brand-mint))", fg: "var(--brand-ink)" },
   { bg: "linear-gradient(135deg, var(--brand-sand), var(--brand-star))", fg: "var(--brand-ink)" },
-  { bg: "linear-gradient(135deg, var(--brand-mint-soft), var(--brand-mint))", fg: "var(--brand-ink)" },
+  {
+    bg: "linear-gradient(135deg, var(--brand-mint-soft), var(--brand-mint))",
+    fg: "var(--brand-ink)",
+  },
   { bg: "linear-gradient(135deg, var(--primary), var(--brand-mint))", fg: "#ffffff" },
   { bg: "linear-gradient(135deg, var(--chart-3), var(--brand-mint-soft))", fg: "#ffffff" },
   { bg: "linear-gradient(135deg, var(--chart-5), var(--brand-sand))", fg: "#ffffff" },

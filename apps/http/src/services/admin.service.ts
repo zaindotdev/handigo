@@ -190,9 +190,7 @@ export class AdminService {
     const address = addresses[0] ?? null;
     return {
       ...account,
-      customerProfile: account.customerProfile
-        ? { ...account.customerProfile, address }
-        : null,
+      customerProfile: account.customerProfile ? { ...account.customerProfile, address } : null,
       technicianProfile: account.technicianProfile
         ? { ...account.technicianProfile, address }
         : null,
@@ -204,15 +202,13 @@ export class AdminService {
     adminId: string,
     status: "ACTIVE" | "SUSPENDED" | "DEACTIVATED",
   ) {
-    if (id === adminId)
-      throw new AppError("You cannot change your own account status", 409);
+    if (id === adminId) throw new AppError("You cannot change your own account status", 409);
     const user = await prisma.user.findUnique({
       where: { id },
       select: { role: true },
     });
     if (!user) throw new AppError("User not found", 404);
-    if (user.role === "ADMIN")
-      throw new AppError("Admin accounts cannot be changed here", 403);
+    if (user.role === "ADMIN") throw new AppError("Admin accounts cannot be changed here", 403);
     const updated = await prisma.user.update({
       where: { id },
       data: { status },

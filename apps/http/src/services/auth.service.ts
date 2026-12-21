@@ -22,10 +22,7 @@ import { generateToken, hashToken } from "../utils/token";
 import { invalidateCachedUser } from "./cache/user-cache.service";
 import { toSafeUser, type SafeUser } from "../utils/";
 import { enqueueEmail } from "@handigo/jobs/client";
-import {
-  isNotFoundError,
-  isUniqueConstraintError,
-} from "../utils/errors/prisma";
+import { isNotFoundError, isUniqueConstraintError } from "../utils/errors/prisma";
 
 interface TokenPayload {
   userId: string;
@@ -60,9 +57,7 @@ const PASSWORD_RESET_TTL_MS = ms("30m");
 const SOCIAL_LOGIN_TTL_MS = ms("2m");
 const APPLE_NATIVE_NONCE_TTL_MS = ms("10m");
 const CURRENT_TERMS_VERSION = "2026-09-20";
-const APPLE_JWKS = createRemoteJWKSet(
-  new URL("https://appleid.apple.com/auth/keys"),
-);
+const APPLE_JWKS = createRemoteJWKSet(new URL("https://appleid.apple.com/auth/keys"));
 
 export type SocialProvider = "APPLE" | "GOOGLE" | "FACEBOOK";
 
@@ -127,9 +122,7 @@ export class AuthService {
       expiresIn: this.refreshTokenExpiry as jwt.SignOptions["expiresIn"],
     });
 
-    const expiresAt = new Date(
-      Date.now() + ms(this.refreshTokenExpiry as ms.StringValue),
-    );
+    const expiresAt = new Date(Date.now() + ms(this.refreshTokenExpiry as ms.StringValue));
 
     await prisma.refreshToken.create({
       data: { userId: user.id, tokenHash: hashToken(refreshToken), expiresAt },
@@ -138,10 +131,7 @@ export class AuthService {
     return { accessToken, refreshToken };
   }
 
-  public static createSocialState(
-    providerValue: string,
-    input: unknown,
-  ): string {
+  public static createSocialState(providerValue: string, input: unknown): string {
     const provider = providerValue.toUpperCase() as SocialProvider;
     if (!["APPLE", "GOOGLE", "FACEBOOK"].includes(provider)) {
       throw new Error("Unsupported social login provider");
@@ -173,10 +163,7 @@ export class AuthService {
       throw new Error("Invalid social login state");
     }
 
-    const decoded = jwt.verify(
-      state,
-      requireEnv("SESSION_SECRET"),
-    ) as SocialState;
+    const decoded = jwt.verify(state, requireEnv("SESSION_SECRET")) as SocialState;
     const provider = providerValue.toUpperCase();
     if (
       !["APPLE", "GOOGLE", "FACEBOOK"].includes(provider) ||
@@ -186,9 +173,7 @@ export class AuthService {
       (decoded.client !== "web" && decoded.client !== "mobile") ||
       typeof decoded.acceptTerms !== "boolean" ||
       typeof decoded.ageConfirmed !== "boolean" ||
-      (decoded.redirect &&
-        (!decoded.redirect.startsWith("/") ||
-          decoded.redirect.startsWith("//")))
+      (decoded.redirect && (!decoded.redirect.startsWith("/") || decoded.redirect.startsWith("//")))
     ) {
       throw new Error("Invalid social login state");
     }
@@ -251,8 +236,7 @@ export class AuthService {
           });
           if (
             existingProviderAccount &&
-            existingProviderAccount.providerAccountId !==
-              profile.providerAccountId
+            existingProviderAccount.providerAccountId !== profile.providerAccountId
           ) {
             throw new Error(
               `This Handigo account is already linked to another ${provider.toLowerCase()} account.`,
@@ -328,11 +312,7 @@ export class AuthService {
     redirect: string;
     client: "web" | "mobile";
   }> {
-    const socialState = this.verifySocialState(
-      providerValue,
-      state,
-      stateCookie,
-    );
+    const socialState = this.verifySocialState(providerValue, state, stateCookie);
     const user = await this.findOrCreateSocialUser(
       socialState.provider,
       profile,
@@ -392,8 +372,7 @@ export class AuthService {
   }
 
   public static async createAppleNativeNonce(input: unknown) {
-    const { role, intent, acceptTerms, ageConfirmed } =
-      appleNativeAuthStartSchema.parse(input);
+    const { role, intent, acceptTerms, ageConfirmed } = appleNativeAuthStartSchema.parse(input);
     const { rawToken, hashedToken } = generateToken();
     await prisma.verificationToken.create({
       data: {
@@ -458,10 +437,7 @@ export class AuthService {
 
   // --- email verification ---------------------------------------------
 
-  private static async issueEmailVerificationToken(
-    userId: string,
-    email: string,
-  ): Promise<void> {
+  private static async issueEmailVerificationToken(userId: string, email: string): Promise<void> {
     const identifier = `${EMAIL_VERIFY_PREFIX}:${userId}`;
     const { rawToken, hashedToken } = generateToken();
     const expires = new Date(Date.now() + EMAIL_VERIFY_TTL_MS);
@@ -527,8 +503,7 @@ export class AuthService {
       if (isNotFoundError(error)) {
         throw new Error("Invalid or expired verification token");
       }
-      if (!isExpectedAuthFailure(error))
-        logger.error("Error verifying email", { error });
+      if (!isExpectedAuthFailure(error)) logger.error("Error verifying email", { error });
       throw error;
     }
   }
@@ -604,10 +579,7 @@ export class AuthService {
         where: { token: hashedToken },
       });
 
-      if (
-        !record ||
-        !record.identifier.startsWith(`${PASSWORD_RESET_PREFIX}:`)
-      ) {
+      if (!record || !record.identifier.startsWith(`${PASSWORD_RESET_PREFIX}:`)) {
         throw new Error("Invalid or expired reset token");
       }
 
@@ -618,9 +590,7 @@ export class AuthService {
         throw new Error("Invalid or expired reset token");
       }
 
-      const userId = record.identifier.slice(
-        `${PASSWORD_RESET_PREFIX}:`.length,
-      );
+      const userId = record.identifier.slice(`${PASSWORD_RESET_PREFIX}:`.length);
       const passwordHash = await bcrypt.hash(newPassword, 10);
 
       const user = await prisma.user.update({
@@ -644,8 +614,7 @@ export class AuthService {
       if (isNotFoundError(error)) {
         throw new Error("Invalid or expired reset token");
       }
-      if (!isExpectedAuthFailure(error))
-        logger.error("Error confirming password reset", { error });
+      if (!isExpectedAuthFailure(error)) logger.error("Error confirming password reset", { error });
       throw error;
     }
   }
@@ -733,10 +702,7 @@ export class AuthService {
         );
       }
 
-      const isPasswordValid = await bcrypt.compare(
-        validatedData.password,
-        user.passwordHash,
-      );
+      const isPasswordValid = await bcrypt.compare(validatedData.password, user.passwordHash);
       if (!isPasswordValid) throw new Error("Invalid email or password");
 
       const safeUser = toSafeUser(user);
@@ -744,18 +710,14 @@ export class AuthService {
 
       return { user: safeUser, tokens };
     } catch (error) {
-      if (!isExpectedAuthFailure(error))
-        logger.error("Error logging in user", { error });
+      if (!isExpectedAuthFailure(error)) logger.error("Error logging in user", { error });
       throw error;
     }
   }
 
   public static async refreshTokens(refreshToken: string): Promise<Tokens> {
     try {
-      const decoded = jwt.verify(
-        refreshToken,
-        this.refreshTokenSecret,
-      ) as TokenPayload;
+      const decoded = jwt.verify(refreshToken, this.refreshTokenSecret) as TokenPayload;
 
       const storedToken = await prisma.refreshToken.findUnique({
         where: { tokenHash: hashToken(refreshToken) },
@@ -804,12 +766,8 @@ export class AuthService {
         );
       }
 
-      const isCurrentPasswordValid = await bcrypt.compare(
-        currentPassword,
-        user.passwordHash,
-      );
-      if (!isCurrentPasswordValid)
-        throw new Error("Current password is incorrect");
+      const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.passwordHash);
+      if (!isCurrentPasswordValid) throw new Error("Current password is incorrect");
 
       const newPasswordHash = await bcrypt.hash(newPassword, 10);
       await prisma.user.update({
@@ -834,8 +792,7 @@ export class AuthService {
       });
       if (!currentUser) throw new Error("User not found");
       const emailChanged =
-        validatedData.email !== undefined &&
-        validatedData.email !== currentUser.email;
+        validatedData.email !== undefined && validatedData.email !== currentUser.email;
       const updatedUser = await prisma.user.update({
         where: { id: userId },
         data: {
@@ -850,17 +807,13 @@ export class AuthService {
       return toSafeUser(updatedUser);
     } catch (error) {
       if (isNotFoundError(error)) throw new Error("User not found");
-      if (isUniqueConstraintError(error))
-        throw new Error("Email is already in use");
+      if (isUniqueConstraintError(error)) throw new Error("Email is already in use");
       logger.error("Error updating account", { error });
       throw error;
     }
   }
 
-  public static async updateAvatar(
-    userId: string,
-    avatarUrl: string,
-  ): Promise<SafeUser> {
+  public static async updateAvatar(userId: string, avatarUrl: string): Promise<SafeUser> {
     try {
       const user = await prisma.user.update({
         where: { id: userId },

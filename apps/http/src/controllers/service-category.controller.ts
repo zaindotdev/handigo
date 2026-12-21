@@ -43,12 +43,7 @@ export class ServiceCategoryController {
     try {
       const { id } = req.params;
       if (!id || typeof id !== "string") {
-        return ApiResponse.error(
-          res,
-          "Service category id is required",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Service category id is required", 400, "Bad Request");
       }
 
       const category = await ServiceCategoryService.getServiceCategoryById(id);
@@ -62,9 +57,7 @@ export class ServiceCategoryController {
 
   public static async create(req: Request, res: Response) {
     try {
-      const category = await ServiceCategoryService.createServiceCategory(
-        req.body,
-      );
+      const category = await ServiceCategoryService.createServiceCategory(req.body);
       return ApiResponse.success(res, category, 201);
     } catch (error) {
       logger.error("Error creating service category", { error });
@@ -77,18 +70,10 @@ export class ServiceCategoryController {
     try {
       const { id } = req.params;
       if (!id || typeof id !== "string") {
-        return ApiResponse.error(
-          res,
-          "Service category id is required",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Service category id is required", 400, "Bad Request");
       }
 
-      const category = await ServiceCategoryService.updateServiceCategory(
-        id,
-        req.body,
-      );
+      const category = await ServiceCategoryService.updateServiceCategory(id, req.body);
       return ApiResponse.success(res, category);
     } catch (error) {
       logger.error("Error updating service category", { error });
@@ -101,20 +86,11 @@ export class ServiceCategoryController {
     try {
       const { id } = req.params;
       if (!id || typeof id !== "string") {
-        return ApiResponse.error(
-          res,
-          "Service category id is required",
-          400,
-          "Bad Request",
-        );
+        return ApiResponse.error(res, "Service category id is required", 400, "Bad Request");
       }
 
       await ServiceCategoryService.deleteServiceCategory(id);
-      return ApiResponse.success(
-        res,
-        { message: "Service category deleted successfully" },
-        200,
-      );
+      return ApiResponse.success(res, { message: "Service category deleted successfully" }, 200);
     } catch (error) {
       logger.error("Error deleting service category", { error });
       const { status, message } = resolveErrorStatus(error);

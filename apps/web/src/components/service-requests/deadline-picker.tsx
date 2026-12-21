@@ -92,9 +92,7 @@ export function DeadlinePicker({
 
   const handleText = (input: string) => {
     setText(input);
-    const parsed = input.trim()
-      ? chrono.parseDate(input, new Date(), { forwardDate: true })
-      : null;
+    const parsed = input.trim() ? chrono.parseDate(input, new Date(), { forwardDate: true }) : null;
     if (parsed) parsed.setSeconds(0, 0);
     commit(parsed ?? undefined, false);
   };
@@ -196,10 +194,7 @@ export function DeadlinePicker({
         ) : selected ? (
           <>
             Offers will close on{" "}
-            <span className="font-semibold text-brand-ink">
-              {formatLong(selected)}
-            </span>
-            .
+            <span className="font-semibold text-brand-ink">{formatLong(selected)}</span>.
           </>
         ) : (
           "Type it in your own words, or use the calendar."

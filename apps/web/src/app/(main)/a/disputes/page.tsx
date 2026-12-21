@@ -111,9 +111,7 @@ export default function AdminDisputesPage() {
                   aria-selected={active}
                   onClick={() => setStatus(filter.value)}
                   className={`relative flex min-h-11 shrink-0 cursor-pointer items-center pb-3 pt-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {filter.label}
@@ -172,9 +170,7 @@ export default function AdminDisputesPage() {
                   <Sparkles className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-heading text-lg font-semibold">
-                    No disputes in this view
-                  </p>
+                  <p className="font-heading text-lg font-semibold">No disputes in this view</p>
                   <p className="text-sm text-muted-foreground">
                     Choose another status to see other cases.
                   </p>
@@ -229,8 +225,7 @@ export default function AdminDisputesPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              STATUS_STYLE[item.status] ??
-                              "bg-foreground/5 text-foreground"
+                              STATUS_STYLE[item.status] ?? "bg-foreground/5 text-foreground"
                             }`}
                           >
                             {item.status.replaceAll("_", " ")}
@@ -243,10 +238,7 @@ export default function AdminDisputesPage() {
                           {item.reason}
                         </p>
                         <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                          <CalendarClock
-                            className="size-3.5 text-primary"
-                            aria-hidden
-                          />
+                          <CalendarClock className="size-3.5 text-primary" aria-hidden />
                           Opened {formatDate(item.createdAt)}
                         </p>
                       </div>

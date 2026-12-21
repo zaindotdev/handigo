@@ -18,16 +18,10 @@ import {
 } from "lucide-react";
 
 import { GetMeQuery } from "@/mutations/auth";
-import {
-  getTechnicianProfile,
-  updateTechnicianProfile,
-} from "@/mutations/technician";
+import { getTechnicianProfile, updateTechnicianProfile } from "@/mutations/technician";
 import { getNearbyServiceRequests } from "@/mutations/service-request";
 import { getTechnicianEarnings } from "@/mutations/contract";
-import {
-  getUnreadNotificationCount,
-  notificationKeys,
-} from "@/mutations/notifications";
+import { getUnreadNotificationCount, notificationKeys } from "@/mutations/notifications";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/data-state";
@@ -50,8 +44,7 @@ const VERIFICATION_LABEL: Record<string, string> = {
   REJECTED: "Verification was rejected",
 };
 
-const tileBase =
-  "flex min-h-32 flex-col justify-between rounded-3xl p-5 sm:min-h-36";
+const tileBase = "flex min-h-32 flex-col justify-between rounded-3xl p-5 sm:min-h-36";
 
 const TechnicianDashboard = () => {
   const router = useRouter();
@@ -116,12 +109,7 @@ const TechnicianDashboard = () => {
     isError: nearbyError,
     refetch: refetchNearbyRequests,
   } = useQuery({
-    queryKey: [
-      "nearby-service-requests",
-      coords?.lat,
-      coords?.lng,
-      profile?.serviceRadiusInKm,
-    ],
+    queryKey: ["nearby-service-requests", coords?.lat, coords?.lng, profile?.serviceRadiusInKm],
     queryFn: () =>
       getNearbyServiceRequests({
         latitude: coords!.lat,
@@ -135,31 +123,25 @@ const TechnicianDashboard = () => {
   });
 
   // Availability
-  const { mutate: toggleAvailability, isPending: togglingAvailability } =
-    useMutation({
-      mutationFn: (availabilityStatus: boolean) =>
-        updateTechnicianProfile({ availabilityStatus }),
-      onSuccess: (result, availabilityStatus) => {
-        if (!result.success) {
-          toast.error(
-            result.errors.form?.[0] ?? "Could not update your availability.",
-          );
-          return;
-        }
-        void queryClient.invalidateQueries({
-          queryKey: ["technician-profile"],
-        });
-        // The backend only returns relevant requests to an available pro
-        void queryClient.invalidateQueries({
-          queryKey: ["nearby-service-requests"],
-        });
-        toast.success(
-          availabilityStatus
-            ? "You are now available for new jobs."
-            : "Availability paused.",
-        );
-      },
-    });
+  const { mutate: toggleAvailability, isPending: togglingAvailability } = useMutation({
+    mutationFn: (availabilityStatus: boolean) => updateTechnicianProfile({ availabilityStatus }),
+    onSuccess: (result, availabilityStatus) => {
+      if (!result.success) {
+        toast.error(result.errors.form?.[0] ?? "Could not update your availability.");
+        return;
+      }
+      void queryClient.invalidateQueries({
+        queryKey: ["technician-profile"],
+      });
+      // The backend only returns relevant requests to an available pro
+      void queryClient.invalidateQueries({
+        queryKey: ["nearby-service-requests"],
+      });
+      toast.success(
+        availabilityStatus ? "You are now available for new jobs." : "Availability paused.",
+      );
+    },
+  });
 
   // Realtime: the socket event is only a nudge, so refetch through REST
   useEffect(() => {
@@ -202,12 +184,8 @@ const TechnicianDashboard = () => {
     socket.on("job.completed", refreshEarnings);
 
     return () => {
-      requestEvents.forEach((event) =>
-        socket.off(event, refreshNearbyRequests),
-      );
-      notificationEvents.forEach((event) =>
-        socket.off(event, refreshUnreadCount),
-      );
+      requestEvents.forEach((event) => socket.off(event, refreshNearbyRequests));
+      notificationEvents.forEach((event) => socket.off(event, refreshUnreadCount));
       socket.off("job.completed", refreshEarnings);
     };
   }, [socket, queryClient]);
@@ -220,18 +198,14 @@ const TechnicianDashboard = () => {
     !profileLoading && verificationStatus && verificationStatus !== "APPROVED";
 
   const waitingForLocation = !coords && !locationError;
-  const listLoading =
-    waitingForLocation || (coords && profile && nearbyLoading);
-  const listReady =
-    Boolean(coords && profile) && !nearbyLoading && !nearbyError;
+  const listLoading = waitingForLocation || (coords && profile && nearbyLoading);
+  const listReady = Boolean(coords && profile) && !nearbyLoading && !nearbyError;
   const available = Boolean(profile?.availabilityStatus);
 
   // Earnings number. The font size shrinks with the number of characters, and
   // is measured against the tile's own width (cqw), so a long amount never
   // wraps or overflows on a narrow screen.
-  const earningsText = (earningsData?.totalEarnings ?? 0).toLocaleString(
-    "en-PK",
-  );
+  const earningsText = (earningsData?.totalEarnings ?? 0).toLocaleString("en-PK");
   const earningsFontSize = `clamp(2.5rem, ${100 / Math.max(earningsText.length, 3)}cqw, 7rem)`;
   const completedCount = earningsData?.totalJobs ?? 0;
 
@@ -291,9 +265,7 @@ const TechnicianDashboard = () => {
               <Link
                 href={NOTIFICATIONS_HREF}
                 aria-label={
-                  unreadCount > 0
-                    ? `Notifications, ${unreadCount} unread`
-                    : "Notifications"
+                  unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"
                 }
                 className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-primary bg-brand-paper/50 text-brand-ink transition-colors duration-300 hover:bg-brand-paper/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-16"
               >
@@ -320,8 +292,7 @@ const TechnicianDashboard = () => {
             {profileError && (
               <Alert variant="destructive" className="rounded-3xl">
                 <AlertDescription>
-                  We couldn&apos;t load your technician profile. Refresh the
-                  page and try again.
+                  We couldn&apos;t load your technician profile. Refresh the page and try again.
                 </AlertDescription>
               </Alert>
             )}
@@ -343,8 +314,7 @@ const TechnicianDashboard = () => {
                         "Your verification is not approved"}
                     </p>
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      You can&apos;t bid on service requests until you&apos;re
-                      verified.
+                      You can&apos;t bid on service requests until you&apos;re verified.
                     </p>
                   </div>
                 </div>
@@ -385,9 +355,7 @@ const TechnicianDashboard = () => {
               className="group @container relative col-span-2 flex min-h-56 flex-col justify-between gap-8 overflow-hidden rounded-3xl bg-brand-ink p-5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8 md:row-span-2"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="text-base font-semibold sm:text-lg">
-                  Total earnings
-                </span>
+                <span className="text-base font-semibold sm:text-lg">Total earnings</span>
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none">
                   <ArrowUpRight className="size-5" aria-hidden />
                 </span>
@@ -398,9 +366,7 @@ const TechnicianDashboard = () => {
                   <Skeleton className="h-20 w-48 rounded-3xl bg-white/10" />
                 ) : (
                   <p className="flex items-baseline gap-2 whitespace-nowrap">
-                    <span className="text-lg font-bold text-white/60 sm:text-2xl">
-                      PKR
-                    </span>
+                    <span className="text-lg font-bold text-white/60 sm:text-2xl">PKR</span>
                     <span
                       style={{ fontSize: earningsFontSize }}
                       className="font-display font-extrabold leading-[.85] tracking-[-.05em] tabular-nums text-brand-lime"
@@ -413,9 +379,7 @@ const TechnicianDashboard = () => {
                   {earningsError
                     ? "Your earnings could not load."
                     : completedCount > 0
-                      ? `From ${completedCount} completed ${
-                          completedCount === 1 ? "job" : "jobs"
-                        }.`
+                      ? `From ${completedCount} completed ${completedCount === 1 ? "job" : "jobs"}.`
                       : "Earnings from completed jobs show up here."}
                 </p>
               </div>
@@ -442,9 +406,7 @@ const TechnicianDashboard = () => {
             ].map((tile, index) => {
               const content = (
                 <>
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {tile.label}
-                  </span>
+                  <span className="text-sm font-medium text-muted-foreground">{tile.label}</span>
                   {tile.loading ? (
                     <Skeleton className="h-10 w-20 rounded-full" />
                   ) : (
@@ -500,9 +462,7 @@ const TechnicianDashboard = () => {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-sm font-medium opacity-70">
-                      Availability
-                    </span>
+                    <span className="text-sm font-medium opacity-70">Availability</span>
                     <Switch
                       aria-label="Toggle availability"
                       isSelected={profile.availabilityStatus}
@@ -543,9 +503,7 @@ const TechnicianDashboard = () => {
                 onPress={() => void refetchNearbyRequests()}
                 isDisabled={nearbyLoading || !coords || !profile}
               >
-                <RefreshCw
-                  className={nearbyFetching ? "animate-spin" : undefined}
-                />
+                <RefreshCw className={nearbyFetching ? "animate-spin" : undefined} />
                 {nearbyFetching && !nearbyLoading ? "Updating" : "Refresh"}
               </Button>
             </div>
@@ -588,8 +546,7 @@ const TechnicianDashboard = () => {
                   <Sparkles className="size-7" strokeWidth={1.75} aria-hidden />
                 </span>
                 <h3 className="mt-6 max-w-xl text-balance font-display text-4xl font-extrabold leading-[.95] tracking-[-.04em] sm:text-6xl">
-                  You&apos;re{" "}
-                  <span className="text-brand-lime">all caught up.</span>
+                  You&apos;re <span className="text-brand-lime">all caught up.</span>
                 </h3>
                 <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">
                   New jobs inside your service radius appear here in real time.
@@ -629,10 +586,7 @@ const TechnicianDashboard = () => {
                           <UrgencyBadge level={request.urgencyLevel} />
 
                           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/5 px-3 py-1.5 text-xs font-semibold text-foreground/80">
-                            <MapPin
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <MapPin className="size-3.5 text-primary" aria-hidden />
                             {(request.distanceMeters / 1000).toFixed(1)} km
                           </span>
                         </div>
@@ -656,10 +610,7 @@ const TechnicianDashboard = () => {
                         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/70 pt-4">
                           <div>
                             <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                              <Banknote
-                                className="size-3.5 text-primary"
-                                aria-hidden
-                              />
+                              <Banknote className="size-3.5 text-primary" aria-hidden />
                               Budget
                             </span>
                             <p className="mt-1 font-display text-3xl font-extrabold leading-none tracking-[-.03em] text-brand-ink">

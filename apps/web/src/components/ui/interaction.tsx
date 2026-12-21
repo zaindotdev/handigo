@@ -65,10 +65,7 @@ export function ViewTabs({
       onSelectionChange={(key) => onSelectionChange?.(String(key))}
       className="min-w-0"
     >
-      <TabList
-        aria-label={label}
-        className="flex flex-wrap gap-2 border-b border-border pb-3"
-      >
+      <TabList aria-label={label} className="flex flex-wrap gap-2 border-b border-border pb-3">
         {items.map((item) => (
           <Tab
             id={item.id}
@@ -88,13 +85,7 @@ export function ViewTabs({
   );
 }
 
-export function HelpTooltip({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
+export function HelpTooltip({ label, children }: { label: string; children: ReactNode }) {
   return (
     <TooltipTrigger delay={300}>
       {children}

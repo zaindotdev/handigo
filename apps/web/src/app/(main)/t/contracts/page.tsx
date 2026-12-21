@@ -103,19 +103,11 @@ const ContractsPage = () => {
         return dateB - dateA;
       });
 
-    const open = contracts.filter(
-      (contract) => contract.status !== "COMPLETED",
-    );
+    const open = contracts.filter((contract) => contract.status !== "COMPLETED");
 
-    const earned = completed.reduce(
-      (total, contract) => total + amountOf(contract),
-      0,
-    );
+    const earned = completed.reduce((total, contract) => total + amountOf(contract), 0);
 
-    const pending = open.reduce(
-      (total, contract) => total + amountOf(contract),
-      0,
-    );
+    const pending = open.reduce((total, contract) => total + amountOf(contract), 0);
 
     const now = new Date();
 
@@ -125,10 +117,7 @@ const ContractsPage = () => {
 
         const date = new Date(contract.completedAt);
 
-        return (
-          date.getMonth() === now.getMonth() &&
-          date.getFullYear() === now.getFullYear()
-        );
+        return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
       })
       .reduce((total, contract) => total + amountOf(contract), 0);
 
@@ -164,9 +153,7 @@ const ContractsPage = () => {
       icon: Clock,
       hint:
         stats.pendingCount > 0
-          ? `${stats.pendingCount} open ${
-              stats.pendingCount === 1 ? "contract" : "contracts"
-            }`
+          ? `${stats.pendingCount} open ${stats.pendingCount === 1 ? "contract" : "contracts"}`
           : "No open contracts",
     },
     {
@@ -264,10 +251,7 @@ const ContractsPage = () => {
                       className="flex flex-col justify-between gap-6 bg-card p-5"
                     >
                       <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                        <stat.icon
-                          className="size-4 text-primary"
-                          aria-hidden
-                        />
+                        <stat.icon className="size-4 text-primary" aria-hidden />
                         {stat.label}
                       </span>
 
@@ -277,9 +261,7 @@ const ContractsPage = () => {
                         </p>
 
                         {stat.hint && (
-                          <p className="mt-1.5 text-xs text-muted-foreground">
-                            {stat.hint}
-                          </p>
+                          <p className="mt-1.5 text-xs text-muted-foreground">{stat.hint}</p>
                         )}
                       </div>
                     </div>
@@ -299,9 +281,7 @@ const ContractsPage = () => {
                   }}
                   className="flex min-h-32 flex-col justify-between rounded-3xl bg-brand-ink p-5 text-white sm:min-h-36 sm:p-6"
                 >
-                  <span className="text-sm font-medium text-white/70">
-                    Total contracts
-                  </span>
+                  <span className="text-sm font-medium text-white/70">Total contracts</span>
 
                   <span className="font-display text-4xl font-extrabold leading-none tracking-[-.04em] sm:text-5xl">
                     {stats.totalContracts}
@@ -318,9 +298,7 @@ const ContractsPage = () => {
                   }}
                   className="flex min-h-32 flex-col justify-between rounded-3xl bg-brand-lime p-5 text-brand-ink sm:min-h-36 sm:p-6"
                 >
-                  <span className="text-sm font-medium opacity-70">
-                    Open Contracts
-                  </span>
+                  <span className="text-sm font-medium opacity-70">Open Contracts</span>
 
                   <span className="font-display text-4xl font-extrabold leading-none tracking-[-.04em] sm:text-5xl">
                     {stats.pendingCount}
@@ -354,11 +332,7 @@ const ContractsPage = () => {
                     className="mt-6 rounded-3xl bg-brand-ink p-6 text-white sm:p-12"
                   >
                     <span className="flex size-14 items-center justify-center rounded-full bg-brand-lime text-brand-ink">
-                      <Clock
-                        className="size-7"
-                        strokeWidth={1.75}
-                        aria-hidden
-                      />
+                      <Clock className="size-7" strokeWidth={1.75} aria-hidden />
                     </span>
 
                     <h3 className="mt-6 max-w-xl text-balance font-display text-4xl font-extrabold leading-[.95] tracking-[-.04em] sm:text-6xl">
@@ -366,8 +340,8 @@ const ContractsPage = () => {
                     </h3>
 
                     <p className="mt-4 max-w-md text-pretty leading-7 text-white/70">
-                      Once a customer confirms a job as complete, it will appear
-                      here along with your earnings.
+                      Once a customer confirms a job as complete, it will appear here along with
+                      your earnings.
                     </p>
                   </motion.div>
                 )}
@@ -399,20 +373,14 @@ const ContractsPage = () => {
                             <p className="mt-1 text-sm text-muted-foreground">
                               Completed {formatDate(contract.completedAt)}
                               <span className="ms-2 text-[10px] font-bold uppercase tracking-[0.14em]">
-                                #
-                                {contract.serviceRequestId
-                                  .slice(0, 6)
-                                  .toUpperCase()}
+                                #{contract.serviceRequestId.slice(0, 6).toUpperCase()}
                               </span>
                             </p>
                           </div>
 
                           {/* Job Earnings */}
                           <div className="flex shrink-0 items-center gap-3">
-                            <Banknote
-                              className="hidden size-5 text-primary sm:block"
-                              aria-hidden
-                            />
+                            <Banknote className="hidden size-5 text-primary sm:block" aria-hidden />
 
                             <p className="whitespace-nowrap font-display text-xl font-extrabold leading-none tracking-[-.03em] text-brand-ink sm:text-3xl">
                               <span className="me-1.5 text-xs font-bold text-muted-foreground">

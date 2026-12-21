@@ -14,12 +14,7 @@ import {
   unpinConversation,
 } from "@/mutations/coversations";
 
-export type ConversationAction =
-  | "pin"
-  | "unpin"
-  | "read"
-  | "unread"
-  | "clear";
+export type ConversationAction = "pin" | "unpin" | "read" | "unread" | "clear";
 
 const HANDLERS = {
   pin: pinConversation,
@@ -87,15 +82,8 @@ export function useConversationActions() {
     onError: () => toast.error("Something went wrong."),
   });
 
-  const run = (
-    id: string,
-    action: ConversationAction,
-    onDone?: () => void,
-  ) =>
-    mutation.mutate(
-      { id, action },
-      { onSuccess: (result) => result.success && onDone?.() },
-    );
+  const run = (id: string, action: ConversationAction, onDone?: () => void) =>
+    mutation.mutate({ id, action }, { onSuccess: (result) => result.success && onDone?.() });
 
   return { run, isPending: mutation.isPending };
 }

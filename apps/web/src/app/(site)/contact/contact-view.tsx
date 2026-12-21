@@ -1,14 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Clock3,
-  Loader2,
-  Mail,
-  MessageSquare,
-} from "lucide-react";
+import { ArrowUpRight, Check, Clock3, Loader2, Mail, MessageSquare } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -18,12 +11,7 @@ const SAFETY_EMAIL = "safety@handigo.me";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://handigo.me/api/v1";
 
-const TOPICS = [
-  "General support",
-  "Safety concern",
-  "Account",
-  "Job or dispute",
-] as const;
+const TOPICS = ["General support", "Safety concern", "Account", "Job or dispute"] as const;
 
 type Topic = (typeof TOPICS)[number];
 
@@ -55,10 +43,7 @@ function Heading({
       viewport={{ once: true, amount: 0.4 }}
     >
       {words.map((word, index) => (
-        <span
-          key={word.text}
-          className="inline-block overflow-hidden pb-[.08em] pt-[.14em]"
-        >
+        <span key={word.text} className="inline-block overflow-hidden pb-[.08em] pt-[.14em]">
           <motion.span
             className={`inline-block ${word.color}`}
             variants={{
@@ -147,8 +132,7 @@ function validate(values: Values): Errors {
   const length = values.message.trim().length;
   if (length < MESSAGE_MIN)
     errors.message = `Write at least ${MESSAGE_MIN} characters so we can help.`;
-  else if (length > MESSAGE_MAX)
-    errors.message = `Keep it under ${MESSAGE_MAX} characters.`;
+  else if (length > MESSAGE_MAX) errors.message = `Keep it under ${MESSAGE_MAX} characters.`;
   return errors;
 }
 
@@ -175,11 +159,7 @@ function Field({
       </div>
       {children}
       {error && (
-        <p
-          id={`${id}-error`}
-          role="alert"
-          className="mt-2 px-2 text-sm font-medium text-[#B3261E]"
-        >
+        <p id={`${id}-error`} role="alert" className="mt-2 px-2 text-sm font-medium text-[#B3261E]">
           {error}
         </p>
       )}
@@ -191,9 +171,7 @@ function ContactForm() {
   const uid = useId();
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -213,9 +191,7 @@ function ContactForm() {
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) {
-      const first = (["name", "email", "message"] as const).find(
-        (key) => found[key],
-      );
+      const first = (["name", "email", "message"] as const).find((key) => found[key]);
       if (first) document.getElementById(`${uid}-${first}`)?.focus();
       return;
     }
@@ -264,12 +240,10 @@ function ContactForm() {
             <Check className="size-7" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="font-heading text-3xl font-semibold sm:text-4xl">
-              Message sent
-            </h3>
+            <h3 className="font-heading text-3xl font-semibold sm:text-4xl">Message sent</h3>
             <p className="mt-3 max-w-md text-pretty leading-7 text-brand-ink/80 sm:text-lg sm:leading-8">
-              Thanks, {values.name.trim().split(" ")[0] || "there"}. We aim to
-              reply within two business days at {values.email.trim()}.
+              Thanks, {values.name.trim().split(" ")[0] || "there"}. We aim to reply within two
+              business days at {values.email.trim()}.
             </p>
             <button
               type="button"
@@ -315,11 +289,7 @@ function ContactForm() {
           </fieldset>
 
           <div className="grid gap-6 sm:grid-cols-2">
-            <Field
-              id={`${uid}-name`}
-              label="Your name"
-              error={errors.name}
-            >
+            <Field id={`${uid}-name`} label="Your name" error={errors.name}>
               <input
                 id={`${uid}-name`}
                 type="text"
@@ -335,11 +305,7 @@ function ContactForm() {
               />
             </Field>
 
-            <Field
-              id={`${uid}-email`}
-              label="Account email"
-              error={errors.email}
-            >
+            <Field id={`${uid}-email`} label="Account email" error={errors.email}>
               <input
                 id={`${uid}-email`}
                 type="email"
@@ -348,9 +314,7 @@ function ContactForm() {
                 value={values.email}
                 onChange={(e) => set("email", e.target.value)}
                 aria-invalid={!!errors.email}
-                aria-describedby={
-                  errors.email ? `${uid}-email-error` : undefined
-                }
+                aria-describedby={errors.email ? `${uid}-email-error` : undefined}
                 placeholder="you@example.com"
                 className={`${FIELD} h-14 rounded-full px-6 ${
                   errors.email ? "border-[#E5484D]" : "border-border"
@@ -359,11 +323,7 @@ function ContactForm() {
             </Field>
           </div>
 
-          <Field
-            id={`${uid}-reference`}
-            label="Job or dispute ID"
-            hint="Optional"
-          >
+          <Field id={`${uid}-reference`} label="Job or dispute ID" hint="Optional">
             <input
               id={`${uid}-reference`}
               type="text"
@@ -388,9 +348,7 @@ function ContactForm() {
               value={values.message}
               onChange={(e) => set("message", e.target.value)}
               aria-invalid={!!errors.message}
-              aria-describedby={
-                errors.message ? `${uid}-message-error` : undefined
-              }
+              aria-describedby={errors.message ? `${uid}-message-error` : undefined}
               placeholder="Tell us what happened and what you need."
               className={`${FIELD} resize-y rounded-3xl px-6 py-4 leading-7 ${
                 errors.message ? "border-[#E5484D]" : "border-border"
@@ -465,9 +423,7 @@ export function ContactView() {
           aria-labelledby="contact-heading"
           className="px-3 pb-12 pt-28 sm:px-4 sm:pb-16 sm:pt-36"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            Contact
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Contact</p>
           <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-end 2xl:gap-10">
             <Heading
               id="contact-heading"
@@ -480,9 +436,8 @@ export function ContactView() {
             />
           </div>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-            For the fastest help, include the email on your account and the
-            relevant job or dispute ID. Never send passwords or financial
-            credentials.
+            For the fastest help, include the email on your account and the relevant job or dispute
+            ID. Never send passwords or financial credentials.
           </p>
         </section>
 
@@ -523,10 +478,7 @@ export function ContactView() {
                   className="group flex h-full min-h-64 flex-col justify-between rounded-3xl bg-brand-ink p-6 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-8"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <MessageSquare
-                      className="size-8 text-brand-lime"
-                      aria-hidden="true"
-                    />
+                    <MessageSquare className="size-8 text-brand-lime" aria-hidden="true" />
                     <span
                       className="flex size-10 items-center justify-center rounded-full bg-brand-lime text-brand-ink transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none"
                       aria-hidden
@@ -550,9 +502,7 @@ export function ContactView() {
               <div className="flex h-full min-h-64 flex-col justify-between rounded-3xl border border-border bg-background p-6 sm:p-8">
                 <Clock3 className="size-8 text-primary" aria-hidden="true" />
                 <div>
-                  <h2 className="font-heading text-3xl font-semibold sm:text-4xl">
-                    Response time
-                  </h2>
+                  <h2 className="font-heading text-3xl font-semibold sm:text-4xl">Response time</h2>
                   <p className="mt-2 text-pretty text-sm leading-6 text-muted-foreground sm:text-base">
                     We aim to respond within two business days.
                   </p>
@@ -563,13 +513,8 @@ export function ContactView() {
         </section>
 
         {/* Contact form */}
-        <section
-          aria-labelledby="form-heading"
-          className="px-3 pb-20 sm:px-4 sm:pb-28"
-        >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            Message
-          </p>
+        <section aria-labelledby="form-heading" className="px-3 pb-20 sm:px-4 sm:pb-28">
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Message</p>
           <Heading
             id="form-heading"
             words={[
@@ -582,29 +527,20 @@ export function ContactView() {
           <div className="mt-10 grid gap-10 px-1 sm:px-2 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
             <Reveal>
               <p className="max-w-md text-pretty text-lg leading-8 text-muted-foreground">
-                Prefer a form to email? Pick a topic, tell us what happened, and
-                it goes straight to the team that handles it.
+                Prefer a form to email? Pick a topic, tell us what happened, and it goes straight to
+                the team that handles it.
               </p>
               <ul className="mt-8 space-y-4 border-t border-border pt-8 text-muted-foreground">
                 <li className="flex gap-3 leading-7">
-                  <Check
-                    className="mt-1 size-5 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                  <Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
                   Use the email on your Handigo account so we can find it.
                 </li>
                 <li className="flex gap-3 leading-7">
-                  <Check
-                    className="mt-1 size-5 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                  <Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
                   Add the job or dispute ID when your message is about one.
                 </li>
                 <li className="flex gap-3 leading-7">
-                  <Check
-                    className="mt-1 size-5 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                  <Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
                   In immediate danger, contact local emergency services first.
                 </li>
               </ul>
@@ -621,9 +557,7 @@ export function ContactView() {
           aria-labelledby="dispute-heading"
           className="bg-brand-ink px-3 pb-20 pt-14 text-white sm:px-4 sm:pb-28 sm:pt-20"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">
-            Disputes
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">Disputes</p>
           <Heading
             id="dispute-heading"
             words={[
@@ -639,11 +573,9 @@ export function ContactView() {
             </h2>
             <p className="mt-3 max-w-2xl text-pretty leading-7 text-white/70 sm:text-lg sm:leading-8">
               Open the job in your dashboard and use{" "}
-              <strong className="font-semibold text-brand-lime">
-                Open a dispute
-              </strong>
-              . That keeps the concern tied to the job record and gives the
-              admin team the context needed to review it.
+              <strong className="font-semibold text-brand-lime">Open a dispute</strong>. That keeps
+              the concern tied to the job record and gives the admin team the context needed to
+              review it.
             </p>
           </Reveal>
         </section>

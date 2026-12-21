@@ -9,12 +9,7 @@ export const reportTargetTypeSchema = z.enum([
   "TECHNICIAN_PROFILE",
 ]);
 
-export const reportStatusSchema = z.enum([
-  "OPEN",
-  "UNDER_REVIEW",
-  "RESOLVED",
-  "DISMISSED",
-]);
+export const reportStatusSchema = z.enum(["OPEN", "UNDER_REVIEW", "RESOLVED", "DISMISSED"]);
 
 export const createReportSchema = z.object({
   targetType: reportTargetTypeSchema,
@@ -38,14 +33,20 @@ export const reportListSchema = paginationSchema.extend({
   targetType: reportTargetTypeSchema.optional(),
 });
 
-export const reviewReportSchema = z.object({
-  status: z.enum(["UNDER_REVIEW", "RESOLVED", "DISMISSED"]),
-  resolution: z.string().trim().min(10).max(3000).optional(),
-}).superRefine((value, context) => {
-  if (["RESOLVED", "DISMISSED"].includes(value.status) && !value.resolution) {
-    context.addIssue({ code: "custom", path: ["resolution"], message: "A final resolution is required" });
-  }
-});
+export const reviewReportSchema = z
+  .object({
+    status: z.enum(["UNDER_REVIEW", "RESOLVED", "DISMISSED"]),
+    resolution: z.string().trim().min(10).max(3000).optional(),
+  })
+  .superRefine((value, context) => {
+    if (["RESOLVED", "DISMISSED"].includes(value.status) && !value.resolution) {
+      context.addIssue({
+        code: "custom",
+        path: ["resolution"],
+        message: "A final resolution is required",
+      });
+    }
+  });
 
 export const requestAccountDeletionSchema = z.object({
   confirmation: z.literal("DELETE", {

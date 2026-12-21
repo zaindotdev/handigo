@@ -8,16 +8,13 @@ type Asset =
       type: "upload" | "authenticated";
     }
   | { unresolved: true; url: string };
-export type AssetDestroyer = (
-  asset: Exclude<Asset, { unresolved: true }>,
-) => Promise<void>;
+export type AssetDestroyer = (asset: Exclude<Asset, { unresolved: true }>) => Promise<void>;
 
 export const destroyAccountAsset: AssetDestroyer = async (asset) => {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
-  if (!cloudName || !apiKey || !apiSecret)
-    throw new Error("Remote erasure configuration missing");
+  if (!cloudName || !apiKey || !apiSecret) throw new Error("Remote erasure configuration missing");
   cloudinary.config({
     cloud_name: cloudName,
     api_key: apiKey,
@@ -42,12 +39,7 @@ async function prepareErasure(requestId: string) {
     const request = await tx.accountDeletionRequest.findUnique({
       where: { id: requestId },
     });
-    if (
-      !request ||
-      request.status !== "PENDING" ||
-      request.scheduledFor > new Date()
-    )
-      return null;
+    if (!request || request.status !== "PENDING" || request.scheduledFor > new Date()) return null;
     const existing = await tx.accountErasureTask.findUnique({
       where: { requestId },
     });
@@ -70,10 +62,7 @@ async function prepareErasure(requestId: string) {
       if (!url) continue;
       try {
         assets.push({
-          ...parseLegacyVerificationAsset(
-            url,
-            process.env.CLOUDINARY_CLOUD_NAME ?? "",
-          ),
+          ...parseLegacyVerificationAsset(url, process.env.CLOUDINARY_CLOUD_NAME ?? ""),
           type: "upload",
         });
       } catch {
@@ -83,8 +72,7 @@ async function prepareErasure(requestId: string) {
     for (const publicId of verification?.documentPublicIds ?? []) {
       if (!publicId.startsWith("handigo/") || publicId.includes(".."))
         assets.push({ unresolved: true, url: publicId });
-      else
-        assets.push({ publicId, resourceType: "raw", type: "authenticated" });
+      else assets.push({ publicId, resourceType: "raw", type: "authenticated" });
     }
     const task = await tx.accountErasureTask.create({
       data: {
@@ -112,10 +100,7 @@ async function prepareErasure(requestId: string) {
     await tx.notificationPreference.deleteMany({ where: { userId: user.id } });
     await tx.verificationToken.deleteMany({
       where: {
-        OR: [
-          { identifier: { contains: user.id } },
-          { identifier: { contains: user.email } },
-        ],
+        OR: [{ identifier: { contains: user.id } }, { identifier: { contains: user.email } }],
       },
     });
     await tx.customerProfile.updateMany({
@@ -177,8 +162,7 @@ export async function eraseDueAccounts(
     const assets = task.assets as unknown as Asset[];
     try {
       for (const asset of assets) {
-        if ("unresolved" in asset)
-          throw new Error("An asset requires operator reconciliation");
+        if ("unresolved" in asset) throw new Error("An asset requires operator reconciliation");
         await destroy(asset); // Idempotent: a previously removed asset is successful.
       }
     } catch {

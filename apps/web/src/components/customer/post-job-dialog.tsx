@@ -4,16 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  MapPin,
-  Pencil,
-  Plus,
-  Send,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MapPin, Pencil, Plus, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { createServiceRequest } from "@/mutations/service-request";
 import type { ServiceCategory } from "@/mutations/service-category";
@@ -71,9 +62,7 @@ function useJobLocation(isOpen: boolean) {
   const requestLocation = useCallback(() => {
     const currentAttempt = ++attempt.current;
     if (!navigator.geolocation) {
-      toast.error(
-        "Your browser doesn't support location. Try a different browser.",
-      );
+      toast.error("Your browser doesn't support location. Try a different browser.");
       return;
     }
     setLoading(true);
@@ -146,8 +135,7 @@ export function PostJobDialog({
 
   useEffect(() => {
     if (!isOpen || step !== 3) return;
-    const updateMinimum = () =>
-      setMinDeadline(localDateTimeInput(new Date(Date.now() + 60000)));
+    const updateMinimum = () => setMinDeadline(localDateTimeInput(new Date(Date.now() + 60000)));
     const timer = window.setTimeout(updateMinimum, 0);
     const interval = window.setInterval(updateMinimum, 60000);
     return () => {
@@ -222,9 +210,7 @@ export function PostJobDialog({
   const review = [
     {
       label: "Service",
-      value:
-        categories.find((c) => c.id === form.serviceCategoryId)?.name ??
-        "Not chosen",
+      value: categories.find((c) => c.id === form.serviceCategoryId)?.name ?? "Not chosen",
       step: 0,
     },
     {
@@ -285,10 +271,7 @@ export function PostJobDialog({
               transition={{ duration: 0.45, ease: EASE }}
               className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-brand-paper shadow-lg outline-none"
             >
-              <Dialog
-                aria-label="Post a job"
-                className="flex min-h-0 flex-1 flex-col outline-none"
-              >
+              <Dialog aria-label="Post a job" className="flex min-h-0 flex-1 flex-col outline-none">
                 {/* Handle */}
                 <div className="flex shrink-0 justify-center pt-3" aria-hidden>
                   <span className="h-1.5 w-12 rounded-full bg-foreground/15" />
@@ -389,10 +372,7 @@ export function PostJobDialog({
                                 </SelectTrigger>
                                 <SelectContent>
                                   {categories.map((category) => (
-                                    <SelectItem
-                                      key={category.id}
-                                      id={category.id}
-                                    >
+                                    <SelectItem key={category.id} id={category.id}>
                                       {category.name}
                                     </SelectItem>
                                   ))}
@@ -400,8 +380,7 @@ export function PostJobDialog({
                               </Select>
                               {!categoriesLoading && !categories.length && (
                                 <p className="text-sm text-danger-strong">
-                                  Services couldn&apos;t load. Refresh and try
-                                  again.
+                                  Services couldn&apos;t load. Refresh and try again.
                                 </p>
                               )}
                             </div>
@@ -413,8 +392,7 @@ export function PostJobDialog({
                                 onSelectionChange={(key) =>
                                   setForm((current) => ({
                                     ...current,
-                                    urgencyLevel:
-                                      key as typeof current.urgencyLevel,
+                                    urgencyLevel: key as typeof current.urgencyLevel,
                                   }))
                                 }
                               >
@@ -459,9 +437,7 @@ export function PostJobDialog({
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="post-job-description">
-                                Details
-                              </Label>
+                              <Label htmlFor="post-job-description">Details</Label>
                               <div className="relative">
                                 <Textarea
                                   id="post-job-description"
@@ -524,9 +500,7 @@ export function PostJobDialog({
                                 <p
                                   className={cn(
                                     "mt-0.5 text-sm",
-                                    coords
-                                      ? "text-white/70"
-                                      : "text-muted-foreground",
+                                    coords ? "text-white/70" : "text-muted-foreground",
                                   )}
                                 >
                                   {coords
@@ -553,9 +527,7 @@ export function PostJobDialog({
                         {step === 3 && (
                           <div className="space-y-4">
                             <div className="space-y-2">
-                              <Label htmlFor="post-job-budget">
-                                Budget (PKR)
-                              </Label>
+                              <Label htmlFor="post-job-budget">Budget (PKR)</Label>
                               <Input
                                 id="post-job-budget"
                                 type="number"
@@ -575,9 +547,7 @@ export function PostJobDialog({
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label id="post-job-deadline-label">
-                                Offers until
-                              </Label>
+                              <Label id="post-job-deadline-label">Offers until</Label>
                               <DeadlinePicker
                                 labelledBy="post-job-deadline-label"
                                 min={minDeadline}
@@ -616,10 +586,7 @@ export function PostJobDialog({
                                   onClick={() => goToStep(editStep)}
                                   className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground/5 text-foreground/70 transition-colors hover:bg-brand-lime hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                                 >
-                                  <Pencil
-                                    className="size-3.5"
-                                    aria-hidden="true"
-                                  />
+                                  <Pencil className="size-3.5" aria-hidden="true" />
                                 </button>
                               </div>
                             ))}

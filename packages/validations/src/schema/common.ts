@@ -40,8 +40,7 @@ export const phoneSchema = z
   .min(7, "Invalid phone number")
   .max(20, "Phone number is too long");
 
-export const nonEmptyString = (message: string) =>
-  z.string().trim().min(1, message);
+export const nonEmptyString = (message: string) => z.string().trim().min(1, message);
 
 export const emailSchema = z.string().email("Invalid email address");
 

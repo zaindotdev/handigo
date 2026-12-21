@@ -94,8 +94,7 @@ const ROLE_STYLE: Record<string, string> = {
   ADMIN: "bg-foreground/5 text-foreground",
 };
 
-const capitalize = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase();
+const capitalize = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-PK", {
@@ -253,9 +252,7 @@ export default function AdminDashboardPage() {
                 const inner = (
                   <>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium opacity-80">
-                        {tile.label}
-                      </span>
+                      <span className="text-sm font-medium opacity-80">{tile.label}</span>
                       <Icon className="size-4 opacity-70" aria-hidden />
                     </div>
                     <div>
@@ -303,11 +300,7 @@ export default function AdminDashboardPage() {
           {/* Queues */}
           {dashboard && (
             <div className="mt-14 grid gap-10 xl:grid-cols-2">
-              <Section
-                title="Latest disputes"
-                href="/a/disputes"
-                action="View all"
-              >
+              <Section title="Latest disputes" href="/a/disputes" action="View all">
                 {dashboard.recentDisputes.length === 0 ? (
                   <ClearRow text="No disputes need attention" />
                 ) : (
@@ -325,8 +318,7 @@ export default function AdminDashboardPage() {
                                 {dispute.serviceRequest?.title}
                               </p>
                               <p className="mt-1 truncate text-xs text-muted-foreground">
-                                {dispute.openedBy?.firstName}{" "}
-                                {dispute.openedBy?.lastName} ·{" "}
+                                {dispute.openedBy?.firstName} {dispute.openedBy?.lastName} ·{" "}
                                 {formatDate(dispute.createdAt)}
                               </p>
                             </div>
@@ -347,11 +339,7 @@ export default function AdminDashboardPage() {
                 )}
               </Section>
 
-              <Section
-                title="New verifications"
-                href="/a/verifications"
-                action="View all"
-              >
+              <Section title="New verifications" href="/a/verifications" action="View all">
                 {dashboard.recentVerifications.length === 0 ? (
                   <ClearRow text="Verification queue is clear" />
                 ) : (
@@ -375,8 +363,7 @@ export default function AdminDashboardPage() {
                                 {user.firstName} {user.lastName}
                               </p>
                               <p className="mt-1 truncate text-xs text-muted-foreground">
-                                {user.email} ·{" "}
-                                {formatDate(verification.submittedAt)}
+                                {user.email} · {formatDate(verification.submittedAt)}
                               </p>
                             </div>
                             <span className="shrink-0 rounded-full bg-brand-lime px-2.5 py-0.5 text-xs font-bold text-brand-ink">
@@ -395,16 +382,10 @@ export default function AdminDashboardPage() {
           {/* Newest accounts */}
           {dashboard && (
             <div className="mt-14">
-              <Section
-                title="Newest accounts"
-                href="/a/users"
-                action="Manage users"
-              >
+              <Section title="Newest accounts" href="/a/users" action="Manage users">
                 {dashboard.recentUsers.length === 0 ? (
                   <div className="flex flex-col items-start gap-4 rounded-3xl border border-dashed border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="font-heading text-base font-semibold">
-                      No accounts yet
-                    </p>
+                    <p className="font-heading text-base font-semibold">No accounts yet</p>
                     <Button
                       variant="outline"
                       className="h-11 px-5"
@@ -433,16 +414,14 @@ export default function AdminDashboardPage() {
                             <div className="flex flex-wrap items-center gap-2">
                               <span
                                 className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                                  ROLE_STYLE[user.role] ??
-                                  "bg-foreground/5 text-foreground"
+                                  ROLE_STYLE[user.role] ?? "bg-foreground/5 text-foreground"
                                 }`}
                               >
                                 {capitalize(user.role)}
                               </span>
                               <span
                                 className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                                  STATUS_STYLE[user.status] ??
-                                  "bg-foreground/5 text-foreground"
+                                  STATUS_STYLE[user.status] ?? "bg-foreground/5 text-foreground"
                                 }`}
                               >
                                 {capitalize(user.status)}
@@ -451,9 +430,7 @@ export default function AdminDashboardPage() {
                             <p className="mt-1.5 truncate font-heading text-base font-semibold group-hover:text-primary">
                               {user.firstName} {user.lastName}
                             </p>
-                            <p className="truncate text-xs text-muted-foreground">
-                              {user.email}
-                            </p>
+                            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                           </div>
                           <span className="hidden shrink-0 text-xs font-medium text-muted-foreground sm:block">
                             {formatDate(user.createdAt)}

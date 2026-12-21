@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  EllipsisVertical,
-  Mail,
-  MailOpen,
-  Pin,
-  PinOff,
-  Trash2,
-} from "lucide-react";
+import { EllipsisVertical, Mail, MailOpen, Pin, PinOff, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
@@ -45,17 +38,13 @@ export function MenuItem({
     >
       <span
         className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
-          destructive
-            ? "bg-danger-soft text-danger-strong"
-            : "bg-brand-lime text-brand-ink"
+          destructive ? "bg-danger-soft text-danger-strong" : "bg-brand-lime text-brand-ink"
         }`}
       >
         <Icon className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold leading-5 text-foreground">
-          {label}
-        </span>
+        <span className="block text-sm font-semibold leading-5 text-foreground">{label}</span>
         <span className="block truncate text-xs font-normal leading-4 text-muted-foreground">
           {description}
         </span>
@@ -81,19 +70,15 @@ export function DeleteChatDialog({
         <DialogHeader>
           <DialogTitle>Delete this chat?</DialogTitle>
           <DialogDescription>
-            This removes the conversation from your inbox. The other person
-            keeps their copy, and it comes back if they send a new message.
+            This removes the conversation from your inbox. The other person keeps their copy, and it
+            comes back if they send a new message.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onPress={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button
-            variant="destructive"
-            isDisabled={isPending}
-            onPress={onConfirm}
-          >
+          <Button variant="destructive" isDisabled={isPending} onPress={onConfirm}>
             Delete
           </Button>
         </DialogFooter>
@@ -171,9 +156,7 @@ export function ConversationMenu({
         isOpen={confirmDelete}
         onOpenChange={setConfirmDelete}
         isPending={isPending}
-        onConfirm={() =>
-          run(conversationId, "clear", () => setConfirmDelete(false))
-        }
+        onConfirm={() => run(conversationId, "clear", () => setConfirmDelete(false))}
       />
     </>
   );

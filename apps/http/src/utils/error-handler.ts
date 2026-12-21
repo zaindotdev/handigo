@@ -22,15 +22,19 @@ function handlePrismaError(err: Prisma.PrismaClientKnownRequestError, res: Respo
       return ApiResponse.conflict(
         res,
         target ? `A record with this ${target} already exists` : "Duplicate record",
-        { fields: err.meta?.target }
+        { fields: err.meta?.target },
       );
     }
     case "P2025":
       return ApiResponse.notFound(res, "Record not found");
     case "P2003":
-      return ApiResponse.conflict(res, "Cannot complete this operation because related records still exist", {
-        field: err.meta?.field_name,
-      });
+      return ApiResponse.conflict(
+        res,
+        "Cannot complete this operation because related records still exist",
+        {
+          field: err.meta?.field_name,
+        },
+      );
     default:
       return ApiResponse.internal(res, "Database error");
   }
@@ -41,7 +45,7 @@ export function errorHandler(
   req: Request,
   res: Response,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  next: NextFunction
+  next: NextFunction,
 ) {
   if (res.headersSent) {
     return next(err);

@@ -21,11 +21,7 @@ import { toast } from "sonner";
 import { ErrorState } from "@/components/ui/data-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  getAdminUser,
-  updateAdminUserStatus,
-  type AdminUser,
-} from "@/mutations/admin";
+import { getAdminUser, updateAdminUserStatus, type AdminUser } from "@/mutations/admin";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -38,8 +34,7 @@ const STATUS_STYLE: Record<string, string> = {
 const chipClass =
   "inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-card px-4 text-xs font-medium text-muted-foreground";
 
-const capitalize = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase();
+const capitalize = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
 
 const formatDateTime = (iso: string) =>
   new Date(iso).toLocaleString("en-PK", {
@@ -72,10 +67,7 @@ function Panel({
       aria-labelledby={id}
       className={`rounded-3xl border border-border bg-card p-6 sm:p-8 ${className}`}
     >
-      <h2
-        id={id}
-        className="text-sm font-bold uppercase tracking-[.16em] text-primary"
-      >
+      <h2 id={id} className="text-sm font-bold uppercase tracking-[.16em] text-primary">
         {title}
       </h2>
       <div className="mt-5">{children}</div>
@@ -83,15 +75,7 @@ function Panel({
   );
 }
 
-function Stat({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: number;
-}) {
+function Stat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: number }) {
   return (
     <div className="flex flex-col justify-between gap-6 rounded-3xl border border-border bg-card p-5 sm:p-6">
       <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-muted-foreground">
@@ -116,8 +100,7 @@ export default function AdminUserDetailPage() {
   });
 
   const update = useMutation({
-    mutationFn: (status: AdminUser["status"]) =>
-      updateAdminUserStatus(id, status),
+    mutationFn: (status: AdminUser["status"]) => updateAdminUserStatus(id, status),
     onSuccess: (result) => {
       if (result.success) {
         toast.success("Account access updated.");
@@ -125,9 +108,7 @@ export default function AdminUserDetailPage() {
         void queryClient.invalidateQueries({ queryKey: ["admin-users"] });
         void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
       } else {
-        toast.error(
-          result.errors.form?.[0] ?? "Could not update this account.",
-        );
+        toast.error(result.errors.form?.[0] ?? "Could not update this account.");
       }
     },
   });
@@ -170,16 +151,11 @@ export default function AdminUserDetailPage() {
   const customer = user.customerProfile;
   const technician = user.technicianProfile;
   const fullName = `${user.firstName} ${user.lastName}`;
-  const initials =
-    `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() ||
-    "?";
+  const initials = `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() || "?";
   const bio = technician?.bio ?? "";
   const bioLong = bio.length > 220;
 
-  const jobCount =
-    customer?._count.serviceRequests ??
-    technician?._count.serviceRequests ??
-    0;
+  const jobCount = customer?._count.serviceRequests ?? technician?._count.serviceRequests ?? 0;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -263,21 +239,9 @@ export default function AdminUserDetailPage() {
               label={user.role === "CUSTOMER" ? "Requests" : "Assigned jobs"}
               value={jobCount}
             />
-            <Stat
-              icon={MessageSquare}
-              label="Messages"
-              value={user._count.messages}
-            />
-            <Stat
-              icon={Bell}
-              label="Notifications"
-              value={user._count.notifications}
-            />
-            <Stat
-              icon={ShieldCheck}
-              label="Disputes opened"
-              value={user._count.disputesOpened}
-            />
+            <Stat icon={MessageSquare} label="Messages" value={user._count.messages} />
+            <Stat icon={Bell} label="Notifications" value={user._count.notifications} />
+            <Stat icon={ShieldCheck} label="Disputes opened" value={user._count.disputesOpened} />
           </motion.dl>
 
           <div className="mt-3 grid gap-3 lg:grid-cols-[1.5fr_1fr]">
@@ -286,19 +250,10 @@ export default function AdminUserDetailPage() {
               <Panel title="Account record" id="account-heading">
                 <dl className="grid gap-5 sm:grid-cols-2">
                   <Info label="Email" value={user.email} />
-                  <Info
-                    label="Email verified"
-                    value={user.emailVerified ? "Yes" : "No"}
-                  />
-                  <Info
-                    label="Onboarding"
-                    value={user.hadOnboarded ? "Complete" : "Incomplete"}
-                  />
+                  <Info label="Email verified" value={user.emailVerified ? "Yes" : "No"} />
+                  <Info label="Onboarding" value={user.hadOnboarded ? "Complete" : "Incomplete"} />
                   <Info label="Joined" value={formatDateTime(user.createdAt)} />
-                  <Info
-                    label="Last account update"
-                    value={formatDateTime(user.updatedAt)}
-                  />
+                  <Info label="Last account update" value={formatDateTime(user.updatedAt)} />
                   <Info label="User ID" value={`#${user.id.split("-")[0]}`} />
                 </dl>
               </Panel>
@@ -311,10 +266,7 @@ export default function AdminUserDetailPage() {
                       label="Service requests"
                       value={String(customer._count.serviceRequests)}
                     />
-                    <Info
-                      label="Ratings left"
-                      value={String(customer._count.ratings)}
-                    />
+                    <Info label="Ratings left" value={String(customer._count.ratings)} />
                     <Info
                       label="Address"
                       value={
@@ -330,41 +282,23 @@ export default function AdminUserDetailPage() {
               {technician && (
                 <Panel title="Technician profile" id="technician-heading">
                   <dl className="grid gap-5 sm:grid-cols-2">
-                    <Info
-                      label="Phone"
-                      value={technician.phone ?? "Not provided"}
-                    />
-                    <Info
-                      label="Experience"
-                      value={`${technician.experienceYears} years`}
-                    />
+                    <Info label="Phone" value={technician.phone ?? "Not provided"} />
+                    <Info label="Experience" value={`${technician.experienceYears} years`} />
                     <Info
                       label="Availability"
-                      value={
-                        technician.availabilityStatus
-                          ? "Available"
-                          : "Unavailable"
-                      }
+                      value={technician.availabilityStatus ? "Available" : "Unavailable"}
                     />
-                    <Info
-                      label="Service radius"
-                      value={`${technician.serviceRadiusInKm} km`}
-                    />
+                    <Info label="Service radius" value={`${technician.serviceRadiusInKm} km`} />
                     <Info
                       label="Verification"
                       value={technician.verification?.status ?? "Not submitted"}
                     />
-                    <Info
-                      label="Bids placed"
-                      value={String(technician._count.bids)}
-                    />
+                    <Info label="Bids placed" value={String(technician._count.bids)} />
                   </dl>
 
                   {bio && (
                     <div className="mt-6">
-                      <p className="text-xs font-medium text-muted-foreground">
-                        Bio
-                      </p>
+                      <p className="text-xs font-medium text-muted-foreground">Bio</p>
                       <p
                         className={`mt-1 whitespace-pre-wrap text-pretty leading-7 ${
                           !bioOpen && bioLong ? "line-clamp-4" : ""
@@ -442,10 +376,9 @@ export default function AdminUserDetailPage() {
                         isDisabled={update.isPending}
                         onPress={() => update.mutate("SUSPENDED")}
                       >
-                        {update.isPending &&
-                          update.variables === "SUSPENDED" && (
-                            <Loader2 className="animate-spin" aria-hidden />
-                          )}
+                        {update.isPending && update.variables === "SUSPENDED" && (
+                          <Loader2 className="animate-spin" aria-hidden />
+                        )}
                         Suspend account
                       </Button>
                     )}
@@ -457,16 +390,15 @@ export default function AdminUserDetailPage() {
                         isDisabled={update.isPending}
                         onPress={() => update.mutate("DEACTIVATED")}
                       >
-                        {update.isPending &&
-                          update.variables === "DEACTIVATED" && (
-                            <Loader2 className="animate-spin" aria-hidden />
-                          )}
+                        {update.isPending && update.variables === "DEACTIVATED" && (
+                          <Loader2 className="animate-spin" aria-hidden />
+                        )}
                         Deactivate account
                       </Button>
                     )}
                     <p className="pt-1 text-xs leading-5 text-white/60">
-                      Suspension blocks sign-in until reactivated. Deactivation
-                      is for accounts that should remain closed.
+                      Suspension blocks sign-in until reactivated. Deactivation is for accounts that
+                      should remain closed.
                     </p>
                   </div>
                 )}
@@ -477,9 +409,7 @@ export default function AdminUserDetailPage() {
                   <CalendarClock className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Member since
-                  </p>
+                  <p className="text-xs font-medium text-muted-foreground">Member since</p>
                   <p className="truncate font-heading text-base font-semibold">
                     {new Date(user.createdAt).toLocaleDateString("en-PK", {
                       dateStyle: "long",

@@ -18,17 +18,11 @@ export class BidController {
     }
 
     if (!serviceRequestId || typeof serviceRequestId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Service request ID is required" });
+      return res.status(400).json({ success: false, message: "Service request ID is required" });
     }
 
     try {
-      const bid = await BidService.createBid(
-        technicianId,
-        serviceRequestId,
-        data,
-      );
+      const bid = await BidService.createBid(technicianId, serviceRequestId, data);
       return res.status(201).json({ success: true, data: bid });
     } catch (error) {
       logger.error("Error creating bid:", error);
@@ -39,9 +33,7 @@ export class BidController {
           code: error.code,
         });
       }
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 
@@ -54,9 +46,7 @@ export class BidController {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
     if (!bidId || typeof bidId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Bid ID is required" });
+      return res.status(400).json({ success: false, message: "Bid ID is required" });
     }
 
     try {
@@ -64,9 +54,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: bid });
     } catch (error) {
       logger.error("Error updating bid:", error);
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 
@@ -78,9 +66,7 @@ export class BidController {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
     if (!bidId || typeof bidId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Bid ID is required" });
+      return res.status(400).json({ success: false, message: "Bid ID is required" });
     }
 
     try {
@@ -88,9 +74,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: bid });
     } catch (error) {
       logger.error("Error rejecting bid:", error);
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 
@@ -102,9 +86,7 @@ export class BidController {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
     if (!bidId || typeof bidId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Bid ID is required" });
+      return res.status(400).json({ success: false, message: "Bid ID is required" });
     }
 
     try {
@@ -112,9 +94,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: null });
     } catch (error) {
       logger.error("Error deleting bid:", error);
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 
@@ -126,9 +106,7 @@ export class BidController {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
     if (!bidId || typeof bidId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Bid ID is required" });
+      return res.status(400).json({ success: false, message: "Bid ID is required" });
     }
 
     try {
@@ -136,9 +114,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: bid });
     } catch (error) {
       logger.error("Error accepting bid:", error);
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 
@@ -150,9 +126,7 @@ export class BidController {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
     if (!bidId || typeof bidId !== "string") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Bid ID is required" });
+      return res.status(400).json({ success: false, message: "Bid ID is required" });
     }
 
     try {
@@ -160,9 +134,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: bid });
     } catch (error) {
       logger.error("Error fetching bid:", error);
-      return res
-        .status(404)
-        .json({ success: false, message: errMessage(error, "Bid not found") });
+      return res.status(404).json({ success: false, message: errMessage(error, "Bid not found") });
     }
   }
 
@@ -178,9 +150,7 @@ export class BidController {
       return res.status(200).json({ success: true, data: bids });
     } catch (error) {
       logger.error("Error listing bids:", error);
-      return res
-        .status(400)
-        .json({ success: false, message: errMessage(error) });
+      return res.status(400).json({ success: false, message: errMessage(error) });
     }
   }
 }

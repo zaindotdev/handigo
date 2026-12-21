@@ -3,7 +3,10 @@ const { createRequire } = require("node:module");
 const path = require("node:path");
 const workspaceRequire = createRequire(path.resolve(__dirname, "../apps/mobile/package.json"));
 const supportedTypescript = workspaceRequire("@typescript/old");
-for (const entry of new Set([workspaceRequire.resolve("typescript"), require.resolve("typescript")])) {
+for (const entry of new Set([
+  workspaceRequire.resolve("typescript"),
+  require.resolve("typescript"),
+])) {
   require.cache[entry] = {
     id: entry,
     filename: entry,

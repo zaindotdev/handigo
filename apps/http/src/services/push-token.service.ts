@@ -1,15 +1,8 @@
 import { prisma } from "@handigo/db";
-import {
-  registerPushTokenSchema,
-  unregisterPushTokenSchema,
-} from "validations";
+import { registerPushTokenSchema, unregisterPushTokenSchema } from "validations";
 
 export class PushTokenService {
-  static register(
-    userId: string,
-    userRole: "CUSTOMER" | "TECHNICIAN" | "ADMIN",
-    input: unknown,
-  ) {
+  static register(userId: string, userRole: "CUSTOMER" | "TECHNICIAN" | "ADMIN", input: unknown) {
     const data = registerPushTokenSchema.parse(input);
     if (userRole === "ADMIN" || data.role !== userRole) {
       throw new Error("Push token role does not match the active account");

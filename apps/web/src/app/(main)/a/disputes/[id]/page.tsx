@@ -6,24 +6,14 @@ import { useParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion, MotionConfig } from "motion/react";
 import { toast } from "sonner";
-import {
-  ArrowLeft,
-  CalendarClock,
-  Loader2,
-  Mail,
-  User,
-} from "lucide-react";
+import { ArrowLeft, CalendarClock, Loader2, Mail, User } from "lucide-react";
 
 import { ErrorState } from "@/components/ui/data-state";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  getAdminDispute,
-  resolveAdminDispute,
-  startDisputeReview,
-} from "@/mutations/admin";
+import { getAdminDispute, resolveAdminDispute, startDisputeReview } from "@/mutations/admin";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -55,13 +45,7 @@ function initials(person: Person | undefined) {
   return text.toUpperCase() || "?";
 }
 
-function PersonTile({
-  role,
-  person,
-}: {
-  role: string;
-  person?: Person;
-}) {
+function PersonTile({ role, person }: { role: string; person?: Person }) {
   const name = [person?.firstName, person?.lastName].filter(Boolean).join(" ");
 
   return (
@@ -73,9 +57,7 @@ function PersonTile({
         {initials(person)}
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-muted-foreground">
-          {role}
-        </p>
+        <p className="text-xs font-bold uppercase tracking-[.16em] text-muted-foreground">{role}</p>
         <p className="mt-0.5 truncate font-heading text-base font-semibold">
           {name || <span className="text-muted-foreground">Not assigned</span>}
         </p>
@@ -167,9 +149,7 @@ export default function AdminDisputeDetailPage() {
 
   const dispute = query.data.data;
   const stage = stageIndex(dispute.status);
-  const isFinal = ["RESOLVED", "REJECTED", "CANCELLED"].includes(
-    dispute.status,
-  );
+  const isFinal = ["RESOLVED", "REJECTED", "CANCELLED"].includes(dispute.status);
   const opener = [dispute.openedBy?.firstName, dispute.openedBy?.lastName]
     .filter(Boolean)
     .join(" ");
@@ -200,8 +180,7 @@ export default function AdminDisputeDetailPage() {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold ${
-                    STATUS_STYLE[dispute.status] ??
-                    "bg-foreground/5 text-foreground"
+                    STATUS_STYLE[dispute.status] ?? "bg-foreground/5 text-foreground"
                   }`}
                 >
                   {dispute.status.replaceAll("_", " ")}
@@ -237,17 +216,10 @@ export default function AdminDisputeDetailPage() {
                 const done = stage !== null && (i < stage || stage === 2);
                 const current = stage !== null && i === stage && stage !== 2;
                 return (
-                  <li
-                    key={label}
-                    aria-current={current ? "step" : undefined}
-                  >
+                  <li key={label} aria-current={current ? "step" : undefined}>
                     <span
                       className={`block h-2 rounded-full ${
-                        done
-                          ? "bg-primary"
-                          : current
-                            ? "bg-brand-lime"
-                            : "bg-foreground/10"
+                        done ? "bg-primary" : current ? "bg-brand-lime" : "bg-foreground/10"
                       }`}
                     />
                     <span
@@ -300,14 +272,8 @@ export default function AdminDisputeDetailPage() {
                 Participants
               </h2>
               <div className="mt-4 space-y-3">
-                <PersonTile
-                  role="Customer"
-                  person={dispute.serviceRequest?.customer.user}
-                />
-                <PersonTile
-                  role="Technician"
-                  person={dispute.serviceRequest?.technician?.user}
-                />
+                <PersonTile role="Customer" person={dispute.serviceRequest?.customer.user} />
+                <PersonTile role="Technician" person={dispute.serviceRequest?.technician?.user} />
               </div>
             </section>
           </div>
@@ -355,9 +321,7 @@ export default function AdminDisputeDetailPage() {
                     isDisabled={review.isPending}
                     onPress={() => review.mutate()}
                   >
-                    {review.isPending && (
-                      <Loader2 className="animate-spin" aria-hidden />
-                    )}
+                    {review.isPending && <Loader2 className="animate-spin" aria-hidden />}
                     Start review
                   </Button>
                 </div>
@@ -378,9 +342,7 @@ export default function AdminDisputeDetailPage() {
                       className="rounded-2xl border-white/15 bg-white/5 text-white placeholder:text-white/40"
                     />
                     <p
-                      className={`text-xs ${
-                        resolutionReady ? "text-white/60" : "text-brand-lime"
-                      }`}
+                      className={`text-xs ${resolutionReady ? "text-white/60" : "text-brand-lime"}`}
                     >
                       {resolution.trim().length} characters, minimum 10
                     </p>
@@ -393,9 +355,7 @@ export default function AdminDisputeDetailPage() {
                       isDisabled={resolve.isPending || !resolutionReady}
                       onPress={() => resolve.mutate("RESOLVED")}
                     >
-                      {resolve.isPending && (
-                        <Loader2 className="animate-spin" aria-hidden />
-                      )}
+                      {resolve.isPending && <Loader2 className="animate-spin" aria-hidden />}
                       Resolve dispute
                     </Button>
                     <Button

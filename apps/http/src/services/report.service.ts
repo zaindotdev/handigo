@@ -1,18 +1,10 @@
 import { prisma } from "@handigo/db";
-import {
-  createReportSchema,
-  reportListSchema,
-  reviewReportSchema,
-} from "validations";
+import { createReportSchema, reportListSchema, reviewReportSchema } from "validations";
 import { AppError } from "../utils/error-handler";
 
 type Reporter = { id: string; role: "CUSTOMER" | "TECHNICIAN" | "ADMIN" };
 
-async function assertVisibleTarget(
-  reporter: Reporter,
-  targetType: string,
-  targetId: string,
-) {
+async function assertVisibleTarget(reporter: Reporter, targetType: string, targetId: string) {
   if (targetType === "USER") {
     if (targetId === reporter.id) throw new AppError("You cannot report your own account", 400);
     const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true } });
@@ -26,7 +18,8 @@ async function assertVisibleTarget(
       select: { userId: true },
     });
     if (!target) throw new AppError("Reported profile not found", 404);
-    if (target.userId === reporter.id) throw new AppError("You cannot report your own profile", 400);
+    if (target.userId === reporter.id)
+      throw new AppError("You cannot report your own profile", 400);
     return;
   }
 
@@ -41,7 +34,8 @@ async function assertVisibleTarget(
       select: { senderId: true },
     });
     if (!target) throw new AppError("Message not found or unavailable", 404);
-    if (target.senderId === reporter.id) throw new AppError("You cannot report your own message", 400);
+    if (target.senderId === reporter.id)
+      throw new AppError("You cannot report your own message", 400);
     return;
   }
 
@@ -94,9 +88,18 @@ export class ReportService {
 
   static async listMine(userId: string, query: unknown) {
     const { page, limit, status, targetType } = reportListSchema.parse(query);
-    const where = { reporterId: userId, ...(status && { status }), ...(targetType && { targetType }) };
+    const where = {
+      reporterId: userId,
+      ...(status && { status }),
+      ...(targetType && { targetType }),
+    };
     const [items, total] = await prisma.$transaction([
-      prisma.report.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * limit, take: limit }),
+      prisma.report.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
       prisma.report.count({ where }),
     ]);
     return { items, total, page, limit };

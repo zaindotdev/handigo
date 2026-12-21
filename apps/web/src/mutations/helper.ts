@@ -3,8 +3,7 @@ import { getAuthHeader } from "@/lib/session";
 import { apiErrors } from "../lib/api-errors";
 
 export type MutationResult<T> =
-  | { success: true; data: T }
-  | { success: false; errors: Record<string, string[] | undefined> };
+  { success: true; data: T } | { success: false; errors: Record<string, string[] | undefined> };
 
 export async function unwrap<T>(
   request: Promise<{ data: { data: T } }>,
@@ -29,11 +28,7 @@ export async function unwrap<T>(
     return {
       success: false,
       errors: {
-        form: [
-          err instanceof Error
-            ? err.message
-            : "Something went wrong. Please try again.",
-        ],
+        form: [err instanceof Error ? err.message : "Something went wrong. Please try again."],
       },
     };
   }

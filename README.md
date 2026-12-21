@@ -23,17 +23,17 @@ The repository is a Bun/Turborepo monorepo containing the web application, Expo 
 
 ## Technology stack
 
-| Area | Technologies |
-| --- | --- |
-| Runtime and package management | Bun 1.3.14 in the root manifest; Node.js 22.23.1 or newer is declared as the engine |
-| Monorepo | Turborepo 2.10.x, Bun workspaces, TypeScript |
-| Web | Next.js 16.3.3, React 19, Tailwind CSS 4, TanStack Query, React Aria, Socket.IO client |
-| Mobile | Expo SDK 57, Expo Router, React Native 0.86, React Native Web |
-| HTTP API | Express 5, Passport, JWT (`jose`/`jsonwebtoken`), Zod-based shared validations, Swagger UI |
-| Realtime | Socket.IO 4.8 over a Bun/Express server |
-| Database | PostgreSQL with PostGIS, Prisma 7, `@prisma/adapter-pg`, `pg` |
-| Queues and events | Redis, ioredis, BullMQ, shared `@handigo/events` and `@handigo/jobs` packages |
-| External services | Cloudinary, Resend, Expo push notifications, Google geocoding, optional Sentry |
+| Area                           | Technologies                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| Runtime and package management | Bun 1.3.14 in the root manifest; Node.js 22.23.1 or newer is declared as the engine        |
+| Monorepo                       | Turborepo 2.10.x, Bun workspaces, TypeScript                                               |
+| Web                            | Next.js 16.3.3, React 19, Tailwind CSS 4, TanStack Query, React Aria, Socket.IO client     |
+| Mobile                         | Expo SDK 57, Expo Router, React Native 0.86, React Native Web                              |
+| HTTP API                       | Express 5, Passport, JWT (`jose`/`jsonwebtoken`), Zod-based shared validations, Swagger UI |
+| Realtime                       | Socket.IO 4.8 over a Bun/Express server                                                    |
+| Database                       | PostgreSQL with PostGIS, Prisma 7, `@prisma/adapter-pg`, `pg`                              |
+| Queues and events              | Redis, ioredis, BullMQ, shared `@handigo/events` and `@handigo/jobs` packages              |
+| External services              | Cloudinary, Resend, Expo push notifications, Google geocoding, optional Sentry             |
 
 ## Architecture
 
@@ -131,12 +131,12 @@ bun run --filter=mobile start
 
 The default development ports are:
 
-| Service | Address |
-| --- | --- |
-| Next.js web | `http://localhost:3000` |
-| HTTP API | `http://localhost:8000` |
-| Socket.IO service | `http://localhost:8001` |
-| Redis | `redis://localhost:6379` |
+| Service           | Address                  |
+| ----------------- | ------------------------ |
+| Next.js web       | `http://localhost:3000`  |
+| HTTP API          | `http://localhost:8000`  |
+| Socket.IO service | `http://localhost:8001`  |
+| Redis             | `redis://localhost:6379` |
 
 ## Environment variables
 
@@ -144,40 +144,40 @@ Values below are taken from the checked-in `.env.example` files and startup vali
 
 ### Database (`packages/db/.env`)
 
-| Variable | Description |
-| --- | --- |
+| Variable       | Description                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------- |
 | `DATABASE_URL` | PostgreSQL connection used by the application; the example is a transaction-mode pooler URL |
-| `DIRECT_URL` | Session-mode PostgreSQL connection used by Prisma migrations |
+| `DIRECT_URL`   | Session-mode PostgreSQL connection used by Prisma migrations                                |
 
 ### HTTP API (`apps/http/.env`)
 
-| Variable | Description |
-| --- | --- |
-| `PORT` | API port; defaults to `8000` |
-| `NODE_ENV` | Must be `development`, `test`, or `production` |
-| `CORS_ORIGIN` | Comma-separated browser origins allowed for credentialed requests |
-| `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET` | JWT signing secrets |
-| `ACCESS_TOKEN_EXPIRY` / `REFRESH_TOKEN_EXPIRY` | Token lifetimes, for example `15m` and `7d` |
-| `SESSION_SECRET` | Session/OAuth secret |
-| `APP_URL` / `FRONTEND_URL` | API and browser application URLs |
-| `MOBILE_APP_SCHEME` | Deep-link scheme, default example `handigo` |
-| `REDIS_URL` | Redis connection used for events and jobs |
-| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Image, document, and attachment storage |
-| `GOOGLE_GEOCODING_API_KEY` | Google reverse-geocoding integration |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth |
-| `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` / `FACEBOOK_GRAPH_API_VERSION` | Facebook OAuth |
+| Variable                                                                                                  | Description                                                           |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `PORT`                                                                                                    | API port; defaults to `8000`                                          |
+| `NODE_ENV`                                                                                                | Must be `development`, `test`, or `production`                        |
+| `CORS_ORIGIN`                                                                                             | Comma-separated browser origins allowed for credentialed requests     |
+| `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET`                                                            | JWT signing secrets                                                   |
+| `ACCESS_TOKEN_EXPIRY` / `REFRESH_TOKEN_EXPIRY`                                                            | Token lifetimes, for example `15m` and `7d`                           |
+| `SESSION_SECRET`                                                                                          | Session/OAuth secret                                                  |
+| `APP_URL` / `FRONTEND_URL`                                                                                | API and browser application URLs                                      |
+| `MOBILE_APP_SCHEME`                                                                                       | Deep-link scheme, default example `handigo`                           |
+| `REDIS_URL`                                                                                               | Redis connection used for events and jobs                             |
+| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`                                  | Image, document, and attachment storage                               |
+| `GOOGLE_GEOCODING_API_KEY`                                                                                | Google reverse-geocoding integration                                  |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`                                                               | Google OAuth                                                          |
+| `FACEBOOK_APP_ID` / `FACEBOOK_APP_SECRET` / `FACEBOOK_GRAPH_API_VERSION`                                  | Facebook OAuth                                                        |
 | `APPLE_CLIENT_ID` / `APPLE_IOS_CLIENT_ID` / `APPLE_TEAM_ID` / `APPLE_KEY_ID` / `APPLE_PRIVATE_KEY_BASE64` | Apple OAuth and native sign-in; the private key is supplied as base64 |
-| `SENTRY_DSN` / `SENTRY_TRACES_SAMPLE_RATE` | Optional production error and trace monitoring |
+| `SENTRY_DSN` / `SENTRY_TRACES_SAMPLE_RATE`                                                                | Optional production error and trace monitoring                        |
 
 ### Web (`apps/web/.env.local`)
 
-| Variable | Description |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | Browser-visible API base URL, normally ending in `/api/v1` |
-| `NEXT_PUBLIC_BASE_URL` | Backward-compatible API URL alias; `NEXT_PUBLIC_API_URL` takes precedence |
-| `NEXT_PUBLIC_WS_URL` | Browser-visible Socket.IO origin |
-| `NEXT_PUBLIC_BUSINESS_LEGAL_NAME` / `NEXT_PUBLIC_BUSINESS_REGISTRATION_NUMBER` / `NEXT_PUBLIC_BUSINESS_REGISTERED_ADDRESS` | Business details displayed by the site |
-| `SENTRY_DSN` / `SENTRY_TRACES_SAMPLE_RATE` / `NEXT_PUBLIC_SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` | Optional Sentry configuration |
+| Variable                                                                                                                   | Description                                                               |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`                                                                                                      | Browser-visible API base URL, normally ending in `/api/v1`                |
+| `NEXT_PUBLIC_BASE_URL`                                                                                                     | Backward-compatible API URL alias; `NEXT_PUBLIC_API_URL` takes precedence |
+| `NEXT_PUBLIC_WS_URL`                                                                                                       | Browser-visible Socket.IO origin                                          |
+| `NEXT_PUBLIC_BUSINESS_LEGAL_NAME` / `NEXT_PUBLIC_BUSINESS_REGISTRATION_NUMBER` / `NEXT_PUBLIC_BUSINESS_REGISTERED_ADDRESS` | Business details displayed by the site                                    |
+| `SENTRY_DSN` / `SENTRY_TRACES_SAMPLE_RATE` / `NEXT_PUBLIC_SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE`            | Optional Sentry configuration                                             |
 
 Next.js public variables are embedded at build time. Changing them requires rebuilding the web image.
 
@@ -224,16 +224,16 @@ Most endpoints require the authenticated user session or bearer access token. Th
 
 ### Endpoint groups
 
-| Group | Implemented routes |
-| --- | --- |
-| Auth | Register/login, OAuth callbacks and exchange, Apple native nonce/sign-in, refresh/logout, current user, email verification, password reset, account update/avatar/password, and account deletion |
-| Profiles | Customer and technician profile CRUD, technician search, verification submission/review, and address CRUD |
-| Marketplace | Service-category CRUD; service-request listing, creation, update, deletion, detail, and nearby search; bid listing/detail/update/delete, accept, and reject |
-| Work lifecycle | Contract lookup and completion request/confirmation/rejection; ratings for completed service requests |
-| Messaging | Conversation creation/list/detail/deletion, message listing/creation/detail, attachments, read/unread state, pinning, and unread count |
-| Safety and moderation | Customer disputes and cancellation; admin dashboards, user status, verification review, dispute review/resolution, and report review |
-| Notifications | Listing, test notification, unread/app badge counts, read/read-all, preferences, push-token registration/removal, and deletion |
-| Utilities | Reverse geocoding and health checking |
+| Group                 | Implemented routes                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Auth                  | Register/login, OAuth callbacks and exchange, Apple native nonce/sign-in, refresh/logout, current user, email verification, password reset, account update/avatar/password, and account deletion |
+| Profiles              | Customer and technician profile CRUD, technician search, verification submission/review, and address CRUD                                                                                        |
+| Marketplace           | Service-category CRUD; service-request listing, creation, update, deletion, detail, and nearby search; bid listing/detail/update/delete, accept, and reject                                      |
+| Work lifecycle        | Contract lookup and completion request/confirmation/rejection; ratings for completed service requests                                                                                            |
+| Messaging             | Conversation creation/list/detail/deletion, message listing/creation/detail, attachments, read/unread state, pinning, and unread count                                                           |
+| Safety and moderation | Customer disputes and cancellation; admin dashboards, user status, verification review, dispute review/resolution, and report review                                                             |
+| Notifications         | Listing, test notification, unread/app badge counts, read/read-all, preferences, push-token registration/removal, and deletion                                                                   |
+| Utilities             | Reverse geocoding and health checking                                                                                                                                                            |
 
 The authoritative endpoint list and request/response definitions are [`apps/http/src/libs/swagger-output.json`](./apps/http/src/libs/swagger-output.json).
 

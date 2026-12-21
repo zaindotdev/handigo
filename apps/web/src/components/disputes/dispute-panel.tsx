@@ -3,22 +3,13 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  Dialog as AriaDialog,
-  Heading,
-  Modal,
-  ModalOverlay,
-} from "react-aria-components";
+import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { ArrowRight, Loader2, ShieldAlert, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { GetMeQuery } from "@/mutations/auth";
-import {
-  cancelDispute,
-  createDispute,
-  type Dispute,
-} from "@/mutations/dispute";
+import { cancelDispute, createDispute, type Dispute } from "@/mutations/dispute";
 import { cn } from "@/lib/utils";
 
 const MotionOverlay = motion.create(ModalOverlay);
@@ -109,15 +100,13 @@ export function DisputePanel({
   const canContinue =
     step === 0 ? category !== "" : step === 1 ? details.trim().length >= 10 : true;
 
-  if (!dispute && !["IN_PROGRESS", "COMPLETED"].includes(requestStatus))
-    return null;
+  if (!dispute && !["IN_PROGRESS", "COMPLETED"].includes(requestStatus)) return null;
 
   /* Existing dispute: compact status card */
   if (dispute) {
     const stage = disputeStage(dispute.status);
     const isOpen = dispute.status === "OPEN";
-    const canCancel =
-      isOpen && me.data?.success && dispute.openedById === me.data.data.id;
+    const canCancel = isOpen && me.data?.success && dispute.openedById === me.data.data.id;
     const long = dispute.reason.length > 160;
 
     return (
@@ -130,18 +119,13 @@ export function DisputePanel({
             <span className="flex size-11 items-center justify-center rounded-full bg-danger-soft text-danger-strong">
               <ShieldAlert className="size-5" aria-hidden />
             </span>
-            <h2
-              id="dispute-heading"
-              className="font-heading text-lg font-semibold"
-            >
+            <h2 id="dispute-heading" className="font-heading text-lg font-semibold">
               Dispute
             </h2>
           </div>
           <span
             className={`rounded-full px-3 py-1 text-xs font-bold ${
-              isOpen
-                ? "bg-danger-soft text-danger-strong"
-                : "bg-brand-ink text-white"
+              isOpen ? "bg-danger-soft text-danger-strong" : "bg-brand-ink text-white"
             }`}
           >
             {dispute.status.replaceAll("_", " ")}
@@ -153,11 +137,7 @@ export function DisputePanel({
             <li key={label} aria-current={i === stage ? "step" : undefined}>
               <span
                 className={`block h-2 rounded-full ${
-                  i < stage
-                    ? "bg-primary"
-                    : i === stage
-                      ? "bg-brand-lime"
-                      : "bg-foreground/10"
+                  i < stage ? "bg-primary" : i === stage ? "bg-brand-lime" : "bg-foreground/10"
                 }`}
               />
               <span
@@ -228,9 +208,7 @@ export function DisputePanel({
           <span className="flex size-11 items-center justify-center rounded-full bg-foreground/5 text-foreground/70">
             <ShieldAlert className="size-5" aria-hidden />
           </span>
-          <p className="font-heading text-lg font-semibold">
-            Something wrong with this job?
-          </p>
+          <p className="font-heading text-lg font-semibold">Something wrong with this job?</p>
         </div>
         <Button variant="outline" onPress={openSheet}>
           Open a dispute
@@ -333,39 +311,34 @@ export function DisputePanel({
 
                   {step === 1 && (
                     <div>
-                      <label
-                        htmlFor="dispute-details"
-                        className="text-sm font-semibold"
-                      >
+                      <label htmlFor="dispute-details" className="text-sm font-semibold">
                         What happened, and what outcome do you want?
                       </label>
-<div className="relative">
-                                <Textarea
-                                  id="post-job-description"
-                                  value={details}
-                                  maxLength={DETAILS_MAX}
-                                  aria-invalid={details.length > DETAILS_MAX}
-                                  aria-describedby="post-job-description-count"
-                                  onChange={(event) =>
-                                    setDetails(event.currentTarget.value)
-                                  }
-                                  placeholder="What's wrong? Anything to bring?"
-                                  rows={4}
-                                  className="resize-none rounded-3xl px-5 pb-9 pt-3"
-                                />
-                                <span
-                                  id="post-job-description-count"
-                                  className={cn(
-                                    "pointer-events-none absolute bottom-3 inset-e-5 text-xs font-medium tabular-nums transition-colors",
-                                    details.length > DETAILS_MAX
-                                      ? "text-danger-strong"
-                                      : "text-muted-foreground",
-                                  )}
-                                >
-                                  {details.length.toLocaleString("en-US")} /{" "}
-                                  {DETAILS_MAX.toLocaleString("en-US")}
-                                </span>
-                              </div>
+                      <div className="relative">
+                        <Textarea
+                          id="post-job-description"
+                          value={details}
+                          maxLength={DETAILS_MAX}
+                          aria-invalid={details.length > DETAILS_MAX}
+                          aria-describedby="post-job-description-count"
+                          onChange={(event) => setDetails(event.currentTarget.value)}
+                          placeholder="What's wrong? Anything to bring?"
+                          rows={4}
+                          className="resize-none rounded-3xl px-5 pb-9 pt-3"
+                        />
+                        <span
+                          id="post-job-description-count"
+                          className={cn(
+                            "pointer-events-none absolute bottom-3 inset-e-5 text-xs font-medium tabular-nums transition-colors",
+                            details.length > DETAILS_MAX
+                              ? "text-danger-strong"
+                              : "text-muted-foreground",
+                          )}
+                        >
+                          {details.length.toLocaleString("en-US")} /{" "}
+                          {DETAILS_MAX.toLocaleString("en-US")}
+                        </span>
+                      </div>
                     </div>
                   )}
 
@@ -390,8 +363,7 @@ export function DisputePanel({
                         </dd>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        An admin reviews the job record and contacts you if
-                        needed.
+                        An admin reviews the job record and contacts you if needed.
                       </p>
                     </dl>
                   )}
@@ -399,10 +371,7 @@ export function DisputePanel({
 
                 <div className="flex shrink-0 gap-2 border-t border-border pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
                   {step > 0 && (
-                    <Button
-                      variant="outline"
-                      onPress={() => setStep((s) => s - 1)}
-                    >
+                    <Button variant="outline" onPress={() => setStep((s) => s - 1)}>
                       Back
                     </Button>
                   )}

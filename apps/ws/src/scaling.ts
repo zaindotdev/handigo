@@ -3,11 +3,7 @@ import { createAdapter } from "@socket.io/redis-adapter";
 import type { Server } from "socket.io";
 import { RedisPresence } from "./presence";
 
-export async function configureScaling(
-  io: Server,
-  redisUrl: string,
-  key = "handigo:socket.io",
-) {
+export async function configureScaling(io: Server, redisUrl: string, key = "handigo:socket.io") {
   const pub = new Redis(redisUrl, {
     lazyConnect: true,
     maxRetriesPerRequest: 1,
@@ -23,9 +19,7 @@ export async function configureScaling(
     presenceRedis.disconnect();
     throw error;
   }
-  io.adapter(
-    createAdapter(pub, sub, { key, publishOnSpecificResponseChannel: true }),
-  );
+  io.adapter(createAdapter(pub, sub, { key, publishOnSpecificResponseChannel: true }));
   const presence = new RedisPresence(presenceRedis);
   return {
     presence,

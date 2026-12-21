@@ -1,9 +1,6 @@
 import type { Request, Response } from "express";
 import { appLogger as logger } from "logger";
-import {
-  ContractService,
-  type ContractActor,
-} from "../services/contract.service";
+import { ContractService, type ContractActor } from "../services/contract.service";
 import { ApiResponse } from "../utils/response";
 
 function actor(req: Request): ContractActor {
@@ -11,8 +8,7 @@ function actor(req: Request): ContractActor {
 }
 
 function errorResponse(res: Response, error: unknown) {
-  const message =
-    error instanceof Error ? error.message : "Internal Server Error";
+  const message = error instanceof Error ? error.message : "Internal Server Error";
   const status =
     message === "Contract not found"
       ? 404
@@ -79,9 +75,7 @@ export class ContractController {
 
   public static async getContractsForCustomer(req: Request, res: Response) {
     try {
-      const contracts = await ContractService.getContractsForCustomer(
-        req.user!.id,
-      );
+      const contracts = await ContractService.getContractsForCustomer(req.user!.id);
       return ApiResponse.success(res, contracts, 200);
     } catch (error) {
       logger.error("Error fetching contracts for customer", { error });
@@ -91,9 +85,7 @@ export class ContractController {
 
   public static async getContractsForTechnician(req: Request, res: Response) {
     try {
-      const contracts = await ContractService.getContractsForTechnician(
-        req.user!.id,
-      );
+      const contracts = await ContractService.getContractsForTechnician(req.user!.id);
       return ApiResponse.success(res, contracts, 200);
     } catch (error) {
       logger.error("Error fetching contracts for technician", { error });

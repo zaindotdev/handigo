@@ -6,9 +6,7 @@ if (process.env.NODE_ENV === "production" && dsn && !Sentry.getClient()) {
   Sentry.init({
     dsn,
     enabled: true,
-    tracesSampleRate: Number(
-      process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ?? 0.05,
-    ),
+    tracesSampleRate: Number(process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ?? 0.05),
   });
 }
 

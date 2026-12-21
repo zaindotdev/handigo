@@ -58,9 +58,7 @@ export async function enqueueEmail(data: EmailJobData): Promise<void> {
   await emailQueue.add(data.type, data);
 }
 
-export async function enqueueNotification(
-  data: NotificationJobData,
-): Promise<void> {
+export async function enqueueNotification(data: NotificationJobData): Promise<void> {
   const name = data.kind === "direct" ? "send" : data.kind;
   await notificationQueue.add(name, data, {
     jobId:
@@ -72,9 +70,7 @@ export async function enqueueNotification(
   });
 }
 
-export async function enqueueFileUpload(
-  data: FileUploadJobData,
-): Promise<FileUploadResult> {
+export async function enqueueFileUpload(data: FileUploadJobData): Promise<FileUploadResult> {
   const job = await fileQueue.add("upload", data);
   await fileEvents.waitUntilReady();
   return job.waitUntilFinished(fileEvents, 120_000);

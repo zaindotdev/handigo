@@ -58,10 +58,7 @@ export function HowItWorksSection() {
             viewport={{ once: true, amount: 0.4 }}
           >
             {WORDS.map((word, index) => (
-              <span
-                key={word.text}
-                className="inline-block overflow-hidden pb-[.08em]"
-              >
+              <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                 <motion.span
                   className={`inline-block ${word.color}`}
                   variants={{
@@ -119,12 +116,8 @@ export function HowItWorksSection() {
                   {step.number}
                 </span>
                 <div>
-                  <h3 className="font-heading text-2xl font-semibold sm:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-md leading-7 text-muted-foreground">
-                    {step.desc}
-                  </p>
+                  <h3 className="font-heading text-2xl font-semibold sm:text-3xl">{step.title}</h3>
+                  <p className="mt-2 max-w-md leading-7 text-muted-foreground">{step.desc}</p>
                 </div>
                 <step.icon className="size-8 text-primary" aria-hidden="true" />
               </Reveal>

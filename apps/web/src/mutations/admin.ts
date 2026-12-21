@@ -82,44 +82,26 @@ interface Page<T> {
 }
 
 export const getAdminDashboard = () =>
-  unwrap<AdminDashboard>(
-    api.get("/admin/dashboard", { headers: authHeaders() }),
-  );
+  unwrap<AdminDashboard>(api.get("/admin/dashboard", { headers: authHeaders() }));
 
 export const getAdminUsers = (params?: {
   query?: string;
   role?: string;
   status?: string;
   page?: number;
-}) =>
-  unwrap<Page<AdminUser>>(
-    api.get("/admin/users", { params, headers: authHeaders() }),
-  );
+}) => unwrap<Page<AdminUser>>(api.get("/admin/users", { params, headers: authHeaders() }));
 
 export const getAdminUser = (id: string) =>
-  unwrap<AdminUserDetail>(
-    api.get(`/admin/users/${id}`, { headers: authHeaders() }),
-  );
+  unwrap<AdminUserDetail>(api.get(`/admin/users/${id}`, { headers: authHeaders() }));
 
-export const updateAdminUserStatus = (
-  id: string,
-  status: AdminUser["status"],
-) =>
-  unwrap<AdminUser>(
-    api.patch(
-      `/admin/users/${id}/status`,
-      { status },
-      { headers: authHeaders() },
-    ),
-  );
+export const updateAdminUserStatus = (id: string, status: AdminUser["status"]) =>
+  unwrap<AdminUser>(api.patch(`/admin/users/${id}/status`, { status }, { headers: authHeaders() }));
 
 export const getAdminVerifications = (params?: {
   status?: Verification["status"];
   page?: number;
 }) =>
-  unwrap<Page<Verification>>(
-    api.get("/admin/verifications", { params, headers: authHeaders() }),
-  );
+  unwrap<Page<Verification>>(api.get("/admin/verifications", { params, headers: authHeaders() }));
 
 export const reviewAdminVerification = (
   id: string,
@@ -127,27 +109,16 @@ export const reviewAdminVerification = (
   reason?: string,
 ) =>
   unwrap<Verification>(
-    api.patch(
-      `/admin/verifications/${id}`,
-      { status, reason },
-      { headers: authHeaders() },
-    ),
+    api.patch(`/admin/verifications/${id}`, { status, reason }, { headers: authHeaders() }),
   );
 
-export const getAdminDisputes = (params?: {
-  status?: DisputeStatus;
-  page?: number;
-}) =>
-  unwrap<PaginatedDisputes>(
-    api.get("/admin/disputes", { params, headers: authHeaders() }),
-  );
+export const getAdminDisputes = (params?: { status?: DisputeStatus; page?: number }) =>
+  unwrap<PaginatedDisputes>(api.get("/admin/disputes", { params, headers: authHeaders() }));
 
 export const getAdminDispute = (id: string) =>
   unwrap<Dispute>(api.get(`/admin/disputes/${id}`, { headers: authHeaders() }));
 
-export const startDisputeReview = (
-  id: string,
-): Promise<MutationResult<Dispute>> =>
+export const startDisputeReview = (id: string): Promise<MutationResult<Dispute>> =>
   unwrap(
     api.patch(
       `/admin/disputes/${id}/review`,
@@ -162,9 +133,5 @@ export const resolveAdminDispute = (
   resolution: string,
 ): Promise<MutationResult<Dispute>> =>
   unwrap(
-    api.patch(
-      `/admin/disputes/${id}/resolve`,
-      { status, resolution },
-      { headers: authHeaders() },
-    ),
+    api.patch(`/admin/disputes/${id}/resolve`, { status, resolution }, { headers: authHeaders() }),
   );

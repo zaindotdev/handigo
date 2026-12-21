@@ -20,7 +20,7 @@ export class ApiResponse {
     res: Response,
     data: T,
     status = 200,
-    meta?: Record<string, unknown>
+    meta?: Record<string, unknown>,
   ): Response<ApiSuccessBody<T>> {
     const body: ApiSuccessBody<T> = { success: true, data };
     if (meta) body.meta = meta;
@@ -40,7 +40,7 @@ export class ApiResponse {
     message: string,
     status = 500,
     code?: string,
-    details?: unknown
+    details?: unknown,
   ): Response<ApiErrorBody> {
     const body: ApiErrorBody = { success: false, error: { message } };
     if (code) body.error.code = code;

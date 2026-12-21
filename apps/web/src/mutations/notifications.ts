@@ -44,15 +44,11 @@ export interface NotificationPreferences {
   updatedAt: string;
 }
 
-type PreferenceFlags = Omit<
-  NotificationPreferences,
-  "userId" | "createdAt" | "updatedAt"
->;
+type PreferenceFlags = Omit<NotificationPreferences, "userId" | "createdAt" | "updatedAt">;
 
 // The server rejects an empty body, so the type requires at least one flag.
 export type UpdateNotificationPreferencesInput = {
-  [K in keyof PreferenceFlags]: Pick<PreferenceFlags, K> &
-    Partial<Omit<PreferenceFlags, K>>;
+  [K in keyof PreferenceFlags]: Pick<PreferenceFlags, K> & Partial<Omit<PreferenceFlags, K>>;
 }[keyof PreferenceFlags];
 
 export type PushPlatform = "web" | "android" | "ios";
@@ -84,18 +80,12 @@ export interface PushToken {
 }
 
 export type TestNotificationType =
-  | "jobs"
-  | "bids"
-  | "messages"
-  | "payments"
-  | "verification"
-  | "general";
+  "jobs" | "bids" | "messages" | "payments" | "verification" | "general";
 
 // Query keys, so every screen invalidates the same caches.
 export const notificationKeys = {
   all: ["notifications"] as const,
-  list: (query: GetNotificationsQuery = {}) =>
-    ["notifications", "list", query] as const,
+  list: (query: GetNotificationsQuery = {}) => ["notifications", "list", query] as const,
   unreadCount: ["notifications", "unread-count"] as const,
   badgeCount: ["notifications", "app-badge-count"] as const,
   preferences: ["notifications", "preferences"] as const,
@@ -131,9 +121,7 @@ export const getNotifications = async (
   );
 
 // Unread notifications for the signed-in user
-export const getUnreadNotificationCount = async (): Promise<
-  MutationResult<{ count: number }>
-> =>
+export const getUnreadNotificationCount = async (): Promise<MutationResult<{ count: number }>> =>
   unwrap(
     api.get<{ data: { count: number } }>("/notifications/unread-count", {
       headers: authHeaders(),
@@ -142,9 +130,7 @@ export const getUnreadNotificationCount = async (): Promise<
 
 // Unread notifications (excluding message types) plus unread conversations.
 // Meant for an app icon badge.
-export const getAppBadgeCount = async (): Promise<
-  MutationResult<{ count: number }>
-> =>
+export const getAppBadgeCount = async (): Promise<MutationResult<{ count: number }>> =>
   unwrap(
     api.get<{ data: { count: number } }>("/notifications/app-badge-count", {
       headers: authHeaders(),
@@ -162,9 +148,7 @@ export const markNotificationAsRead = async (
     ),
   );
 
-export const markAllNotificationsAsRead = async (): Promise<
-  MutationResult<{ updated: number }>
-> =>
+export const markAllNotificationsAsRead = async (): Promise<MutationResult<{ updated: number }>> =>
   unwrap(
     api.post<{ data: { updated: number } }>(
       "/notifications/read-all",
@@ -174,9 +158,7 @@ export const markAllNotificationsAsRead = async (): Promise<
   );
 
 // The server answers 204 with no body, so `data` is null on success.
-export const deleteNotification = async (
-  notificationId: string,
-): Promise<MutationResult<null>> =>
+export const deleteNotification = async (notificationId: string): Promise<MutationResult<null>> =>
   unwrap(
     api
       .delete(`/notifications/${notificationId}`, { headers: authHeaders() })
@@ -201,11 +183,9 @@ export const updateNotificationPreferences = async (
   input: UpdateNotificationPreferencesInput,
 ): Promise<MutationResult<NotificationPreferences>> =>
   unwrap(
-    api.put<{ data: NotificationPreferences }>(
-      "/notifications/preferences",
-      input,
-      { headers: authHeaders() },
-    ),
+    api.put<{ data: NotificationPreferences }>("/notifications/preferences", input, {
+      headers: authHeaders(),
+    }),
   );
 
 // ---------------------------------------------------------------------------

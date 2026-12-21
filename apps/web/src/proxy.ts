@@ -31,12 +31,7 @@ const PROTECTED_PATHS = [
   "/a",
 ];
 
-const PUBLIC_PATHS = [
-  "/login",
-  "/register",
-  "/verify-email",
-  "/password-reset",
-];
+const PUBLIC_PATHS = ["/login", "/register", "/verify-email", "/password-reset"];
 
 function matches(pathname: string, paths: string[]) {
   return paths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -44,10 +39,7 @@ function matches(pathname: string, paths: string[]) {
 
 function redirectToLogin(req: NextRequest, clearCookies = false) {
   const loginUrl = new URL("/login", req.url);
-  loginUrl.searchParams.set(
-    "redirect",
-    req.nextUrl.pathname + req.nextUrl.search,
-  );
+  loginUrl.searchParams.set("redirect", req.nextUrl.pathname + req.nextUrl.search);
 
   const response = NextResponse.redirect(loginUrl);
   if (clearCookies) {
@@ -69,16 +61,12 @@ async function refreshAccessToken(req: NextRequest) {
           cookie: cookieHeader,
         },
         timeout: 10000,
-  withCredentials: true,
+        withCredentials: true,
       },
     );
 
     if (res.status !== 200) {
-      console.error(
-        "Failed to refresh access token:",
-        res.status,
-        res.statusText,
-      );
+      console.error("Failed to refresh access token:", res.status, res.statusText);
       return null;
     }
 
@@ -115,9 +103,11 @@ export default async function proxy(req: NextRequest) {
     if (result.status === 401 && req.cookies.has(REFRESH_TOKEN_COOKIE)) {
       refreshed = await refreshAccessToken(req);
       if (!refreshed) return redirectToLogin(req, true);
-      cookieHeader = cookieHeader.split(";")
+      cookieHeader = cookieHeader
+        .split(";")
         .filter((cookie) => !cookie.trim().startsWith(`${ACCESS_TOKEN_COOKIE}=`))
-        .concat(`${ACCESS_TOKEN_COOKIE}=${refreshed.accessToken}`).join("; ");
+        .concat(`${ACCESS_TOKEN_COOKIE}=${refreshed.accessToken}`)
+        .join("; ");
       result = await api.get("/auth/me", {
         headers: { cookie: cookieHeader },
         validateStatus: () => true,
@@ -125,7 +115,11 @@ export default async function proxy(req: NextRequest) {
     }
     if (result.status >= 500) throw new Error("Authentication service unavailable");
     const user = result.data?.data as { role: WebRole; hadOnboarded: boolean } | undefined;
-    if (result.status !== 200 || !user || !["CUSTOMER", "TECHNICIAN", "ADMIN"].includes(user.role)) {
+    if (
+      result.status !== 200 ||
+      !user ||
+      !["CUSTOMER", "TECHNICIAN", "ADMIN"].includes(user.role)
+    ) {
       return redirectToLogin(req, true);
     }
     const destination = protectedRouteRedirect(pathname, user);
@@ -151,12 +145,5 @@ export default async function proxy(req: NextRequest) {
   }
 }
 export const config = {
-  matcher: [
-    "/:path*",
-    "/onboarding",
-    "/onboarding/:path*",
-    "/c/:path*",
-    "/t/:path*",
-    "/a/:path*",
-  ],
+  matcher: ["/:path*", "/onboarding", "/onboarding/:path*", "/c/:path*", "/t/:path*", "/a/:path*"],
 };

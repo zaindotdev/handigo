@@ -11,14 +11,7 @@ const WORDS = [
   { text: "today.", color: "text-brand-lime" },
 ];
 
-const SERVICES = [
-  "Electrician",
-  "Plumber",
-  "AC repair",
-  "Cleaning",
-  "Painting",
-  "Handyman",
-];
+const SERVICES = ["Electrician", "Plumber", "AC repair", "Cleaning", "Painting", "Handyman"];
 
 export function FinalCtaSection() {
   return (
@@ -39,10 +32,7 @@ export function FinalCtaSection() {
             viewport={{ once: true, amount: 0.4 }}
           >
             {WORDS.map((word, index) => (
-              <span
-                key={word.text}
-                className="inline-block overflow-hidden pb-[.08em]"
-              >
+              <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                 <motion.span
                   className={`inline-block ${word.color}`}
                   variants={{
@@ -83,12 +73,7 @@ export function FinalCtaSection() {
                   ))}
                 </ul>
               </div>
-              <LinkButton
-                href="/register"
-                variant="on-dark"
-                size="lg"
-                className="self-start"
-              >
+              <LinkButton href="/register" variant="on-dark" size="lg" className="self-start">
                 Get started <ArrowUpRight aria-hidden="true" />
               </LinkButton>
             </Reveal>

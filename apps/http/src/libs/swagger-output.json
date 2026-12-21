@@ -28,9 +28,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Healthcheck"
-        ]
+        "tags": ["Healthcheck"]
       }
     },
     "/api/v1/auth/register": {
@@ -41,9 +39,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -73,29 +69,20 @@
                   },
                   "role": {
                     "type": "string",
-                    "enum": [
-                      "CUSTOMER",
-                      "TECHNICIAN"
-                    ]
+                    "enum": ["CUSTOMER", "TECHNICIAN"]
                   },
                   "authProvider": {
                     "default": "EMAIL",
                     "type": "string",
-                    "enum": [
-                      "EMAIL"
-                    ]
+                    "enum": ["EMAIL"]
                   },
                   "acceptTerms": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ]
+                    "enum": [true]
                   },
                   "ageConfirmed": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ]
+                    "enum": [true]
                   }
                 },
                 "required": [
@@ -133,9 +120,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -154,10 +139,7 @@
                     "maxLength": 100
                   }
                 },
-                "required": [
-                  "email",
-                  "password"
-                ],
+                "required": ["email", "password"],
                 "additionalProperties": false,
                 "example": {
                   "email": "user@example.com",
@@ -187,9 +169,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ]
+        "tags": ["Auth"]
       }
     },
     "/api/v1/auth/oauth/{provider}/callback": {
@@ -224,9 +204,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ]
+        "tags": ["Auth"]
       },
       "post": {
         "description": "",
@@ -259,9 +237,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -285,9 +261,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -300,9 +274,7 @@
                     "minLength": 1
                   }
                 },
-                "required": [
-                  "code"
-                ],
+                "required": ["code"],
                 "additionalProperties": false,
                 "example": {
                   "code": "Example text"
@@ -321,9 +293,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -333,17 +303,11 @@
                 "properties": {
                   "role": {
                     "type": "string",
-                    "enum": [
-                      "CUSTOMER",
-                      "TECHNICIAN"
-                    ]
+                    "enum": ["CUSTOMER", "TECHNICIAN"]
                   },
                   "intent": {
                     "type": "string",
-                    "enum": [
-                      "login",
-                      "register"
-                    ]
+                    "enum": ["login", "register"]
                   },
                   "acceptTerms": {
                     "default": false,
@@ -354,12 +318,7 @@
                     "type": "boolean"
                   }
                 },
-                "required": [
-                  "role",
-                  "intent",
-                  "acceptTerms",
-                  "ageConfirmed"
-                ],
+                "required": ["role", "intent", "acceptTerms", "ageConfirmed"],
                 "additionalProperties": false,
                 "example": {
                   "role": "CUSTOMER",
@@ -381,9 +340,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -393,17 +350,11 @@
                 "properties": {
                   "role": {
                     "type": "string",
-                    "enum": [
-                      "CUSTOMER",
-                      "TECHNICIAN"
-                    ]
+                    "enum": ["CUSTOMER", "TECHNICIAN"]
                   },
                   "intent": {
                     "type": "string",
-                    "enum": [
-                      "login",
-                      "register"
-                    ]
+                    "enum": ["login", "register"]
                   },
                   "acceptTerms": {
                     "default": false,
@@ -464,9 +415,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -490,9 +439,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -505,9 +452,7 @@
                     "minLength": 1
                   }
                 },
-                "required": [
-                  "token"
-                ],
+                "required": ["token"],
                 "additionalProperties": false,
                 "example": {
                   "token": "Password123!"
@@ -526,9 +471,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -542,9 +485,7 @@
                     "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   }
                 },
-                "required": [
-                  "email"
-                ],
+                "required": ["email"],
                 "additionalProperties": false,
                 "example": {
                   "email": "user@example.com"
@@ -563,9 +504,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "requestBody": {
           "required": true,
           "content": {
@@ -583,10 +522,7 @@
                     "maxLength": 100
                   }
                 },
-                "required": [
-                  "token",
-                  "newPassword"
-                ],
+                "required": ["token", "newPassword"],
                 "additionalProperties": false,
                 "example": {
                   "token": "Password123!",
@@ -615,9 +551,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -655,9 +589,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -682,9 +614,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -708,10 +638,7 @@
                     "maxLength": 100
                   }
                 },
-                "required": [
-                  "currentPassword",
-                  "newPassword"
-                ],
+                "required": ["currentPassword", "newPassword"],
                 "additionalProperties": false,
                 "example": {
                   "currentPassword": "Password123!",
@@ -740,9 +667,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -804,9 +729,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -825,9 +748,7 @@
                     "description": "Uploaded file"
                   }
                 },
-                "required": [
-                  "avatar"
-                ]
+                "required": ["avatar"]
               }
             }
           }
@@ -851,9 +772,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -891,9 +810,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -916,9 +833,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -933,14 +848,10 @@
                 "properties": {
                   "confirmation": {
                     "type": "string",
-                    "enum": [
-                      "DELETE"
-                    ]
+                    "enum": ["DELETE"]
                   }
                 },
-                "required": [
-                  "confirmation"
-                ],
+                "required": ["confirmation"],
                 "additionalProperties": false,
                 "example": {
                   "confirmation": "DELETE"
@@ -966,9 +877,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "security": [
           {
             "bearerAuth": []
@@ -993,9 +902,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Customer"
-        ],
+        "tags": ["Customer"],
         "security": [
           {
             "bearerAuth": []
@@ -1018,9 +925,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Customer"
-        ],
+        "tags": ["Customer"],
         "security": [
           {
             "bearerAuth": []
@@ -1067,13 +972,7 @@
                         "maxLength": 100
                       }
                     },
-                    "required": [
-                      "street",
-                      "city",
-                      "state",
-                      "zipCode",
-                      "country"
-                    ],
+                    "required": ["street", "city", "state", "zipCode", "country"],
                     "additionalProperties": false
                   },
                   "location": {
@@ -1090,17 +989,11 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   }
                 },
-                "required": [
-                  "phone",
-                  "address"
-                ],
+                "required": ["phone", "address"],
                 "additionalProperties": false,
                 "example": {
                   "phone": "Example text",
@@ -1137,9 +1030,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Customer"
-        ],
+        "tags": ["Customer"],
         "security": [
           {
             "bearerAuth": []
@@ -1202,10 +1093,7 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   }
                 },
@@ -1245,9 +1133,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Customer"
-        ],
+        "tags": ["Customer"],
         "security": [
           {
             "bearerAuth": []
@@ -1321,9 +1207,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1348,9 +1232,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1373,9 +1255,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1441,13 +1321,7 @@
                         "maxLength": 100
                       }
                     },
-                    "required": [
-                      "street",
-                      "city",
-                      "state",
-                      "zipCode",
-                      "country"
-                    ],
+                    "required": ["street", "city", "state", "zipCode", "country"],
                     "additionalProperties": false
                   },
                   "currentLocation": {
@@ -1464,10 +1338,7 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   },
                   "serviceIds": {
@@ -1506,9 +1377,7 @@
                     "latitude": 1,
                     "longitude": 1
                   },
-                  "serviceIds": [
-                    "00000000-0000-4000-8000-000000000001"
-                  ]
+                  "serviceIds": ["00000000-0000-4000-8000-000000000001"]
                 }
               }
             }
@@ -1531,9 +1400,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1621,10 +1488,7 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   },
                   "serviceIds": {
@@ -1654,9 +1518,7 @@
                     "latitude": 1,
                     "longitude": 1
                   },
-                  "serviceIds": [
-                    "00000000-0000-4000-8000-000000000001"
-                  ]
+                  "serviceIds": ["00000000-0000-4000-8000-000000000001"]
                 }
               }
             }
@@ -1679,9 +1541,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1706,9 +1566,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1730,9 +1588,7 @@
                     "description": "Uploaded files"
                   }
                 },
-                "required": [
-                  "documents"
-                ]
+                "required": ["documents"]
               }
             }
           }
@@ -1777,9 +1633,7 @@
           },
           "description": "This endpoint does not require a request body."
         },
-        "tags": [
-          "Technician"
-        ],
+        "tags": ["Technician"],
         "security": [
           {
             "bearerAuth": []
@@ -1795,9 +1649,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Service Categories"
-        ]
+        "tags": ["Service Categories"]
       },
       "post": {
         "description": "",
@@ -1815,9 +1667,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Categories"
-        ],
+        "tags": ["Service Categories"],
         "security": [
           {
             "bearerAuth": []
@@ -1841,10 +1691,7 @@
                     "maxLength": 500
                   }
                 },
-                "required": [
-                  "name",
-                  "description"
-                ],
+                "required": ["name", "description"],
                 "additionalProperties": false,
                 "example": {
                   "name": "Example text",
@@ -1874,9 +1721,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Service Categories"
-        ]
+        "tags": ["Service Categories"]
       },
       "put": {
         "description": "",
@@ -1902,9 +1747,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Categories"
-        ],
+        "tags": ["Service Categories"],
         "security": [
           {
             "bearerAuth": []
@@ -1962,9 +1805,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Service Categories"
-        ],
+        "tags": ["Service Categories"],
         "security": [
           {
             "bearerAuth": []
@@ -1989,9 +1830,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2074,11 +1913,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "LOW",
-              "MEDIUM",
-              "HIGH"
-            ]
+            "enum": ["LOW", "MEDIUM", "HIGH"]
           },
           "example": "LOW"
         }
@@ -2101,9 +1936,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2155,11 +1988,7 @@
                   },
                   "urgencyLevel": {
                     "type": "string",
-                    "enum": [
-                      "LOW",
-                      "MEDIUM",
-                      "HIGH"
-                    ]
+                    "enum": ["LOW", "MEDIUM", "HIGH"]
                   },
                   "jobLocation": {
                     "type": "object",
@@ -2175,10 +2004,7 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   },
                   "bidDeadline": {},
@@ -2210,17 +2036,13 @@
                     "latitude": 1,
                     "longitude": 1
                   },
-                  "imageUrls": [
-                    "Example text"
-                  ]
+                  "imageUrls": ["Example text"]
                 }
               }
             }
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2258,13 +2080,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "PENDING",
-              "IN_PROGRESS",
-              "COMPLETED",
-              "CANCELLED",
-              "EXPIRED"
-            ]
+            "enum": ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED", "EXPIRED"]
           },
           "example": "PENDING"
         },
@@ -2285,11 +2101,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "LOW",
-              "MEDIUM",
-              "HIGH"
-            ]
+            "enum": ["LOW", "MEDIUM", "HIGH"]
           },
           "example": "LOW"
         }
@@ -2320,9 +2132,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2353,9 +2163,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2390,11 +2198,7 @@
                   },
                   "urgencyLevel": {
                     "type": "string",
-                    "enum": [
-                      "LOW",
-                      "MEDIUM",
-                      "HIGH"
-                    ]
+                    "enum": ["LOW", "MEDIUM", "HIGH"]
                   },
                   "jobLocation": {
                     "type": "object",
@@ -2410,10 +2214,7 @@
                         "maximum": 180
                       }
                     },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
+                    "required": ["latitude", "longitude"],
                     "additionalProperties": false
                   },
                   "bidDeadline": {},
@@ -2436,9 +2237,7 @@
                     "latitude": 1,
                     "longitude": 1
                   },
-                  "imageUrls": [
-                    "Example text"
-                  ]
+                  "imageUrls": ["Example text"]
                 }
               }
             }
@@ -2469,9 +2268,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Service Requests"
-        ],
+        "tags": ["Service Requests"],
         "security": [
           {
             "bearerAuth": []
@@ -2515,9 +2312,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2566,11 +2361,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "PENDING",
-              "ACCEPTED",
-              "REJECTED"
-            ]
+            "enum": ["PENDING", "ACCEPTED", "REJECTED"]
           },
           "example": "PENDING"
         }
@@ -2610,9 +2401,7 @@
             "description": "Not Found"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2649,9 +2438,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2680,10 +2467,7 @@
                     "maximum": 72
                   }
                 },
-                "required": [
-                  "amount",
-                  "expiresInHours"
-                ],
+                "required": ["amount", "expiresInHours"],
                 "additionalProperties": false,
                 "example": {
                   "amount": 1,
@@ -2725,9 +2509,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2790,9 +2572,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2844,9 +2624,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2911,9 +2689,7 @@
             "description": "Unauthorized"
           }
         },
-        "tags": [
-          "Bids"
-        ],
+        "tags": ["Bids"],
         "security": [
           {
             "bearerAuth": []
@@ -2964,9 +2740,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -2989,9 +2763,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3069,9 +2841,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3104,9 +2874,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3137,9 +2905,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3185,9 +2951,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3218,9 +2982,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3247,10 +3009,7 @@
                     "description": "Uploaded files"
                   }
                 },
-                "required": [
-                  "content",
-                  "attachments"
-                ],
+                "required": ["content", "attachments"],
                 "additionalProperties": false,
                 "example": {
                   "content": "Example text"
@@ -3348,9 +3107,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3423,9 +3180,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3493,9 +3248,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3554,9 +3307,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3615,9 +3366,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3661,9 +3410,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Conversations"
-        ],
+        "tags": ["Conversations"],
         "security": [
           {
             "bearerAuth": []
@@ -3701,9 +3448,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3728,9 +3473,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3763,9 +3506,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3811,9 +3552,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3872,9 +3611,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3933,9 +3670,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Contracts"
-        ],
+        "tags": ["Contracts"],
         "security": [
           {
             "bearerAuth": []
@@ -3986,9 +3721,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Disputes"
-        ],
+        "tags": ["Disputes"],
         "security": [
           {
             "bearerAuth": []
@@ -4011,9 +3744,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Disputes"
-        ],
+        "tags": ["Disputes"],
         "security": [
           {
             "bearerAuth": []
@@ -4037,10 +3768,7 @@
                     "maxLength": 5000
                   }
                 },
-                "required": [
-                  "serviceRequestId",
-                  "reason"
-                ],
+                "required": ["serviceRequestId", "reason"],
                 "additionalProperties": false,
                 "example": {
                   "serviceRequestId": "00000000-0000-4000-8000-000000000001",
@@ -4082,13 +3810,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "OPEN",
-              "UNDER_REVIEW",
-              "RESOLVED",
-              "REJECTED",
-              "CANCELLED"
-            ]
+            "enum": ["OPEN", "UNDER_REVIEW", "RESOLVED", "REJECTED", "CANCELLED"]
           },
           "example": "OPEN"
         }
@@ -4119,9 +3841,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Disputes"
-        ],
+        "tags": ["Disputes"],
         "security": [
           {
             "bearerAuth": []
@@ -4167,9 +3887,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Disputes"
-        ],
+        "tags": ["Disputes"],
         "security": [
           {
             "bearerAuth": []
@@ -4220,9 +3938,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4247,9 +3963,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4297,11 +4011,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "CUSTOMER",
-              "TECHNICIAN",
-              "ADMIN"
-            ]
+            "enum": ["CUSTOMER", "TECHNICIAN", "ADMIN"]
           },
           "example": "CUSTOMER"
         },
@@ -4311,11 +4021,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "ACTIVE",
-              "SUSPENDED",
-              "DEACTIVATED"
-            ]
+            "enum": ["ACTIVE", "SUSPENDED", "DEACTIVATED"]
           },
           "example": "ACTIVE"
         }
@@ -4346,9 +4052,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4403,16 +4107,10 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "ACTIVE",
-                      "SUSPENDED",
-                      "DEACTIVATED"
-                    ]
+                    "enum": ["ACTIVE", "SUSPENDED", "DEACTIVATED"]
                   }
                 },
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "additionalProperties": false,
                 "example": {
                   "status": "ACTIVE"
@@ -4421,9 +4119,7 @@
             }
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4461,9 +4157,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4501,11 +4195,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "PENDING",
-              "APPROVED",
-              "REJECTED"
-            ]
+            "enum": ["PENDING", "APPROVED", "REJECTED"]
           },
           "example": "PENDING"
         }
@@ -4545,19 +4235,14 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "APPROVED",
-                      "REJECTED"
-                    ]
+                    "enum": ["APPROVED", "REJECTED"]
                   },
                   "reason": {
                     "type": "string",
                     "maxLength": 2000
                   }
                 },
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "additionalProperties": false,
                 "example": {
                   "status": "APPROVED",
@@ -4567,9 +4252,7 @@
             }
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4607,9 +4290,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4647,13 +4328,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "OPEN",
-              "UNDER_REVIEW",
-              "RESOLVED",
-              "REJECTED",
-              "CANCELLED"
-            ]
+            "enum": ["OPEN", "UNDER_REVIEW", "RESOLVED", "REJECTED", "CANCELLED"]
           },
           "example": "OPEN"
         }
@@ -4684,9 +4359,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4732,9 +4405,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4749,14 +4420,10 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "UNDER_REVIEW"
-                    ]
+                    "enum": ["UNDER_REVIEW"]
                   }
                 },
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "additionalProperties": false,
                 "example": {
                   "status": "UNDER_REVIEW"
@@ -4805,9 +4472,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Admin"
-        ],
+        "tags": ["Admin"],
         "security": [
           {
             "bearerAuth": []
@@ -4822,11 +4487,7 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "RESOLVED",
-                      "REJECTED",
-                      "CANCELLED"
-                    ]
+                    "enum": ["RESOLVED", "REJECTED", "CANCELLED"]
                   },
                   "resolution": {
                     "type": "string",
@@ -4834,10 +4495,7 @@
                     "maxLength": 5000
                   }
                 },
-                "required": [
-                  "status",
-                  "resolution"
-                ],
+                "required": ["status", "resolution"],
                 "additionalProperties": false,
                 "example": {
                   "status": "RESOLVED",
@@ -4879,9 +4537,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Addresses"
-        ],
+        "tags": ["Addresses"],
         "security": [
           {
             "bearerAuth": []
@@ -4904,9 +4560,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Addresses"
-        ],
+        "tags": ["Addresses"],
         "security": [
           {
             "bearerAuth": []
@@ -4950,14 +4604,7 @@
                     "maxLength": 40
                   }
                 },
-                "required": [
-                  "street",
-                  "city",
-                  "state",
-                  "zipCode",
-                  "country",
-                  "label"
-                ],
+                "required": ["street", "city", "state", "zipCode", "country", "label"],
                 "additionalProperties": false,
                 "example": {
                   "street": "Example text",
@@ -4998,9 +4645,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Addresses"
-        ],
+        "tags": ["Addresses"],
         "security": [
           {
             "bearerAuth": []
@@ -5082,9 +4727,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Addresses"
-        ],
+        "tags": ["Addresses"],
         "security": [
           {
             "bearerAuth": []
@@ -5122,9 +4765,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Geocoding"
-        ],
+        "tags": ["Geocoding"],
         "security": [
           {
             "bearerAuth": []
@@ -5173,9 +4814,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5234,19 +4873,10 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "jobs",
-                      "bids",
-                      "messages",
-                      "payments",
-                      "verification",
-                      "general"
-                    ]
+                    "enum": ["jobs", "bids", "messages", "payments", "verification", "general"]
                   }
                 },
-                "required": [
-                  "type"
-                ],
+                "required": ["type"],
                 "additionalProperties": false,
                 "example": {
                   "type": "jobs"
@@ -5255,9 +4885,7 @@
             }
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5282,9 +4910,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5309,9 +4935,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5344,9 +4968,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5397,9 +5019,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5437,9 +5057,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5462,9 +5080,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5528,9 +5144,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5549,11 +5163,7 @@
                   },
                   "platform": {
                     "type": "string",
-                    "enum": [
-                      "android",
-                      "ios",
-                      "web"
-                    ]
+                    "enum": ["android", "ios", "web"]
                   },
                   "deviceId": {
                     "type": "string",
@@ -5567,19 +5177,10 @@
                   },
                   "role": {
                     "type": "string",
-                    "enum": [
-                      "CUSTOMER",
-                      "TECHNICIAN"
-                    ]
+                    "enum": ["CUSTOMER", "TECHNICIAN"]
                   }
                 },
-                "required": [
-                  "token",
-                  "platform",
-                  "deviceId",
-                  "appVersion",
-                  "role"
-                ],
+                "required": ["token", "platform", "deviceId", "appVersion", "role"],
                 "additionalProperties": false,
                 "example": {
                   "token": "Password123!",
@@ -5609,9 +5210,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5648,9 +5247,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5669,11 +5266,7 @@
                   },
                   "platform": {
                     "type": "string",
-                    "enum": [
-                      "android",
-                      "ios",
-                      "web"
-                    ]
+                    "enum": ["android", "ios", "web"]
                   },
                   "deviceId": {
                     "type": "string",
@@ -5687,19 +5280,10 @@
                   },
                   "role": {
                     "type": "string",
-                    "enum": [
-                      "CUSTOMER",
-                      "TECHNICIAN"
-                    ]
+                    "enum": ["CUSTOMER", "TECHNICIAN"]
                   }
                 },
-                "required": [
-                  "token",
-                  "platform",
-                  "deviceId",
-                  "appVersion",
-                  "role"
-                ],
+                "required": ["token", "platform", "deviceId", "appVersion", "role"],
                 "additionalProperties": false,
                 "example": {
                   "token": "Password123!",
@@ -5729,9 +5313,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5776,9 +5358,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "security": [
           {
             "bearerAuth": []
@@ -5816,9 +5396,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Ratings"
-        ],
+        "tags": ["Ratings"],
         "security": [
           {
             "bearerAuth": []
@@ -5851,11 +5429,7 @@
                     "maxLength": 2000
                   }
                 },
-                "required": [
-                  "serviceRequestId",
-                  "revieweeId",
-                  "rating"
-                ],
+                "required": ["serviceRequestId", "revieweeId", "rating"],
                 "additionalProperties": false,
                 "example": {
                   "serviceRequestId": "00000000-0000-4000-8000-000000000001",
@@ -5894,9 +5468,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Ratings"
-        ],
+        "tags": ["Ratings"],
         "security": [
           {
             "bearerAuth": []
@@ -5934,9 +5506,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "security": [
           {
             "bearerAuth": []
@@ -5951,13 +5521,7 @@
                 "properties": {
                   "targetType": {
                     "type": "string",
-                    "enum": [
-                      "USER",
-                      "MESSAGE",
-                      "RATING",
-                      "SERVICE_REQUEST",
-                      "TECHNICIAN_PROFILE"
-                    ]
+                    "enum": ["USER", "MESSAGE", "RATING", "SERVICE_REQUEST", "TECHNICIAN_PROFILE"]
                   },
                   "targetId": {
                     "type": "string",
@@ -5982,12 +5546,7 @@
                     "maxLength": 3000
                   }
                 },
-                "required": [
-                  "targetType",
-                  "targetId",
-                  "reason",
-                  "details"
-                ],
+                "required": ["targetType", "targetId", "reason", "details"],
                 "additionalProperties": false,
                 "example": {
                   "targetType": "USER",
@@ -6018,9 +5577,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "security": [
           {
             "bearerAuth": []
@@ -6058,12 +5615,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "OPEN",
-              "UNDER_REVIEW",
-              "RESOLVED",
-              "DISMISSED"
-            ]
+            "enum": ["OPEN", "UNDER_REVIEW", "RESOLVED", "DISMISSED"]
           },
           "example": "OPEN"
         },
@@ -6073,13 +5625,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "USER",
-              "MESSAGE",
-              "RATING",
-              "SERVICE_REQUEST",
-              "TECHNICIAN_PROFILE"
-            ]
+            "enum": ["USER", "MESSAGE", "RATING", "SERVICE_REQUEST", "TECHNICIAN_PROFILE"]
           },
           "example": "USER"
         }
@@ -6102,9 +5648,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "security": [
           {
             "bearerAuth": []
@@ -6142,12 +5686,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "OPEN",
-              "UNDER_REVIEW",
-              "RESOLVED",
-              "DISMISSED"
-            ]
+            "enum": ["OPEN", "UNDER_REVIEW", "RESOLVED", "DISMISSED"]
           },
           "example": "OPEN"
         },
@@ -6157,13 +5696,7 @@
           "required": false,
           "schema": {
             "type": "string",
-            "enum": [
-              "USER",
-              "MESSAGE",
-              "RATING",
-              "SERVICE_REQUEST",
-              "TECHNICIAN_PROFILE"
-            ]
+            "enum": ["USER", "MESSAGE", "RATING", "SERVICE_REQUEST", "TECHNICIAN_PROFILE"]
           },
           "example": "USER"
         }
@@ -6194,9 +5727,7 @@
             "description": "Bad Request"
           }
         },
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "security": [
           {
             "bearerAuth": []
@@ -6211,11 +5742,7 @@
                 "properties": {
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "UNDER_REVIEW",
-                      "RESOLVED",
-                      "DISMISSED"
-                    ]
+                    "enum": ["UNDER_REVIEW", "RESOLVED", "DISMISSED"]
                   },
                   "resolution": {
                     "type": "string",
@@ -6223,9 +5750,7 @@
                     "maxLength": 3000
                   }
                 },
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "additionalProperties": false,
                 "example": {
                   "status": "UNDER_REVIEW",

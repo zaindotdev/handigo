@@ -14,25 +14,13 @@ export const disputeStatusSchema = z.enum([
 export const createDisputeSchema = z.object({
   serviceRequestId: z.string().uuid(),
 
-  reason: z
-    .string()
-    .trim()
-    .min(10, "Please provide more details about the dispute")
-    .max(5000),
+  reason: z.string().trim().min(10, "Please provide more details about the dispute").max(5000),
 });
 
 export const resolveDisputeSchema = z.object({
-  status: z.enum([
-    "RESOLVED",
-    "REJECTED",
-    "CANCELLED",
-  ]),
+  status: z.enum(["RESOLVED", "REJECTED", "CANCELLED"]),
 
-  resolution: z
-    .string()
-    .trim()
-    .min(10)
-    .max(5000),
+  resolution: z.string().trim().min(10).max(5000),
 });
 
 export const reviewDisputeSchema = z.object({

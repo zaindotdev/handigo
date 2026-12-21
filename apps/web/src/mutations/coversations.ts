@@ -131,9 +131,7 @@ export const getOrCreateDirectConversation = async (
     ),
   );
 
-export const getUnreadCount = async (): Promise<
-  MutationResult<{ count: number }>
-> =>
+export const getUnreadCount = async (): Promise<MutationResult<{ count: number }>> =>
   unwrap(
     api.get<{ data: { count: number } }>("/conversations/unread-count", {
       headers: authHeaders(),
@@ -177,10 +175,9 @@ export const unpinConversation = async (
   conversationId: string,
 ): Promise<MutationResult<ConversationActionResult>> =>
   unwrap(
-    api.delete<{ data: ConversationActionResult }>(
-      `/conversations/${conversationId}/pin`,
-      { headers: authHeaders() },
-    ),
+    api.delete<{ data: ConversationActionResult }>(`/conversations/${conversationId}/pin`, {
+      headers: authHeaders(),
+    }),
   );
 
 // Clears the chat for the current user only. The other person keeps it.
@@ -188,10 +185,9 @@ export const clearConversation = async (
   conversationId: string,
 ): Promise<MutationResult<ConversationActionResult>> =>
   unwrap(
-    api.delete<{ data: ConversationActionResult }>(
-      `/conversations/${conversationId}`,
-      { headers: authHeaders() },
-    ),
+    api.delete<{ data: ConversationActionResult }>(`/conversations/${conversationId}`, {
+      headers: authHeaders(),
+    }),
   );
 
 export interface GetMessagesQuery {
@@ -206,13 +202,10 @@ export const getMessages = async (
   query: GetMessagesQuery = {},
 ): Promise<MutationResult<ConversationMessage[]>> => {
   const params = new URLSearchParams(
-    Object.entries(query).reduce<Record<string, string>>(
-      (acc, [key, value]) => {
-        if (value !== undefined) acc[key] = String(value);
-        return acc;
-      },
-      {},
-    ),
+    Object.entries(query).reduce<Record<string, string>>((acc, [key, value]) => {
+      if (value !== undefined) acc[key] = String(value);
+      return acc;
+    }, {}),
   );
 
   return unwrap(
@@ -253,20 +246,14 @@ export const sendMessage = async (
 ): Promise<MutationResult<ConversationMessage>> => {
   const formData = new FormData();
   formData.append("content", content);
-  attachments.forEach((attachment) =>
-    formData.append("attachments", attachment),
-  );
+  attachments.forEach((attachment) => formData.append("attachments", attachment));
 
   return unwrap(
-    api.post<{ data: ConversationMessage }>(
-      `/conversations/${conversationId}/messages`,
-      formData,
-      {
-        headers: {
-          ...authHeaders(),
-          "Content-Type": "multipart/form-data",
-        },
+    api.post<{ data: ConversationMessage }>(`/conversations/${conversationId}/messages`, formData, {
+      headers: {
+        ...authHeaders(),
+        "Content-Type": "multipart/form-data",
       },
-    ),
+    }),
   );
 };

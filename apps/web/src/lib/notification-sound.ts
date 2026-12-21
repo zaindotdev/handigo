@@ -6,8 +6,7 @@ function getContext() {
 
   const Ctor =
     window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
 
   ctx = new Ctor();
@@ -20,8 +19,7 @@ export function enableNotificationSound() {
 
   const events = ["pointerdown", "keydown", "touchstart", "click"] as const;
 
-  const cleanup = () =>
-    events.forEach((name) => window.removeEventListener(name, unlock));
+  const cleanup = () => events.forEach((name) => window.removeEventListener(name, unlock));
 
   function unlock() {
     const c = getContext();
@@ -31,9 +29,7 @@ export function enableNotificationSound() {
     });
   }
 
-  events.forEach((name) =>
-    window.addEventListener(name, unlock, { passive: true }),
-  );
+  events.forEach((name) => window.addEventListener(name, unlock, { passive: true }));
   return cleanup;
 }
 

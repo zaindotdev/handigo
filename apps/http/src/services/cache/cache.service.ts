@@ -24,10 +24,7 @@ export function cacheKey(key: string): string {
 }
 
 export function hashCacheParams(value: unknown): string {
-  return createHash("sha256")
-    .update(JSON.stringify(value))
-    .digest("hex")
-    .slice(0, 24);
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 24);
 }
 
 export async function cached<T>(
@@ -52,7 +49,6 @@ export async function cached<T>(
       const rebuilt = await withTimeout(redis.get(fullKey));
       if (rebuilt !== null) return JSON.parse(rebuilt) as T;
     }
-
   } catch (error) {
     logger.warn("Redis cache unavailable; using database/source", { key: fullKey, error });
   }
@@ -60,9 +56,7 @@ export async function cached<T>(
   const value = await loader();
   if (lock) {
     try {
-      await withTimeout(
-        redis.set(fullKey, JSON.stringify(value), "EX", jitter(ttlSeconds)),
-      );
+      await withTimeout(redis.set(fullKey, JSON.stringify(value), "EX", jitter(ttlSeconds)));
       await withTimeout(redis.del(`${fullKey}:lock`));
     } catch (error) {
       logger.warn("Redis cache write failed", { key: fullKey, error });

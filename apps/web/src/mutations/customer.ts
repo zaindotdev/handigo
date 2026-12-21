@@ -1,9 +1,6 @@
 import { api } from "@/lib/api";
-import {MutationResult,authHeaders, unwrap, Address} from "./helper"
-import type {
-  CreateCustomerProfileInput,
-  UpdateCustomerProfileInput,
-} from "validations";
+import { MutationResult, authHeaders, unwrap, Address } from "./helper";
+import type { CreateCustomerProfileInput, UpdateCustomerProfileInput } from "validations";
 
 export interface CustomerProfile {
   id: string;
@@ -18,7 +15,6 @@ export interface CustomerProfile {
   updatedAt: string;
 }
 
-
 export const createCustomerProfile = async (
   profile: CreateCustomerProfileInput,
 ): Promise<MutationResult<CustomerProfile>> => {
@@ -29,9 +25,7 @@ export const createCustomerProfile = async (
   );
 };
 
-export const getCustomerProfile = async (): Promise<
-  MutationResult<CustomerProfile>
-> => {
+export const getCustomerProfile = async (): Promise<MutationResult<CustomerProfile>> => {
   return unwrap(
     api.get("/customer/", {
       headers: authHeaders(),
@@ -49,9 +43,7 @@ export const updateCustomerProfile = async (
   );
 };
 
-export const deleteCustomerProfile = async (): Promise<
-  MutationResult<{ message: string }>
-> => {
+export const deleteCustomerProfile = async (): Promise<MutationResult<{ message: string }>> => {
   return unwrap(
     api.delete("/customer/", {
       headers: authHeaders(),

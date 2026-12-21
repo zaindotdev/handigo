@@ -42,16 +42,10 @@ const serviceRequestImageUpload = multer({
 });
 
 async function removeUploadedFiles(files: Express.Multer.File[] = []) {
-  await Promise.all(
-    files.map((file) => fs.promises.unlink(file.path).catch(() => undefined)),
-  );
+  await Promise.all(files.map((file) => fs.promises.unlink(file.path).catch(() => undefined)));
 }
 
-export function uploadServiceRequestImages(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export function uploadServiceRequestImages(req: Request, res: Response, next: NextFunction) {
   serviceRequestImageUpload.array("images", 5)(req, res, async (error) => {
     const files = (req.files as Express.Multer.File[] | undefined) ?? [];
     if (error) {
@@ -80,10 +74,7 @@ export function uploadServiceRequestImages(
 
     if (invalidFile.length > 0) {
       await removeUploadedFiles(files);
-      ApiResponse.badRequest(
-        res,
-        "Each uploaded image must be a valid JPEG, PNG, or WebP file.",
-      );
+      ApiResponse.badRequest(res, "Each uploaded image must be a valid JPEG, PNG, or WebP file.");
       return;
     }
 
@@ -91,11 +82,7 @@ export function uploadServiceRequestImages(
   });
 }
 
-export function normalizeServiceRequestMultipart(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export function normalizeServiceRequestMultipart(req: Request, res: Response, next: NextFunction) {
   if (!req.is("multipart/form-data")) {
     next();
     return;
@@ -122,11 +109,7 @@ export function normalizeServiceRequestMultipart(
   next();
 }
 
-export function uploadMessageAttachments(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export function uploadMessageAttachments(req: Request, res: Response, next: NextFunction) {
   upload.array("attachments", 5)(req, res, (error) => {
     if (!error) return next();
     if (error instanceof multer.MulterError) {

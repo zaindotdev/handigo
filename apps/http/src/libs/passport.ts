@@ -1,26 +1,17 @@
 import passport from "passport";
-import {
-  Strategy as GoogleStrategy,
-  type Profile as GoogleProfile,
-} from "passport-google-oauth20";
-import {
-  Strategy as FacebookStrategy,
-  type Profile as FacebookProfile,
-} from "passport-facebook";
+import { Strategy as GoogleStrategy, type Profile as GoogleProfile } from "passport-google-oauth20";
+import { Strategy as FacebookStrategy, type Profile as FacebookProfile } from "passport-facebook";
 import AppleStrategy from "passport-apple";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { Request } from "express";
 import type { SocialProfile, SocialProvider } from "../services/auth.service";
 
 const configuredProviders = new Set<Lowercase<SocialProvider>>();
-const appleJwks = createRemoteJWKSet(
-  new URL("https://appleid.apple.com/auth/keys"),
-);
+const appleJwks = createRemoteJWKSet(new URL("https://appleid.apple.com/auth/keys"));
 
 function callbackUrl(provider: Lowercase<SocialProvider>) {
   const appUrl = process.env.APP_URL?.replace(/\/$/, "");
-  if (!appUrl)
-    throw new Error("Missing required environment variable: APP_URL");
+  if (!appUrl) throw new Error("Missing required environment variable: APP_URL");
   const apiPrefix = process.env.API_PREFIX || "/api/v1";
   return `${appUrl}${apiPrefix}/auth/oauth/${provider}/callback`;
 }
@@ -32,8 +23,7 @@ function names(profile: {
   const parts = profile.displayName?.trim().split(/\s+/) ?? [];
   return {
     firstName: profile.name?.givenName?.trim() || parts[0] || "Handigo",
-    lastName:
-      profile.name?.familyName?.trim() || parts.slice(1).join(" ") || "User",
+    lastName: profile.name?.familyName?.trim() || parts.slice(1).join(" ") || "User",
   };
 }
 
@@ -81,9 +71,7 @@ if (facebookAppId && facebookAppSecret) {
       (_accessToken, _refreshToken, profile: FacebookProfile, done) => {
         const email = profile.emails?.[0]?.value;
         if (!email) {
-          return done(
-            new Error("Facebook account must provide an email address"),
-          );
+          return done(new Error("Facebook account must provide an email address"));
         }
         const socialProfile: SocialProfile = {
           providerAccountId: profile.id,
@@ -119,14 +107,7 @@ if (appleClientId && appleTeamId && appleKeyId && appleKey) {
         callbackURL: callbackUrl("apple"),
         passReqToCallback: true,
       },
-      async (
-        req: Request,
-        _accessToken,
-        _refreshToken,
-        idToken,
-        _profile,
-        done,
-      ) => {
+      async (req: Request, _accessToken, _refreshToken, idToken, _profile, done) => {
         try {
           const { payload: claims } = await jwtVerify(idToken, appleJwks, {
             issuer: "https://appleid.apple.com",
@@ -137,9 +118,7 @@ if (appleClientId && appleTeamId && appleKeyId && appleKey) {
             typeof claims.email !== "string" ||
             ![true, "true"].includes(claims.email_verified as boolean | string)
           ) {
-            return done(
-              new Error("Apple account must provide a verified email"),
-            );
+            return done(new Error("Apple account must provide a verified email"));
           }
 
           const appleProfile = (

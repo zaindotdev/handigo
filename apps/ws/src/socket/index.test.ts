@@ -24,7 +24,9 @@ beforeEach(() => {
   findUnique.mockResolvedValue({ id: "test-user", role: "CUSTOMER", status: "ACTIVE" });
   warn.mockClear();
   const io = {
-    use: (middleware: Middleware) => { authenticate = middleware; },
+    use: (middleware: Middleware) => {
+      authenticate = middleware;
+    },
     on: () => {},
   } as unknown as Server;
   new Connection(io);
@@ -46,7 +48,9 @@ async function handshake(token?: string) {
 describe("socket authentication", () => {
   test("fails at initialization when the signing secret is missing", () => {
     delete process.env.ACCESS_TOKEN_SECRET;
-    expect(() => new Connection({} as Server)).toThrow("Missing required environment variable: ACCESS_TOKEN_SECRET");
+    expect(() => new Connection({} as Server)).toThrow(
+      "Missing required environment variable: ACCESS_TOKEN_SECRET",
+    );
   });
 
   test("accepts an API-signed token for an active user", async () => {
@@ -55,7 +59,8 @@ describe("socket authentication", () => {
     expect(next).toHaveBeenCalledWith();
     expect(socket.data.user).toEqual({ userId: "test-user", role: "CUSTOMER" });
     expect(findUnique).toHaveBeenCalledWith({
-      where: { id: "test-user" }, select: { id: true, role: true, status: true },
+      where: { id: "test-user" },
+      select: { id: true, role: true, status: true },
     });
   });
 

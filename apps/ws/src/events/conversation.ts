@@ -18,11 +18,7 @@ async function canAccessConversation(conversationId: string, userId: string) {
   );
 }
 
-async function notifyConversationPeers(
-  io: Server,
-  userId: string,
-  isOnline: boolean,
-) {
+async function notifyConversationPeers(io: Server, userId: string, isOnline: boolean) {
   const participants = await prisma.conversationParticipant.findMany({
     where: { userId, leftAt: null },
     select: {
@@ -48,10 +44,7 @@ async function notifyConversationPeers(
   });
 }
 
-async function markPendingMessagesDelivered(
-  eventBus: EventBus,
-  userId: string,
-) {
+async function markPendingMessagesDelivered(eventBus: EventBus, userId: string) {
   const messages = await prisma.message.findMany({
     where: {
       senderId: { not: userId },
@@ -91,20 +84,10 @@ async function markPendingMessagesDelivered(
   }
 }
 
-export const registerConversationEvents = (
-  eventBus: EventBus,
-  io: Server,
-): void => {
+export const registerConversationEvents = (eventBus: EventBus, io: Server): void => {
   eventBus.subscribe("message.created", async (event) => {
-    const {
-      messageId,
-      conversationId,
-      senderId,
-      recipientIds,
-      content,
-      createdAt,
-      attachments,
-    } = event;
+    const { messageId, conversationId, senderId, recipientIds, content, createdAt, attachments } =
+      event;
 
     if (
       !messageId ||
@@ -163,10 +146,7 @@ export const registerConversationEvents = (
   });
 };
 
-export const registerConversationSocketEvents = (
-  eventBus: EventBus,
-  io: Server,
-): void => {
+export const registerConversationSocketEvents = (eventBus: EventBus, io: Server): void => {
   io.on("connection", (rawSocket) => {
     const socket = rawSocket as AuthenticatedSocket;
     const userId = socket.data.user.userId;
@@ -192,10 +172,7 @@ export const registerConversationSocketEvents = (
         { conversationId }: { conversationId?: string },
         acknowledge?: (result: { ok: boolean }) => void,
       ) => {
-        if (
-          !conversationId ||
-          !(await canAccessConversation(conversationId, userId))
-        ) {
+        if (!conversationId || !(await canAccessConversation(conversationId, userId))) {
           acknowledge?.({ ok: false });
           return;
         }
@@ -204,18 +181,12 @@ export const registerConversationSocketEvents = (
       },
     );
 
-    socket.on(
-      "conversation:leave",
-      ({ conversationId }: { conversationId?: string }) => {
-        if (conversationId) socket.leave(`conversation:${conversationId}`);
-      },
-    );
+    socket.on("conversation:leave", ({ conversationId }: { conversationId?: string }) => {
+      if (conversationId) socket.leave(`conversation:${conversationId}`);
+    });
 
     socket.on("typing", ({ conversationId }: { conversationId?: string }) => {
-      if (
-        !conversationId ||
-        !socket.rooms.has(`conversation:${conversationId}`)
-      ) {
+      if (!conversationId || !socket.rooms.has(`conversation:${conversationId}`)) {
         return;
       }
       socket.to(`conversation:${conversationId}`).emit("typing", {
@@ -224,21 +195,15 @@ export const registerConversationSocketEvents = (
       });
     });
 
-    socket.on(
-      "stopTyping",
-      ({ conversationId }: { conversationId?: string }) => {
-        if (
-          !conversationId ||
-          !socket.rooms.has(`conversation:${conversationId}`)
-        ) {
-          return;
-        }
-        socket.to(`conversation:${conversationId}`).emit("stopTyping", {
-          conversationId,
-          userId,
-        });
-      },
-    );
+    socket.on("stopTyping", ({ conversationId }: { conversationId?: string }) => {
+      if (!conversationId || !socket.rooms.has(`conversation:${conversationId}`)) {
+        return;
+      }
+      socket.to(`conversation:${conversationId}`).emit("stopTyping", {
+        conversationId,
+        userId,
+      });
+    });
 
     socket.on(
       "presence:check",

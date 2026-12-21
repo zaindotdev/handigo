@@ -37,12 +37,8 @@ export interface Contract {
 // GET /contracts/:serviceRequestId
 // Customer, technician and admin. The server creates the contract if the job
 // is IN_PROGRESS or COMPLETED and has an accepted bid but no contract yet.
-export const getContract = (
-  serviceRequestId: string,
-): Promise<MutationResult<Contract>> =>
-  unwrap(
-    api.get(`/contracts/${serviceRequestId}`, { headers: authHeaders() }),
-  );
+export const getContract = (serviceRequestId: string): Promise<MutationResult<Contract>> =>
+  unwrap(api.get(`/contracts/${serviceRequestId}`, { headers: authHeaders() }));
 
 const contractAction = (
   serviceRequestId: string,
@@ -75,15 +71,13 @@ export const rejectJobCompletion = (serviceRequestId: string) =>
 
 // GET /contracts/customer
 // The server identifies the customer from the auth token.
-export const getContractsForCustomer = (): Promise<
-  MutationResult<Contract[]>
-> => unwrap(api.get(`/contracts/customer`, { headers: authHeaders() }));
+export const getContractsForCustomer = (): Promise<MutationResult<Contract[]>> =>
+  unwrap(api.get(`/contracts/customer`, { headers: authHeaders() }));
 
 // GET /contracts/technicians
 // The server identifies the technician from the auth token.
-export const getContractsForTechnician = (): Promise<
-  MutationResult<Contract[]>
-> => unwrap(api.get(`/contracts/technicians`, { headers: authHeaders() }));
+export const getContractsForTechnician = (): Promise<MutationResult<Contract[]>> =>
+  unwrap(api.get(`/contracts/technicians`, { headers: authHeaders() }));
 
 export interface TechnicianEarnings {
   totalEarnings: number;

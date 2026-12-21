@@ -21,10 +21,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       />
     ),
     p: (props) => (
-      <p
-        className="mt-5 text-pretty text-lg leading-8 text-foreground/80"
-        {...props}
-      />
+      <p className="mt-5 text-pretty text-lg leading-8 text-foreground/80" {...props} />
     ),
     ul: (props) => (
       <ul
@@ -39,9 +36,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       />
     ),
     li: (props) => <li className="ps-1" {...props} />,
-    strong: (props) => (
-      <strong className="font-semibold text-brand-ink" {...props} />
-    ),
+    strong: (props) => <strong className="font-semibold text-brand-ink" {...props} />,
     a: ({ href = "", ...props }) =>
       href.startsWith("/") ? (
         <Link

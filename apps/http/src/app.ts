@@ -1,7 +1,4 @@
-import express, {
-  type ErrorRequestHandler,
-  type RequestHandler,
-} from "express";
+import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import helmet from "helmet";
@@ -16,9 +13,7 @@ const app = express();
 
 const CORS_ORIGIN = process.env.CORS_ORIGIN;
 if (!CORS_ORIGIN) {
-  throw new Error(
-    "CORS_ORIGIN must be set explicitly when using credentialed cookies",
-  );
+  throw new Error("CORS_ORIGIN must be set explicitly when using credentialed cookies");
 }
 
 app.use(express.json({ limit: "16kb" }));

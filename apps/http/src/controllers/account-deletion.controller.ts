@@ -8,10 +8,7 @@ export class AccountDeletionController {
   }
 
   static async request(req: Request, res: Response) {
-    return ApiResponse.created(
-      res,
-      await AccountDeletionService.request(req.user!.id, req.body),
-    );
+    return ApiResponse.created(res, await AccountDeletionService.request(req.user!.id, req.body));
   }
 
   static async cancel(req: Request, res: Response) {

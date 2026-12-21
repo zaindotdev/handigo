@@ -89,9 +89,7 @@ export async function sendUserPushNotification(input: PushInput) {
     });
 
     if (!response.ok) {
-      throw new Error(
-        `Expo push request failed (${response.status}): ${await response.text()}`,
-      );
+      throw new Error(`Expo push request failed (${response.status}): ${await response.text()}`);
     }
 
     const result = (await response.json()) as { data?: ExpoPushTicket[] };
@@ -128,9 +126,7 @@ export async function sendUserPushNotification(input: PushInput) {
   return receiptTickets;
 }
 
-export async function checkPushReceipts(
-  tickets: Array<{ id: string; token: string }>,
-) {
+export async function checkPushReceipts(tickets: Array<{ id: string; token: string }>) {
   if (!tickets.length) return;
   const accessToken = process.env.EXPO_ACCESS_TOKEN?.trim();
   if (!accessToken) throw new Error("EXPO_ACCESS_TOKEN is required for Expo push receipts");

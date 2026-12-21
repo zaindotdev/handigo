@@ -34,14 +34,8 @@ export class EventBus {
     });
   };
 
-  async publish<K extends keyof HandigoEvents>(
-    event: K,
-    payload: HandigoEvents[K],
-  ): Promise<void> {
-    await this.publisher.publish(
-      event,
-      JSON.stringify(payload),
-    );
+  async publish<K extends keyof HandigoEvents>(event: K, payload: HandigoEvents[K]): Promise<void> {
+    await this.publisher.publish(event, JSON.stringify(payload));
   }
 
   async subscribe<K extends keyof HandigoEvents>(
@@ -69,9 +63,6 @@ export class EventBus {
   async disconnect(): Promise<void> {
     this.subscriber.off("message", this.handleMessage);
     this.handlers.clear();
-    await Promise.all([
-      this.publisher.quit(),
-      this.subscriber.quit(),
-    ]);
+    await Promise.all([this.publisher.quit(), this.subscriber.quit()]);
   }
 }

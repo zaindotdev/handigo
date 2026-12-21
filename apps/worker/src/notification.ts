@@ -1,10 +1,7 @@
 import { Prisma, prisma } from "@handigo/db";
 import { EventBus } from "@handigo/events";
 import { Queue } from "bullmq";
-import {
-  type DirectNotificationJobData,
-  type NotificationJobData,
-} from "@handigo/jobs";
+import { type DirectNotificationJobData, type NotificationJobData } from "@handigo/jobs";
 import { createWorkerConnection } from "./connection";
 import { checkPushReceipts, sendUserPushNotification } from "./push";
 
@@ -13,13 +10,7 @@ const receiptQueue = new Queue<NotificationJobData>("handigo-notifications", {
   connection: createWorkerConnection(),
 });
 
-type PreferenceCategory =
-  | "jobs"
-  | "bids"
-  | "messages"
-  | "payments"
-  | "verification"
-  | "marketing";
+type PreferenceCategory = "jobs" | "bids" | "messages" | "payments" | "verification" | "marketing";
 
 function preferenceCategory(type: string): PreferenceCategory {
   if (type.startsWith("JOB_")) return "jobs";
@@ -30,10 +21,7 @@ function preferenceCategory(type: string): PreferenceCategory {
   return "marketing";
 }
 
-async function processDirectNotification(
-  eventBus: EventBus,
-  input: DirectNotificationJobData,
-) {
+async function processDirectNotification(eventBus: EventBus, input: DirectNotificationJobData) {
   const notification = await prisma.notification.upsert({
     where: { deduplicationKey: input.deduplicationKey },
     create: {
@@ -89,10 +77,7 @@ async function processDirectNotification(
   return notification;
 }
 
-export async function processNotification(
-  eventBus: EventBus,
-  input: NotificationJobData,
-) {
+export async function processNotification(eventBus: EventBus, input: NotificationJobData) {
   if (input.kind === "direct") {
     return processDirectNotification(eventBus, input);
   }

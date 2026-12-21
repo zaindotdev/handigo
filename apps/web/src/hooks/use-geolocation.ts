@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 export function useGeolocation() {
@@ -13,9 +12,7 @@ export function useGeolocation() {
   // The server snapshot is false to keep SSR and hydration consistent.
   const isSupported = useSyncExternalStore(
     () => () => {},
-    () =>
-      typeof navigator !== "undefined" &&
-      "geolocation" in navigator,
+    () => typeof navigator !== "undefined" && "geolocation" in navigator,
     () => false,
   );
 
@@ -38,9 +35,7 @@ export function useGeolocation() {
       () => {
         if (!active) return;
 
-        setError(
-          "Turn on location to see service requests near you",
-        );
+        setError("Turn on location to see service requests near you");
       },
       {
         enableHighAccuracy: true,
@@ -56,8 +51,6 @@ export function useGeolocation() {
 
   return {
     coords,
-    error: isSupported
-      ? error
-      : "Location isn't available in this browser",
+    error: isSupported ? error : "Location isn't available in this browser",
   };
 }

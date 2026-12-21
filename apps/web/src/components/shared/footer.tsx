@@ -61,10 +61,7 @@ export function SiteFooter() {
           </div>
 
           {/* Link columns */}
-          <nav
-            aria-label="Footer"
-            className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4"
-          >
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.heading}>
                 <h2 className="border-b border-brand-ink/15 pb-3 text-xs font-bold uppercase tracking-[.16em] text-primary">

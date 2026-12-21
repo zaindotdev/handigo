@@ -9,9 +9,8 @@ import type { ComponentType } from "react";
 type Article = () => Promise<{ default: ComponentType }>;
 
 export const articles: Record<string, Article> = {
-    // The slugs in this file must match the slugs in src/lib/blog.ts. If you add a guide, add it to both places.
-  "how-to-hire-a-trusted-technician": () =>
-    import("./how-to-hire-a-trusted-technician.mdx"),
+  // The slugs in this file must match the slugs in src/lib/blog.ts. If you add a guide, add it to both places.
+  "how-to-hire-a-trusted-technician": () => import("./how-to-hire-a-trusted-technician.mdx"),
   "prepare-your-home-for-a-service-visit": () =>
     import("./prepare-your-home-for-a-service-visit.mdx"),
   "essential-home-maintenance-checklist": () =>

@@ -3,15 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  BarChart3,
-  Gavel,
-  LogOut,
-  Menu,
-  ShieldCheck,
-  Users,
-  X,
-} from "lucide-react";
+import { BarChart3, Gavel, LogOut, Menu, ShieldCheck, Users, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button, LinkButton } from "@/components/ui/button";
 import { LogoutMutation } from "@/mutations/auth";
@@ -23,8 +15,7 @@ const links = [
   { href: "/a/users", label: "Users", icon: Users },
 ];
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function Logo() {
   return (
@@ -41,9 +32,7 @@ function NavLinks({ pathname }: { pathname: string }) {
   return (
     <>
       {links.map(({ href, label, icon: Icon }) => {
-        const active =
-          pathname === href ||
-          (href !== "/a" && pathname.startsWith(`${href}/`));
+        const active = pathname === href || (href !== "/a" && pathname.startsWith(`${href}/`));
         return (
           <LinkButton
             className={`w-full justify-start gap-4 px-4 text-small ${active ? "bg-primary-soft text-primary" : ""}`}
@@ -113,9 +102,7 @@ export function AdminNavigation() {
 
   function trapFocus(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "Tab" || !drawerRef.current) return;
-    const items = Array.from(
-      drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
-    );
+    const items = Array.from(drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
@@ -136,10 +123,7 @@ export function AdminNavigation() {
           <Logo />
           <ThemeToggle />
         </div>
-        <nav
-          aria-label="Admin navigation"
-          className="flex flex-1 flex-col gap-1 p-3"
-        >
+        <nav aria-label="Admin navigation" className="flex flex-1 flex-col gap-1 p-3">
           <NavLinks pathname={pathname} />
         </nav>
         <div className="border-t border-border p-3">
@@ -189,9 +173,7 @@ export function AdminNavigation() {
           aria-label="Admin menu"
           onKeyDown={trapFocus}
           className={`absolute inset-y-0 start-0 flex w-72 max-w-[85vw] flex-col border-e border-border bg-sidebar shadow-lg transition-transform duration-200 motion-reduce:transition-none ${
-            open
-              ? "translate-x-0"
-              : "-translate-x-full rtl:translate-x-full"
+            open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"
           } ${open ? "" : "invisible"}`}
         >
           <div className="flex h-16 items-center justify-between border-b border-border px-4">

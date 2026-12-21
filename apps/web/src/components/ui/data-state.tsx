@@ -66,18 +66,10 @@ export function ListSkeleton({
   count?: number;
 }) {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-      className="space-y-4"
-    >
+    <div role="status" aria-live="polite" aria-busy="true" className="space-y-4">
       <span className="sr-only">{label}</span>
       {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className="space-y-3 rounded-lg border border-border bg-surface p-5"
-        >
+        <div key={index} className="space-y-3 rounded-lg border border-border bg-surface p-5">
           <div className="flex items-center gap-3">
             <Skeleton className="size-11 rounded-full" />
             <Skeleton className="h-5 w-1/2" />

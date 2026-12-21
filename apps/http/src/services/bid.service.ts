@@ -38,10 +38,7 @@ export class BidService {
       if (!serviceRequest) {
         throw new Error("Service request not found.");
       }
-      if (
-        serviceRequest.status !== "PENDING" ||
-        serviceRequest.bidDeadline <= new Date()
-      ) {
+      if (serviceRequest.status !== "PENDING" || serviceRequest.bidDeadline <= new Date()) {
         throw new Error("This service request is no longer accepting bids.");
       }
 
@@ -59,9 +56,7 @@ export class BidService {
         where: { technicianId, serviceRequestId },
       });
       if (existingBid) {
-        throw new Error(
-          "You have already placed a bid for this service request.",
-        );
+        throw new Error("You have already placed a bid for this service request.");
       }
 
       const bid = await prisma.bid.create({
@@ -70,9 +65,7 @@ export class BidService {
           serviceRequestId,
           amount: parsedData.amount,
           message: parsedData.message,
-          expiresAt: new Date(
-            Date.now() + parsedData.expiresInHours * 60 * 60 * 1000,
-          ),
+          expiresAt: new Date(Date.now() + parsedData.expiresInHours * 60 * 60 * 1000),
         },
       });
 
@@ -93,20 +86,14 @@ export class BidService {
         logger.error("Unique constraint violation while creating bid", {
           error,
         });
-        throw new Error(
-          "You have already placed a bid for this service request.",
-        );
+        throw new Error("You have already placed a bid for this service request.");
       }
       logger.error("Error creating bid:", error);
       throw error;
     }
   }
 
-  public static async updateBid(
-    bidId: string,
-    userId: string,
-    data: unknown,
-  ): Promise<Bid> {
+  public static async updateBid(bidId: string, userId: string, data: unknown): Promise<Bid> {
     try {
       const parsedData = updateBidSchema.parse(data);
       const technicianId = await resolveTechnicianProfileId(userId);
@@ -123,10 +110,7 @@ export class BidService {
       if (!existing) {
         throw new Error("Bid not found.");
       }
-      if (
-        existing.bidStatus !== "PENDING" ||
-        existing.expiresAt <= new Date()
-      ) {
+      if (existing.bidStatus !== "PENDING" || existing.expiresAt <= new Date()) {
         throw new Error("Only a current pending bid can be updated.");
       }
 
@@ -135,14 +119,10 @@ export class BidService {
         data: { amount: parsedData.amount, message: parsedData.message },
       });
       if (result.count === 0) {
-        throw new Error(
-          "Bid not found or you do not have permission to update it.",
-        );
+        throw new Error("Bid not found or you do not have permission to update it.");
       }
 
-      const customerUserId = await getCustomerUserId(
-        existing.serviceRequest.customerId,
-      );
+      const customerUserId = await getCustomerUserId(existing.serviceRequest.customerId);
 
       await enqueueDomainEvent("bid.updated", {
         bidId,
@@ -177,10 +157,7 @@ export class BidService {
       if (bid.bidStatus !== "PENDING") {
         throw new Error("This bid is no longer pending.");
       }
-      if (
-        bid.expiresAt <= new Date() ||
-        bid.serviceRequest.bidDeadline <= new Date()
-      ) {
+      if (bid.expiresAt <= new Date() || bid.serviceRequest.bidDeadline <= new Date()) {
         throw new Error("This bid has expired.");
       }
 
@@ -193,9 +170,7 @@ export class BidService {
         select: { id: true, technicianId: true },
       });
 
-      const winningTechnicianUserId = await getTechnicianUserId(
-        bid.technicianId,
-      );
+      const winningTechnicianUserId = await getTechnicianUserId(bid.technicianId);
 
       const updatedBid = await prisma.$transaction(async (tx) => {
         const claimedRequest = await tx.serviceRequest.updateMany({
@@ -267,9 +242,7 @@ export class BidService {
       }
 
       for (const rejected of otherPendingBids) {
-        const rejectedTechnicianUserId = await getTechnicianUserId(
-          rejected.technicianId,
-        );
+        const rejectedTechnicianUserId = await getTechnicianUserId(rejected.technicianId);
         try {
           await enqueueDomainEvent("bid.rejected", {
             bidId: rejected.id,
@@ -294,10 +267,7 @@ export class BidService {
     }
   }
 
-  public static async markBidAsRejected(
-    bidId: string,
-    userId: string,
-  ): Promise<Bid> {
+  public static async markBidAsRejected(bidId: string, userId: string): Promise<Bid> {
     try {
       const customerId = await resolveCustomerProfileId(userId);
 
@@ -358,9 +328,7 @@ export class BidService {
 
       await prisma.bid.delete({ where: { id: bidId } });
 
-      const customerUserId = await getCustomerUserId(
-        bid.serviceRequest.customerId,
-      );
+      const customerUserId = await getCustomerUserId(bid.serviceRequest.customerId);
 
       await enqueueDomainEvent("bid.deleted", {
         bidId,
@@ -376,10 +344,7 @@ export class BidService {
     }
   }
 
-  public static async getBidById(
-    bidId: string,
-    actor: BidActor,
-  ): Promise<Bid | null> {
+  public static async getBidById(bidId: string, actor: BidActor): Promise<Bid | null> {
     try {
       const bid = await prisma.bid.findUnique({
         where: { id: bidId },

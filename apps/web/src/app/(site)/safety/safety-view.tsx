@@ -61,10 +61,7 @@ function Heading({
       viewport={{ once: true, amount: 0.4 }}
     >
       {words.map((word, index) => (
-        <span
-          key={word.text}
-          className="inline-block overflow-hidden pb-[.08em] pt-[.14em]"
-        >
+        <span key={word.text} className="inline-block overflow-hidden pb-[.08em] pt-[.14em]">
           <motion.span
             className={`inline-block ${word.color}`}
             variants={{
@@ -118,9 +115,7 @@ export function SafetyView() {
           aria-labelledby="safety-heading"
           className="px-3 pb-12 pt-28 sm:px-4 sm:pb-16 sm:pt-36"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            Safety
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Safety</p>
           <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-end 2xl:gap-10">
             <Heading
               id="safety-heading"
@@ -133,16 +128,13 @@ export function SafetyView() {
             />
           </div>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-            A clear job record and careful communication help both customers
-            and technicians work with confidence.
+            A clear job record and careful communication help both customers and technicians work
+            with confidence.
           </p>
         </section>
 
         {/* Guidance */}
-        <section
-          aria-label="Safety guidance"
-          className="pb-20 sm:pb-28"
-        >
+        <section aria-label="Safety guidance" className="pb-20 sm:pb-28">
           <div className="mx-auto grid items-stretch gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:px-8">
             {/* Arch image, echoes the landing page */}
             <Reveal
@@ -178,12 +170,8 @@ export function SafetyView() {
                     {number}
                   </span>
                   <div>
-                    <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-                      {title}
-                    </h2>
-                    <p className="mt-2 max-w-md leading-7 text-muted-foreground">
-                      {text}
-                    </p>
+                    <h2 className="font-heading text-2xl font-semibold sm:text-3xl">{title}</h2>
+                    <p className="mt-2 max-w-md leading-7 text-muted-foreground">{text}</p>
                   </div>
                   <Icon className="size-8 text-primary" aria-hidden="true" />
                 </Reveal>
@@ -197,9 +185,7 @@ export function SafetyView() {
           aria-labelledby="danger-heading"
           className="bg-brand-ink px-3 pb-20 pt-14 text-white sm:px-4 sm:pb-28 sm:pt-20"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">
-            Emergency
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-brand-lime">Emergency</p>
           <Heading
             id="danger-heading"
             words={[
@@ -217,9 +203,8 @@ export function SafetyView() {
                 If there is immediate danger
               </h2>
               <p className="mt-3 max-w-2xl text-pretty leading-7 text-brand-ink/80 sm:text-lg sm:leading-8">
-                Leave the area when it is safe to do so and contact local
-                emergency services. Platform support cannot replace emergency
-                assistance.
+                Leave the area when it is safe to do so and contact local emergency services.
+                Platform support cannot replace emergency assistance.
               </p>
             </div>
           </Reveal>

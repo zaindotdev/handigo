@@ -1,12 +1,7 @@
 import { api } from "@/lib/api";
 import { authHeaders, type MutationResult, unwrap } from "./helper";
 
-export type DisputeStatus =
-  | "OPEN"
-  | "UNDER_REVIEW"
-  | "RESOLVED"
-  | "REJECTED"
-  | "CANCELLED";
+export type DisputeStatus = "OPEN" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED" | "CANCELLED";
 
 export interface Dispute {
   id: string;

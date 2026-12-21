@@ -42,8 +42,7 @@ export class AddressService {
       return;
     }
     const address = await prisma.address.findFirst({ where: { id, userId } });
-    if (address?.isPrimary)
-      throw new Error("Primary address cannot be removed");
+    if (address?.isPrimary) throw new Error("Primary address cannot be removed");
     throw new Error("Address not found");
   }
 }

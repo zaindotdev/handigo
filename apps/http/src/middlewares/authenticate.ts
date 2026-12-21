@@ -13,8 +13,7 @@ export const authenticate = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const token =
-      req.cookies?.accessToken || req.headers.authorization?.split(" ")[1];
+    const token = req.cookies?.accessToken || req.headers.authorization?.split(" ")[1];
 
     if (!token) {
       ApiResponse.error(res, "Access token missing", 401, "Unauthorized");

@@ -3,10 +3,7 @@ import { ServiceCategoryController } from "../controllers/service-category.contr
 import { authenticate } from "../middlewares/authenticate";
 import { requireRole } from "../middlewares/requireRole";
 import { validate } from "../middlewares/validate";
-import {
-  createServiceCategorySchema,
-  updateServiceCategorySchema,
-} from "validations";
+import { createServiceCategorySchema, updateServiceCategorySchema } from "validations";
 
 const router = Router();
 
@@ -33,11 +30,6 @@ router.put(
   ServiceCategoryController.update,
 );
 
-router.delete(
-  "/:id",
-  authenticate,
-  requireRole("ADMIN"),
-  ServiceCategoryController.delete,
-);
+router.delete("/:id", authenticate, requireRole("ADMIN"), ServiceCategoryController.delete);
 
 export { router as ServiceCategoryRouter };

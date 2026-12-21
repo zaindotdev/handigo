@@ -85,8 +85,8 @@ export function BlogView() {
             </motion.h1>
           </div>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-            Practical guidance for customers and technicians, written around
-            the moments that affect real home-service jobs.
+            Practical guidance for customers and technicians, written around the moments that affect
+            real home-service jobs.
           </p>
         </section>
 

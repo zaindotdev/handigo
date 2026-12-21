@@ -25,11 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  getAdminUsers,
-  updateAdminUserStatus,
-  type AdminUser,
-} from "@/mutations/admin";
+import { getAdminUsers, updateAdminUserStatus, type AdminUser } from "@/mutations/admin";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ALL = "all";
@@ -60,8 +56,7 @@ const ROLE_STYLE: Record<string, string> = {
   ADMIN: "bg-foreground/5 text-foreground",
 };
 
-const capitalize = (value: string) =>
-  value.charAt(0) + value.slice(1).toLowerCase();
+const capitalize = (value: string) => value.charAt(0) + value.slice(1).toLowerCase();
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-PK", {
@@ -90,32 +85,22 @@ export default function AdminUsersPage() {
   });
 
   const update = useMutation({
-    mutationFn: ({
-      id,
-      nextStatus,
-    }: {
-      id: string;
-      nextStatus: AdminUser["status"];
-    }) => updateAdminUserStatus(id, nextStatus),
+    mutationFn: ({ id, nextStatus }: { id: string; nextStatus: AdminUser["status"] }) =>
+      updateAdminUserStatus(id, nextStatus),
     onSuccess: (result) => {
       if (result.success) {
         toast.success("Account status updated.");
         void queryClient.invalidateQueries({ queryKey: ["admin-users"] });
         void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
       } else {
-        toast.error(
-          result.errors.form?.[0] ?? "Could not update this account.",
-        );
+        toast.error(result.errors.form?.[0] ?? "Could not update this account.");
       }
     },
   });
 
   const result = users.data?.success ? users.data.data : null;
   const items = result?.items ?? [];
-  const pageCount = Math.max(
-    1,
-    Math.ceil((result?.total ?? 0) / (result?.limit ?? 20)),
-  );
+  const pageCount = Math.max(1, Math.ceil((result?.total ?? 0) / (result?.limit ?? 20)));
 
   const loading = users.isLoading;
   const failed = users.isError || users.data?.success === false;
@@ -258,11 +243,7 @@ export default function AdminUsersPage() {
               </Select>
 
               {filtered && (
-                <Button
-                  variant="outline"
-                  className="h-12 px-5"
-                  onPress={clearFilters}
-                >
+                <Button variant="outline" className="h-12 px-5" onPress={clearFilters}>
                   Clear
                 </Button>
               )}
@@ -308,19 +289,13 @@ export default function AdminUsersPage() {
                   <Sparkles className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-heading text-lg font-semibold">
-                    No matching users
-                  </p>
+                  <p className="font-heading text-lg font-semibold">No matching users</p>
                   <p className="text-sm text-muted-foreground">
                     Clear the filters or try another name or email.
                   </p>
                 </div>
               </div>
-              <Button
-                variant="outline"
-                className="h-11 px-5"
-                onPress={clearFilters}
-              >
+              <Button variant="outline" className="h-11 px-5" onPress={clearFilters}>
                 Clear filters
               </Button>
             </div>
@@ -331,8 +306,7 @@ export default function AdminUsersPage() {
             <ul className="mt-6 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
               {items.map((user, index) => {
                 const initials =
-                  `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() ||
-                  "?";
+                  `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() || "?";
                 const canAct = user.role !== "ADMIN";
                 const suspending =
                   update.isPending &&
@@ -367,16 +341,14 @@ export default function AdminUsersPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              ROLE_STYLE[user.role] ??
-                              "bg-foreground/5 text-foreground"
+                              ROLE_STYLE[user.role] ?? "bg-foreground/5 text-foreground"
                             }`}
                           >
                             {capitalize(user.role)}
                           </span>
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              STATUS_STYLE[user.status] ??
-                              "bg-foreground/5 text-foreground"
+                              STATUS_STYLE[user.status] ?? "bg-foreground/5 text-foreground"
                             }`}
                           >
                             {capitalize(user.status)}
@@ -390,10 +362,7 @@ export default function AdminUsersPage() {
                         </p>
                         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
-                            <CalendarClock
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <CalendarClock className="size-3.5 text-primary" aria-hidden />
                             Joined {formatDate(user.createdAt)}
                           </span>
                           <span>{user.authProvider} login</span>

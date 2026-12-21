@@ -5,26 +5,13 @@ import { authenticate } from "../middlewares/authenticate";
 import { requireRole } from "../middlewares/requireRole";
 import { validate } from "../middlewares/validate";
 import { upload } from "../middlewares/upload";
-import {
-  createTechnicianProfileSchema,
-  updateTechnicianProfileSchema,
-} from "validations";
+import { createTechnicianProfileSchema, updateTechnicianProfileSchema } from "validations";
 
 const router = Router();
 
-router.get(
-  "/search",
-  authenticate,
-  requireRole("CUSTOMER"),
-  TechnicianProfileController.search,
-);
+router.get("/search", authenticate, requireRole("CUSTOMER"), TechnicianProfileController.search);
 
-router.get(
-  "/",
-  authenticate,
-  requireRole("TECHNICIAN"),
-  TechnicianProfileController.get,
-);
+router.get("/", authenticate, requireRole("TECHNICIAN"), TechnicianProfileController.get);
 
 router.post(
   "/",
@@ -42,12 +29,7 @@ router.put(
   TechnicianProfileController.update,
 );
 
-router.delete(
-  "/",
-  authenticate,
-  requireRole("TECHNICIAN"),
-  TechnicianProfileController.delete,
-);
+router.delete("/", authenticate, requireRole("TECHNICIAN"), TechnicianProfileController.delete);
 
 // registered before "/" collision risk isn't an issue here since these
 // are their own subpaths, but kept near the top for visibility

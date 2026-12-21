@@ -18,17 +18,13 @@ export function apiErrors(body: unknown): MutationErrors {
     ),
   );
   const formErrors =
-    response.errors?.formErrors?.filter(
-      (message) => typeof message === "string",
-    ) ?? [];
+    response.errors?.formErrors?.filter((message) => typeof message === "string") ?? [];
   if (Object.keys(fields).length || formErrors.length) {
     return { ...fields, ...(formErrors.length ? { form: formErrors } : {}) };
   }
   return {
     form: [
-      response.error?.message ??
-        response.message ??
-        "Something went wrong. Please try again.",
+      response.error?.message ?? response.message ?? "Something went wrong. Please try again.",
     ],
   };
 }

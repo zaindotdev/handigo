@@ -23,14 +23,8 @@ async function getOffer(bidId: string) {
 
 export const registerBidEvents = (eventBus: EventBus, io: Server): void => {
   eventBus.subscribe("bid.created", async (event) => {
-    const {
-      bidId,
-      technicianId,
-      serviceRequestId,
-      customerId,
-      technicianUserId,
-      customerUserId,
-    } = event;
+    const { bidId, technicianId, serviceRequestId, customerId, technicianUserId, customerUserId } =
+      event;
 
     if (
       !bidId ||
@@ -82,14 +76,8 @@ export const registerBidEvents = (eventBus: EventBus, io: Server): void => {
   });
 
   eventBus.subscribe("bid.updated", async (event) => {
-    const {
-      bidId,
-      technicianId,
-      serviceRequestId,
-      customerId,
-      technicianUserId,
-      customerUserId,
-    } = event;
+    const { bidId, technicianId, serviceRequestId, customerId, technicianUserId, customerUserId } =
+      event;
 
     if (
       !bidId ||
@@ -134,14 +122,8 @@ export const registerBidEvents = (eventBus: EventBus, io: Server): void => {
   });
 
   eventBus.subscribe("bid.accepted", async (event) => {
-    const {
-      bidId,
-      serviceRequestId,
-      technicianId,
-      customerId,
-      technicianUserId,
-      customerUserId,
-    } = event;
+    const { bidId, serviceRequestId, technicianId, customerId, technicianUserId, customerUserId } =
+      event;
 
     if (
       !bidId ||
@@ -184,14 +166,8 @@ export const registerBidEvents = (eventBus: EventBus, io: Server): void => {
   });
 
   eventBus.subscribe("bid.rejected", async (event) => {
-    const {
-      bidId,
-      serviceRequestId,
-      technicianId,
-      customerId,
-      technicianUserId,
-      customerUserId,
-    } = event;
+    const { bidId, serviceRequestId, technicianId, customerId, technicianUserId, customerUserId } =
+      event;
 
     if (
       !bidId ||
@@ -234,14 +210,8 @@ export const registerBidEvents = (eventBus: EventBus, io: Server): void => {
   });
 
   eventBus.subscribe("bid.deleted", async (event) => {
-    const {
-      bidId,
-      serviceRequestId,
-      technicianId,
-      customerId,
-      technicianUserId,
-      customerUserId,
-    } = event;
+    const { bidId, serviceRequestId, technicianId, customerId, technicianUserId, customerUserId } =
+      event;
 
     if (!bidId || !serviceRequestId) {
       logger.error("Invalid bid.deleted event payload", { event });

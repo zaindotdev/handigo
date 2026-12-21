@@ -7,13 +7,7 @@ export const roleSchema = z.enum(["CUSTOMER", "TECHNICIAN", "ADMIN"]);
 
 export const registerRoleSchema = z.enum(["CUSTOMER", "TECHNICIAN"]);
 
-export const authProviderSchema = z.enum([
-  "EMAIL",
-  "APPLE",
-  "GOOGLE",
-  "FACEBOOK",
-  "GITHUB",
-]);
+export const authProviderSchema = z.enum(["EMAIL", "APPLE", "GOOGLE", "FACEBOOK", "GITHUB"]);
 
 export const registerSchema = z.object({
   email: emailSchema,
@@ -101,8 +95,9 @@ const requireRegistrationConsent = (
   }
 };
 
-export const appleNativeAuthStartSchema =
-  appleNativeAuthStartBaseSchema.superRefine(requireRegistrationConsent);
+export const appleNativeAuthStartSchema = appleNativeAuthStartBaseSchema.superRefine(
+  requireRegistrationConsent,
+);
 
 export const appleNativeAuthSchema = appleNativeAuthStartBaseSchema
   .extend({

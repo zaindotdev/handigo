@@ -19,9 +19,7 @@ export async function uploadToCloudinary(
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([key, value]) => `${key}=${value}`)
     .join("&");
-  const signature = createHash("sha1")
-    .update(`${signatureBase}${config.apiSecret}`)
-    .digest("hex");
+  const signature = createHash("sha1").update(`${signatureBase}${config.apiSecret}`).digest("hex");
 
   const file = Bun.file(localFilePath);
   if (!(await file.exists())) {
@@ -29,10 +27,7 @@ export async function uploadToCloudinary(
   }
 
   const form = new FormData();
-  form.append(
-    "file",
-    new File([await file.arrayBuffer()], file.name ?? "upload"),
-  );
+  form.append("file", new File([await file.arrayBuffer()], file.name ?? "upload"));
   form.append("api_key", config.apiKey);
   form.append("timestamp", timestamp);
   form.append("folder", folder);
@@ -53,8 +48,7 @@ export async function uploadToCloudinary(
 
   if (!response.ok || !payload.secure_url || !payload.public_id) {
     throw new Error(
-      payload.error?.message ||
-        `Cloudinary upload failed with status ${response.status}`,
+      payload.error?.message || `Cloudinary upload failed with status ${response.status}`,
     );
   }
 

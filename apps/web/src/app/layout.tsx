@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         body.variable,
         urdu.variable,
         mono.variable,
-        display.variable
+        display.variable,
       )}
       suppressHydrationWarning
       data-scroll-behavior="smooth"

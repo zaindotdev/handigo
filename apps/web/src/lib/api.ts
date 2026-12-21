@@ -5,9 +5,7 @@ import { getSession, setSession, clearSession } from "./session";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 if (!BASE_URL) {
-  throw new Error(
-    "NEXT_PUBLIC_BASE_URL is not configured. Set the web API URL before building.",
-  );
+  throw new Error("NEXT_PUBLIC_BASE_URL is not configured. Set the web API URL before building.");
 }
 
 const __DEV__ = process.env.NODE_ENV === "development";
@@ -103,11 +101,7 @@ api.interceptors.response.use(
       // and travels via cookie automatically. withCredentials is what makes
       // that happen on a cross-origin request; the backend reads it from
       // req.cookies, not req.body (see AuthController.refreshTokens).
-      const { data } = await axios.post(
-        `${BASE_URL}/auth/refresh`,
-        {},
-        { withCredentials: true },
-      );
+      const { data } = await axios.post(`${BASE_URL}/auth/refresh`, {}, { withCredentials: true });
 
       // Backend only ever returns { accessToken } here — it rotates the
       // refresh token cookie itself via Set-Cookie, it never appears in the body.

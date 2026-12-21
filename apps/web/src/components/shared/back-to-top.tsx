@@ -78,10 +78,7 @@ const KEYFRAMES = { y: [0, ...FRAMES.map((f) => f.y)] };
 
 const EASES = FRAMES.map((f) => f.ease);
 
-const BLUR_KEYFRAMES = [
-  "blur(0px)",
-  ...FRAMES.map((frame) => `blur(${frame.blur}px)`),
-];
+const BLUR_KEYFRAMES = ["blur(0px)", ...FRAMES.map((frame) => `blur(${frame.blur}px)`)];
 
 export function BackToTop() {
   const reduce = useReducedMotion();

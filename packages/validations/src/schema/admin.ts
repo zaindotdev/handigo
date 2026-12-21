@@ -4,19 +4,11 @@ import z from "zod";
 import { paginationSchema } from "./common";
 
 export const updateUserStatusSchema = z.object({
-  status: z.enum([
-    "ACTIVE",
-    "SUSPENDED",
-    "DEACTIVATED",
-  ]),
+  status: z.enum(["ACTIVE", "SUSPENDED", "DEACTIVATED"]),
 });
 
 export const updateUserRoleSchema = z.object({
-  role: z.enum([
-    "CUSTOMER",
-    "TECHNICIAN",
-    "ADMIN",
-  ]),
+  role: z.enum(["CUSTOMER", "TECHNICIAN", "ADMIN"]),
 });
 
 export const adminUserListSchema = paginationSchema.extend({

@@ -83,10 +83,7 @@ function Heading({
       viewport={{ once: true, amount: 0.4 }}
     >
       {words.map((word, index) => (
-        <span
-          key={word.text}
-          className="inline-block overflow-hidden pb-[.08em] pt-[.14em]"
-        >
+        <span key={word.text} className="inline-block overflow-hidden pb-[.08em] pt-[.14em]">
           <motion.span
             className={`inline-block ${word.color}`}
             variants={{
@@ -131,13 +128,7 @@ function Reveal({
   );
 }
 
-function Lift({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+function Lift({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <motion.div
       className={className}
@@ -158,9 +149,7 @@ export function AboutView() {
           aria-labelledby="about-heading"
           className="px-3 pb-16 pt-28 sm:px-4 sm:pb-24 sm:pt-36"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            About Handigo
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">About Handigo</p>
           <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-end 2xl:gap-10">
             <Heading
               id="about-heading"
@@ -173,8 +162,8 @@ export function AboutView() {
             />
           </div>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-            Handigo is a local services marketplace built to help customers
-            describe a job, compare offers, and work with trusted technicians.
+            Handigo is a local services marketplace built to help customers describe a job, compare
+            offers, and work with trusted technicians.
           </p>
         </section>
 
@@ -198,20 +187,12 @@ export function AboutView() {
 
           <ul className="mx-auto mt-8 grid auto-rows-64 grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:auto-rows-60 lg:grid-cols-4 lg:gap-5 lg:px-8">
             {VALUES.map((value, index) => (
-              <Reveal
-                as="li"
-                key={value.title}
-                delay={(index % 3) * 0.08}
-                className={value.span}
-              >
+              <Reveal as="li" key={value.title} delay={(index % 3) * 0.08} className={value.span}>
                 <Lift className="h-full">
                   {value.kind === "image" ? (
                     <div className="group relative h-full overflow-hidden rounded-3xl bg-brand-ink">
                       <Image
-                        src={imageUrl(
-                          value.image.id,
-                          value.span ? 1200 : 800,
-                        )}
+                        src={imageUrl(value.image.id, value.span ? 1200 : 800)}
                         alt={value.image.alt}
                         fill
                         sizes={
@@ -248,27 +229,21 @@ export function AboutView() {
                     >
                       <value.icon
                         className={`size-8 ${
-                          value.kind === "lime"
-                            ? "text-brand-ink"
-                            : "text-brand-lime"
+                          value.kind === "lime" ? "text-brand-ink" : "text-brand-lime"
                         }`}
                         aria-hidden="true"
                       />
                       <div>
                         <h2
                           className={`font-heading font-semibold ${
-                            value.kind === "lime"
-                              ? "text-3xl sm:text-4xl"
-                              : "text-xl"
+                            value.kind === "lime" ? "text-3xl sm:text-4xl" : "text-xl"
                           }`}
                         >
                           {value.title}
                         </h2>
                         <p
                           className={`mt-2 max-w-sm text-sm leading-6 ${
-                            value.kind === "lime"
-                              ? "text-brand-ink/75"
-                              : "text-white/60"
+                            value.kind === "lime" ? "text-brand-ink/75" : "text-white/60"
                           }`}
                         >
                           {value.text}
@@ -287,9 +262,7 @@ export function AboutView() {
           aria-labelledby="does-heading"
           className="px-3 pb-20 pt-16 sm:px-4 sm:pb-28 sm:pt-24"
         >
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-            The platform
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">The platform</p>
           <Heading
             id="does-heading"
             words={[
@@ -351,9 +324,8 @@ export function AboutView() {
                   Handigo does not process payment.
                 </p>
                 <p className="mt-3 max-w-xl text-pretty leading-7 text-brand-ink/80">
-                  Customers and technicians agree on payment arrangements
-                  directly and should never share sensitive financial
-                  credentials in chat.
+                  Customers and technicians agree on payment arrangements directly and should never
+                  share sensitive financial credentials in chat.
                 </p>
               </Reveal>
             </ol>
@@ -374,8 +346,7 @@ export function AboutView() {
                 Request to completion
               </p>
               <p className="mt-3 max-w-2xl text-balance font-heading text-3xl font-semibold leading-tight text-white sm:text-5xl">
-                One shared record, from the first offer to the final
-                confirmation.
+                One shared record, from the first offer to the final confirmation.
               </p>
             </div>
           </Reveal>

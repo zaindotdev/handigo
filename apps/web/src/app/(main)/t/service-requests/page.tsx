@@ -5,28 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion, MotionConfig } from "motion/react";
-import {
-  ArrowUpRight,
-  Banknote,
-  Briefcase,
-  CalendarClock,
-  ImageIcon,
-  Search,
-} from "lucide-react";
+import { ArrowUpRight, Banknote, Briefcase, CalendarClock, ImageIcon, Search } from "lucide-react";
 
 import { ErrorState } from "@/components/ui/data-state";
-import {
-  getServiceRequests,
-  type ServiceRequest,
-} from "@/mutations/service-request";
+import { getServiceRequests, type ServiceRequest } from "@/mutations/service-request";
 import { useSocket } from "@/context/socket-context";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type JobFilter =
-  "ALL" | "ACTIVE" | "AWAITING_CONFIRMATION" | "COMPLETED" | "CANCELLED";
+type JobFilter = "ALL" | "ACTIVE" | "AWAITING_CONFIRMATION" | "COMPLETED" | "CANCELLED";
 
 const FILTERS: Array<{ key: JobFilter; label: string }> = [
   { key: "ALL", label: "All" },
@@ -109,10 +98,7 @@ function StageTracker({ job }: { job: ServiceRequest }) {
       <div>
         <div className="flex gap-1" aria-hidden>
           {STAGES.map((stage) => (
-            <span
-              key={stage}
-              className="h-1.5 flex-1 rounded-full bg-foreground/10"
-            />
+            <span key={stage} className="h-1.5 flex-1 rounded-full bg-foreground/10" />
           ))}
         </div>
         <p className="mt-2 text-xs font-semibold text-muted-foreground">
@@ -179,10 +165,7 @@ export default function ServiceRequestsPage() {
     };
   }, [queryClient, socket]);
 
-  const jobs = useMemo(
-    () => (query.data?.success ? query.data.data.data : []),
-    [query.data],
-  );
+  const jobs = useMemo(() => (query.data?.success ? query.data.data.data : []), [query.data]);
 
   const term = search.trim().toLowerCase();
   const visibleJobs = jobs.filter(
@@ -299,10 +282,7 @@ export default function ServiceRequestsPage() {
                 {summary.map((s) => (
                   <div key={s.label}>
                     <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <span
-                        className={`size-2.5 rounded-full ${s.dot}`}
-                        aria-hidden
-                      />
+                      <span className={`size-2.5 rounded-full ${s.dot}`} aria-hidden />
                       {s.label}
                     </dt>
                     <dd className="mt-1 font-display text-3xl font-extrabold leading-none tracking-[-.03em]">
@@ -332,17 +312,13 @@ export default function ServiceRequestsPage() {
                       aria-selected={active}
                       onClick={() => setActiveFilter(filter.key)}
                       className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 pb-3 pt-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                        active
-                          ? "text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
+                        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {filter.label}
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                          active
-                            ? "bg-brand-ink text-white"
-                            : "bg-foreground/5 text-foreground/60"
+                          active ? "bg-brand-ink text-white" : "bg-foreground/5 text-foreground/60"
                         }`}
                       >
                         {counts[filter.key]}
@@ -425,11 +401,7 @@ export default function ServiceRequestsPage() {
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
                 Jobs you win show up here, from hired to completed.
               </p>
-              <LinkButton
-                href="/t/dashboard"
-                size="lg"
-                className="mt-6 rounded-full"
-              >
+              <LinkButton href="/t/dashboard" size="lg" className="mt-6 rounded-full">
                 Browse available jobs
               </LinkButton>
             </div>
@@ -438,9 +410,7 @@ export default function ServiceRequestsPage() {
           {/* Nothing matches */}
           {hasJobs && visibleJobs.length === 0 && (
             <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-dashed border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-heading text-lg font-semibold">
-                Nothing matches this view.
-              </p>
+              <p className="font-heading text-lg font-semibold">Nothing matches this view.</p>
               <Button
                 variant="outline"
                 className="h-11 rounded-full px-5"
@@ -505,12 +475,10 @@ export default function ServiceRequestsPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              STATUS_STYLE[job.status] ??
-                              "bg-foreground/5 text-foreground"
+                              STATUS_STYLE[job.status] ?? "bg-foreground/5 text-foreground"
                             }`}
                           >
-                            {STATUS_LABEL[job.status] ??
-                              job.status.replaceAll("_", " ")}
+                            {STATUS_LABEL[job.status] ?? job.status.replaceAll("_", " ")}
                           </span>
                           {awaiting && (
                             <span className="rounded-full bg-brand-lime px-2.5 py-0.5 text-xs font-bold text-brand-ink">
@@ -526,17 +494,11 @@ export default function ServiceRequestsPage() {
                         </p>
                         <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
-                            <Banknote
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <Banknote className="size-3.5 text-primary" aria-hidden />
                             {agreed != null ? "Agreed price" : "Budget"}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <CalendarClock
-                              className="size-3.5 text-primary"
-                              aria-hidden
-                            />
+                            <CalendarClock className="size-3.5 text-primary" aria-hidden />
                             Posted {formatDate(job.requestedAt)}
                           </span>
                         </p>
@@ -553,9 +515,7 @@ export default function ServiceRequestsPage() {
                           {agreed != null ? "Agreed price" : "Budget"}
                         </span>
                         <p className="font-display text-2xl font-extrabold leading-none tracking-[-.03em]">
-                          <span className="me-1 text-xs font-bold text-muted-foreground">
-                            PKR
-                          </span>
+                          <span className="me-1 text-xs font-bold text-muted-foreground">PKR</span>
                           {Number(amount).toLocaleString("en-PK")}
                         </p>
                       </div>

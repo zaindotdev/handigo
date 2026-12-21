@@ -65,9 +65,5 @@ export const nearbyServiceRequestSchema = paginationSchema.extend({
   serviceCategoryId: z.string().uuid().optional(),
   urgencyLevel: urgencyLevelSchema.optional(),
 });
-export type CreateServiceRequestInput = z.infer<
-  typeof createServiceRequestSchema
->;
-export type UpdateServiceRequestInput = z.infer<
-  typeof updateServiceRequestSchema
->;
+export type CreateServiceRequestInput = z.infer<typeof createServiceRequestSchema>;
+export type UpdateServiceRequestInput = z.infer<typeof updateServiceRequestSchema>;

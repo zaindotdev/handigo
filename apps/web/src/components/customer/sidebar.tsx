@@ -1,14 +1,7 @@
 // components/navigations/c/sidebar-navigation.tsx
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -39,11 +32,7 @@ import {
 
 import { GetMeQuery } from "@/mutations/auth";
 import { useLogout } from "@/hooks/use-logout";
-import {
-  getDisplayName,
-  UserAvatar,
-  type AvatarUser,
-} from "@/components/shared/user-avatar";
+import { getDisplayName, UserAvatar, type AvatarUser } from "@/components/shared/user-avatar";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STORAGE_KEY = "handigo:sidebar-collapsed";
@@ -98,9 +87,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
     });
 
   return (
-    <SidebarContext.Provider value={{ collapsed, toggle }}>
-      {children}
-    </SidebarContext.Provider>
+    <SidebarContext.Provider value={{ collapsed, toggle }}>{children}</SidebarContext.Provider>
   );
 }
 
@@ -258,11 +245,7 @@ function SidebarPanel({
                     onBlur={() => setHovered(null)}
                     className={`relative flex min-h-11 items-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       collapsed ? "justify-center" : "gap-3 px-4"
-                    } ${
-                      active
-                        ? "text-white"
-                        : "text-foreground/70 hover:text-foreground"
-                    }`}
+                    } ${active ? "text-white" : "text-foreground/70 hover:text-foreground"}`}
                   >
                     {!collapsed && hovered === item.href && !active && (
                       <motion.span
@@ -288,9 +271,7 @@ function SidebarPanel({
                     )}
                     <Icon
                       aria-hidden="true"
-                      className={`relative size-5 shrink-0 ${
-                        active ? "text-brand-lime" : ""
-                      }`}
+                      className={`relative size-5 shrink-0 ${active ? "text-brand-lime" : ""}`}
                     />
                     <span className={label}>
                       {item.href === "/c/requests"
@@ -309,10 +290,7 @@ function SidebarPanel({
         </nav>
 
         {/* Profile */}
-        <div
-          ref={footerRef}
-          className="relative shrink-0 border-t border-border p-3"
-        >
+        <div ref={footerRef} className="relative shrink-0 border-t border-border p-3">
           <AnimatePresence>
             {menuOpen && (
               <motion.div
@@ -326,19 +304,13 @@ function SidebarPanel({
                   transformOrigin: collapsed ? "bottom left" : "bottom center",
                 }}
                 className={`absolute rounded-3xl border border-border bg-background p-2 shadow-lg ${
-                  collapsed
-                    ? "bottom-3 inset-s-full ms-2 w-60"
-                    : "inset-x-3 bottom-full mb-2"
+                  collapsed ? "bottom-3 inset-s-full ms-2 w-60" : "inset-x-3 bottom-full mb-2"
                 }`}
               >
                 <div className="px-4 pb-2 pt-3">
-                  <p className="truncate text-sm font-semibold text-foreground">
-                    {name}
-                  </p>
+                  <p className="truncate text-sm font-semibold text-foreground">{name}</p>
                   {user?.email && (
-                    <p className="truncate text-xs text-muted-foreground">
-                      {user.email}
-                    </p>
+                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                   )}
                 </div>
 
@@ -381,9 +353,7 @@ function SidebarPanel({
               aria-hidden
             >
               <span className="size-10 rounded-full bg-foreground/10" />
-              {!collapsed && (
-                <span className="h-4 w-24 rounded-full bg-foreground/10" />
-              )}
+              {!collapsed && <span className="h-4 w-24 rounded-full bg-foreground/10" />}
             </div>
           ) : (
             <motion.button
@@ -405,9 +375,7 @@ function SidebarPanel({
                     <span className="block truncate text-sm font-semibold text-foreground">
                       {name}
                     </span>
-                    <span className="block text-xs text-muted-foreground">
-                      Customer
-                    </span>
+                    <span className="block text-xs text-muted-foreground">Customer</span>
                   </span>
                   <ChevronsUpDown
                     className="size-4 shrink-0 text-foreground/50"
@@ -513,13 +481,7 @@ function TabFace({
   );
 }
 
-function MobileTabBar({
-  user,
-  loading,
-}: {
-  user?: SidebarUser;
-  loading: boolean;
-}) {
+function MobileTabBar({ user, loading }: { user?: SidebarUser; loading: boolean }) {
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [barWidth, setBarWidth] = useState(0);
@@ -594,8 +556,7 @@ function MobileTabBar({
   const slotClass =
     "relative block h-full w-full cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   // Extends the active slot upward so tapping the circle works too
-  const reach =
-    "before:absolute before:inset-x-0 before:-top-7 before:h-7 before:content-['']";
+  const reach = "before:absolute before:inset-x-0 before:-top-7 before:h-7 before:content-['']";
 
   const accountVisual = loading ? (
     <span className="size-6 animate-pulse rounded-full bg-foreground/10" />
@@ -721,10 +682,7 @@ export function SidebarNavigation() {
     queryFn: GetMeQuery,
   });
 
-  if (
-    !isLoading &&
-    (!me || me.success === false || me.data?.role !== "CUSTOMER")
-  ) {
+  if (!isLoading && (!me || me.success === false || me.data?.role !== "CUSTOMER")) {
     return null;
   }
 

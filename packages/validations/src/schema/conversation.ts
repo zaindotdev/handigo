@@ -9,8 +9,7 @@ export const createConversationSchema = z
     targetUserId: z.string().uuid().optional(),
   })
   .refine(
-    ({ serviceRequestId, targetUserId }) =>
-      Boolean(serviceRequestId) !== Boolean(targetUserId),
+    ({ serviceRequestId, targetUserId }) => Boolean(serviceRequestId) !== Boolean(targetUserId),
     {
       message: "Provide either a service request ID or a target user ID",
     },

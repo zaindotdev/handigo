@@ -6,10 +6,7 @@ import {
   type CreateCustomerProfileInput,
   type UpdateCustomerProfileInput,
 } from "validations";
-import {
-  isNotFoundError,
-  isUniqueConstraintError,
-} from "../utils/errors/prisma";
+import { isNotFoundError, isUniqueConstraintError } from "../utils/errors/prisma";
 import { invalidateCachedUser } from "./cache/user-cache.service";
 import { getPrimaryAddress, upsertPrimaryAddress } from "./address.helpers";
 
@@ -33,10 +30,7 @@ export class CustomerProfileService {
     }
   }
 
-  static async createCustomerProfile(
-    userId: string,
-    profileData: CreateCustomerProfileInput,
-  ) {
+  static async createCustomerProfile(userId: string, profileData: CreateCustomerProfileInput) {
     try {
       const validatedData = createCustomerProfileSchema.parse(profileData);
 
@@ -55,11 +49,7 @@ export class CustomerProfileService {
             phone: validatedData.phone,
           },
         });
-        const address = await upsertPrimaryAddress(
-          tx,
-          userId,
-          validatedData.address,
-        );
+        const address = await upsertPrimaryAddress(tx, userId, validatedData.address);
 
         if (validatedData.location) {
           await tx.$executeRaw`
@@ -89,10 +79,7 @@ export class CustomerProfileService {
     }
   }
 
-  static async updateCustomerProfile(
-    userId: string,
-    profileData: UpdateCustomerProfileInput,
-  ) {
+  static async updateCustomerProfile(userId: string, profileData: UpdateCustomerProfileInput) {
     try {
       const validatedData = updateCustomerProfileSchema.parse(profileData);
       const { location, address, ...scalarFields } = validatedData;
@@ -161,9 +148,7 @@ export class CustomerProfileService {
       // wipe an in-progress contract, so it's blocked here rather than left
       // to cascade unnoticed.
       if (profile.serviceRequests.length > 0) {
-        throw new Error(
-          "Cannot delete profile while you have active service requests",
-        );
+        throw new Error("Cannot delete profile while you have active service requests");
       }
 
       await prisma.customerProfile.delete({ where: { userId } });

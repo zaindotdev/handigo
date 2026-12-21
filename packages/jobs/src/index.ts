@@ -51,9 +51,7 @@ export interface PushReceiptNotificationJobData {
 }
 
 export type NotificationJobData =
-  | DirectNotificationJobData
-  | BidBatchNotificationJobData
-  | PushReceiptNotificationJobData;
+  DirectNotificationJobData | BidBatchNotificationJobData | PushReceiptNotificationJobData;
 
 export interface FileUploadJobData {
   localFilePath: string;

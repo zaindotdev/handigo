@@ -8,11 +8,7 @@ export async function healthcheck(req: Request, res: Response) {
   const status = dbStatus === "ok" && redisStatus === "ok" ? "ok" : "degraded";
   const httpStatus = status === "ok" ? 200 : 503;
 
-  return ApiResponse.success(
-    res,
-    { status, dbStatus, redisStatus },
-    httpStatus,
-  );
+  return ApiResponse.success(res, { status, dbStatus, redisStatus }, httpStatus);
 }
 
 export async function readiness(_req: Request, res: Response) {
@@ -21,16 +17,11 @@ export async function readiness(_req: Request, res: Response) {
     const checks = await Promise.race([
       Promise.all([checkDb(), checkRedis()]),
       new Promise<never>((_resolve, reject) => {
-        timeout = setTimeout(
-          () => reject(new Error("Readiness timed out")),
-          5000,
-        );
+        timeout = setTimeout(() => reject(new Error("Readiness timed out")), 5000);
       }),
     ]);
     const ready = checks.every((status) => status === "ok");
-    return res
-      .status(ready ? 200 : 503)
-      .json({ status: ready ? "ok" : "degraded" });
+    return res.status(ready ? 200 : 503).json({ status: ready ? "ok" : "degraded" });
   } catch {
     return res.status(503).json({ status: "degraded" });
   } finally {

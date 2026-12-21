@@ -34,10 +34,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { GetMeQuery } from "@/mutations/auth";
-import {
-  getServiceCategories,
-  type ServiceCategory,
-} from "@/mutations/service-category";
+import { getServiceCategories, type ServiceCategory } from "@/mutations/service-category";
 import {
   getTechnicianProfile,
   updateTechnicianProfile,
@@ -77,14 +74,10 @@ function SettingsCard({
   className?: string;
 }) {
   return (
-    <section
-      className={`rounded-3xl border border-border bg-card p-5 sm:p-6 ${className}`}
-    >
+    <section className={`rounded-3xl border border-border bg-card p-5 sm:p-6 ${className}`}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-heading text-xl font-semibold tracking-[-.01em]">
-            {title}
-          </h2>
+          <h2 className="font-heading text-xl font-semibold tracking-[-.01em]">{title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
         {onEdit && !editing && (
@@ -144,16 +137,10 @@ function TechnicianProfileForm({
   const queryClient = useQueryClient();
   const [bio, setBio] = useState(profile.bio);
   const [phone, setPhone] = useState(profile.phone ?? "");
-  const [experienceYears, setExperienceYears] = useState(
-    String(profile.experienceYears),
-  );
-  const [serviceRadius, setServiceRadius] = useState(
-    String(profile.serviceRadiusInKm),
-  );
+  const [experienceYears, setExperienceYears] = useState(String(profile.experienceYears));
+  const [serviceRadius, setServiceRadius] = useState(String(profile.serviceRadiusInKm));
   const [available, setAvailable] = useState(profile.availabilityStatus);
-  const [serviceIds, setServiceIds] = useState(() =>
-    profile.serviceCategories.map(({ id }) => id),
-  );
+  const [serviceIds, setServiceIds] = useState(() => profile.serviceCategories.map(({ id }) => id));
   const [address, setAddress] = useState(() => toAddressDraft(profile.address));
   const [location, setLocation] = useState<Coordinates>();
   const [error, setError] = useState<string | null>(null);
@@ -199,8 +186,7 @@ function TechnicianProfileForm({
       onSubmit={(event) => {
         event.preventDefault();
         setError(null);
-        if (!serviceIds.length)
-          return setError("Select at least one service category.");
+        if (!serviceIds.length) return setError("Select at least one service category.");
         mutation.mutate();
       }}
     >
@@ -267,11 +253,7 @@ function TechnicianProfileForm({
             Turn this off when you do not want nearby job alerts.
           </p>
         </div>
-        <Switch
-          id="availability"
-          isSelected={available}
-          onChange={setAvailable}
-        />
+        <Switch id="availability" isSelected={available} onChange={setAvailable} />
       </div>
 
       <div className="space-y-3">
@@ -311,11 +293,7 @@ function TechnicianProfileForm({
 
       <div className="flex gap-2">
         <Button type="submit" isDisabled={mutation.isPending}>
-          {mutation.isPending ? (
-            <Loader2 className="animate-spin" />
-          ) : (
-            <Save />
-          )}
+          {mutation.isPending ? <Loader2 className="animate-spin" /> : <Save />}
           Save changes
         </Button>
         <Button type="button" variant="outline" onPress={onDone}>
@@ -327,13 +305,9 @@ function TechnicianProfileForm({
 }
 
 export default function TechnicianProfilePage() {
-  const [editing, setEditing] = useState<"account" | "professional" | null>(
-    null,
-  );
+  const [editing, setEditing] = useState<"account" | "professional" | null>(null);
 
-  const [scheduledOverride, setScheduledOverride] = useState<
-      string | null | undefined
-    >(undefined);
+  const [scheduledOverride, setScheduledOverride] = useState<string | null | undefined>(undefined);
 
   const accountQuery = useQuery({
     queryKey: ["auth-me"],
@@ -355,11 +329,7 @@ export default function TechnicianProfilePage() {
   const profile = profileQuery.data;
   const categories = categoriesQuery.data;
 
-  if (
-    accountQuery.isLoading ||
-    profileQuery.isLoading ||
-    categoriesQuery.isLoading
-  ) {
+  if (accountQuery.isLoading || profileQuery.isLoading || categoriesQuery.isLoading) {
     return (
       <main className="mx-auto flex min-h-96 w-full max-w-6xl items-center justify-center p-6">
         <ListSkeleton label="Loading your profile" />
@@ -405,9 +375,7 @@ export default function TechnicianProfilePage() {
     .replaceAll("_", " ");
 
   const scheduledFor =
-    scheduledOverride === undefined
-      ? (user.deletionScheduledFor ?? null)
-      : scheduledOverride;
+    scheduledOverride === undefined ? (user.deletionScheduledFor ?? null) : scheduledOverride;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -446,9 +414,7 @@ export default function TechnicianProfilePage() {
                   <UserAvatar user={user} size="xl" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-white/60">
-                    Welcome back
-                  </p>
+                  <p className="text-sm font-medium text-white/60">Welcome back</p>
                   <h2 className="mt-1 font-display text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
                     {fullName || "Your profile"}
                   </h2>
@@ -480,9 +446,7 @@ export default function TechnicianProfilePage() {
               </dt>
               <dd className="font-display text-3xl font-extrabold leading-none tracking-[-.03em] sm:text-4xl">
                 {pro.experienceYears}
-                <span className="ms-1.5 text-sm font-bold text-muted-foreground">
-                  yrs
-                </span>
+                <span className="ms-1.5 text-sm font-bold text-muted-foreground">yrs</span>
               </dd>
             </div>
 
@@ -493,9 +457,7 @@ export default function TechnicianProfilePage() {
               </dt>
               <dd className="font-display text-3xl font-extrabold leading-none tracking-[-.03em] sm:text-4xl">
                 {pro.serviceRadiusInKm}
-                <span className="ms-1.5 text-sm font-bold text-white/65">
-                  km
-                </span>
+                <span className="ms-1.5 text-sm font-bold text-white/65">km</span>
               </dd>
             </div>
 
@@ -508,9 +470,7 @@ export default function TechnicianProfilePage() {
             >
               <dt
                 className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] ${
-                  pro.availabilityStatus
-                    ? "text-brand-ink/65"
-                    : "text-muted-foreground"
+                  pro.availabilityStatus ? "text-brand-ink/65" : "text-muted-foreground"
                 }`}
               >
                 <Zap className="size-4" aria-hidden />
@@ -554,9 +514,7 @@ export default function TechnicianProfilePage() {
                       <ShieldCheck className="size-5" aria-hidden />
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground">
-                        Status
-                      </p>
+                      <p className="text-xs font-medium text-muted-foreground">Status</p>
                       <span
                         className={`mt-1 inline-block rounded-full px-3 py-1 text-xs font-bold capitalize ${verificationStyle(
                           verificationStatus,
@@ -566,15 +524,12 @@ export default function TechnicianProfilePage() {
                       </span>
                     </div>
                   </div>
-                  {verificationStatus === "REJECTED" &&
-                    pro.verification?.rejectionReason && (
-                      <Alert variant="destructive">
-                        <CircleAlert className="size-4" />
-                        <AlertDescription>
-                          {pro.verification.rejectionReason}
-                        </AlertDescription>
-                      </Alert>
-                    )}
+                  {verificationStatus === "REJECTED" && pro.verification?.rejectionReason && (
+                    <Alert variant="destructive">
+                      <CircleAlert className="size-4" />
+                      <AlertDescription>{pro.verification.rejectionReason}</AlertDescription>
+                    </Alert>
+                  )}
                 </div>
               }
             />
@@ -588,9 +543,7 @@ export default function TechnicianProfilePage() {
               view={
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      About
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground">About</p>
                     <div className="mt-1">
                       {pro.bio ? (
                         <Bio text={pro.bio} />
@@ -601,9 +554,7 @@ export default function TechnicianProfilePage() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Services
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground">Services</p>
                     {pro.serviceCategories.length > 0 ? (
                       <ul className="mt-2 flex flex-wrap gap-2">
                         {pro.serviceCategories.map((category) => (
@@ -644,7 +595,7 @@ export default function TechnicianProfilePage() {
 
             <div className="lg:col-span-2 space-y-6">
               <SessionCard email={user.email} />
-               <DangerZone
+              <DangerZone
                 scheduledFor={scheduledFor}
                 onScheduled={(date) => setScheduledOverride(date)}
                 onCancelled={() => setScheduledOverride(null)}

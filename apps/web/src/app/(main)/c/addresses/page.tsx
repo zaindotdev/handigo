@@ -3,16 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion, MotionConfig } from "motion/react";
-import {
-  ArrowLeft,
-  Check,
-  CircleAlert,
-  Edit3,
-  Loader2,
-  MapPin,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, Check, CircleAlert, Edit3, Loader2, MapPin, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import { ErrorState, EmptyState, ListSkeleton } from "@/components/ui/data-state";
@@ -46,13 +37,7 @@ const emptyForm: AddressInput = {
   country: "",
 };
 
-function AddressForm({
-  address,
-  onDone,
-}: {
-  address: SavedAddress | null;
-  onDone: () => void;
-}) {
+function AddressForm({ address, onDone }: { address: SavedAddress | null; onDone: () => void }) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<AddressInput>(
     address
@@ -68,8 +53,7 @@ function AddressForm({
   );
   const [error, setError] = useState<string | null>(null);
   const mutation = useMutation({
-    mutationFn: () =>
-      address ? updateAddress(address.id, form) : createAddress(form),
+    mutationFn: () => (address ? updateAddress(address.id, form) : createAddress(form)),
     onSuccess: (result) => {
       if (!result.success) {
         setError(result.errors.form?.[0] ?? "Could not save this address.");
@@ -191,7 +175,12 @@ function AddressCard({
           </div>
         </div>
         <div className="flex shrink-0 gap-1 opacity-70 transition-opacity group-hover:opacity-100">
-          <Button aria-label={`Edit ${address.label}`} size="icon-sm" variant="ghost" onPress={onEdit}>
+          <Button
+            aria-label={`Edit ${address.label}`}
+            size="icon-sm"
+            variant="ghost"
+            onPress={onEdit}
+          >
             <Edit3 className="size-4" />
           </Button>
           {!address.isPrimary && (
@@ -203,7 +192,11 @@ function AddressCard({
               isDisabled={deleting}
               onPress={onDelete}
             >
-              {deleting ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+              {deleting ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Trash2 className="size-4" />
+              )}
             </Button>
           )}
         </div>
@@ -272,13 +265,20 @@ export default function AddressesPage() {
             {query.isLoading ? (
               <ListSkeleton label="Loading saved addresses" count={2} />
             ) : query.isError || query.data?.success === false ? (
-              <ErrorState title="Your addresses could not load" onRetry={() => void query.refetch()} />
+              <ErrorState
+                title="Your addresses could not load"
+                onRetry={() => void query.refetch()}
+              />
             ) : addresses.length === 0 ? (
               <EmptyState
                 title="No saved addresses yet"
                 description="Add a home, office, or another place where you would like to book a service."
                 icon={<MapPin className="size-6" />}
-                action={<Button onPress={() => setDialog("create")}><Plus /> Add your first address</Button>}
+                action={
+                  <Button onPress={() => setDialog("create")}>
+                    <Plus /> Add your first address
+                  </Button>
+                }
               />
             ) : (
               <div className="grid gap-4 md:grid-cols-2">

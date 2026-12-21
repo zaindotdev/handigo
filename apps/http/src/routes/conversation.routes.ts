@@ -16,25 +16,11 @@ import { conversationActionRateLimit } from "../middlewares/conversation-action-
 
 const router = Router();
 
-router.get(
-  "/",
-  authenticate,
-  validate(conversationListSchema),
-  ConversationController.list,
-);
+router.get("/", authenticate, validate(conversationListSchema), ConversationController.list);
 
-router.post(
-  "/",
-  authenticate,
-  validate(createConversationSchema),
-  ConversationController.create,
-);
+router.post("/", authenticate, validate(createConversationSchema), ConversationController.create);
 
-router.get(
-  "/unread-count",
-  authenticate,
-  ConversationController.unreadCount,
-);
+router.get("/unread-count", authenticate, ConversationController.unreadCount);
 
 router.get(
   "/:id",

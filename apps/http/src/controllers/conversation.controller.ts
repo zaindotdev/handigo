@@ -55,10 +55,7 @@ export class ConversationController {
         return;
       }
 
-      const conversation = await ConversationService.createConversation(
-        userId,
-        req.body,
-      );
+      const conversation = await ConversationService.createConversation(userId, req.body);
       ApiResponse.created(res, conversation);
     } catch (error) {
       logger.error("Error creating conversation", { error });
@@ -170,10 +167,7 @@ export class ConversationController {
         return;
       }
 
-      await ConversationService.getConversationById(
-        req.params.id as string,
-        userId,
-      );
+      await ConversationService.getConversationById(req.params.id as string, userId);
 
       const files = (req.files as Express.Multer.File[] | undefined) ?? [];
       const uploaded = await Promise.all(
@@ -187,20 +181,16 @@ export class ConversationController {
         throw new Error("One or more attachments could not be uploaded");
       }
 
-      const message = await ConversationService.createMessage(
-        req.params.id as string,
-        userId,
-        {
-          ...req.body,
-          attachments: uploaded.map(({ file, result }) => ({
-            url: result!.secure_url,
-            publicId: result!.public_id,
-            name: file.originalname,
-            mimeType: file.mimetype,
-            size: file.size,
-          })),
-        },
-      );
+      const message = await ConversationService.createMessage(req.params.id as string, userId, {
+        ...req.body,
+        attachments: uploaded.map(({ file, result }) => ({
+          url: result!.secure_url,
+          publicId: result!.public_id,
+          name: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        })),
+      });
       ApiResponse.success(res, message, 201);
     } catch (error) {
       logger.error("Error sending message", { error });
@@ -240,7 +230,10 @@ export class ConversationController {
 
   public static async pin(req: Request, res: Response): Promise<void> {
     try {
-      ApiResponse.success(res, await ConversationService.pin(req.params.id as string, req.user!.id));
+      ApiResponse.success(
+        res,
+        await ConversationService.pin(req.params.id as string, req.user!.id),
+      );
     } catch (error) {
       const { status, message, code } = resolveErrorStatus(error);
       ApiResponse.error(res, message, status, code);
@@ -249,7 +242,10 @@ export class ConversationController {
 
   public static async unpin(req: Request, res: Response): Promise<void> {
     try {
-      ApiResponse.success(res, await ConversationService.unpin(req.params.id as string, req.user!.id));
+      ApiResponse.success(
+        res,
+        await ConversationService.unpin(req.params.id as string, req.user!.id),
+      );
     } catch (error) {
       const { status, message, code } = resolveErrorStatus(error);
       ApiResponse.error(res, message, status, code);
@@ -258,7 +254,10 @@ export class ConversationController {
 
   public static async remove(req: Request, res: Response): Promise<void> {
     try {
-      ApiResponse.success(res, await ConversationService.clearForUser(req.params.id as string, req.user!.id));
+      ApiResponse.success(
+        res,
+        await ConversationService.clearForUser(req.params.id as string, req.user!.id),
+      );
     } catch (error) {
       const { status, message, code } = resolveErrorStatus(error);
       ApiResponse.error(res, message, status, code);

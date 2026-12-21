@@ -24,9 +24,7 @@ export const EMPTY_ADDRESS: AddressDraft = {
   country: "",
 };
 
-export function toAddressDraft(
-  address: Address | null | undefined,
-): AddressDraft {
+export function toAddressDraft(address: Address | null | undefined): AddressDraft {
   if (!address) return EMPTY_ADDRESS;
   return {
     street: address.street,
@@ -49,9 +47,7 @@ export function LocationPicker({
   onChange: (coordinates: Coordinates) => void;
   onAddressChange: (address: AddressDraft) => void;
 }) {
-  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   const [error, setError] = useState<string | null>(null);
 
@@ -65,14 +61,9 @@ export function LocationPicker({
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
         onChange({ latitude: coords.latitude, longitude: coords.longitude });
-        const result = await reverseGeocodeAddress(
-          coords.latitude,
-          coords.longitude,
-        );
+        const result = await reverseGeocodeAddress(coords.latitude, coords.longitude);
         if (!result.success) {
-          setError(
-            result.errors.form?.[0] ?? "The address could not be resolved.",
-          );
+          setError(result.errors.form?.[0] ?? "The address could not be resolved.");
           setStatus("error");
           return;
         }
@@ -91,24 +82,11 @@ export function LocationPicker({
     <div className="space-y-2">
       <Label>Current location</Label>
       <div className="flex flex-wrap items-center gap-3">
-        <Button
-          type="button"
-          variant="outline"
-          onPress={locate}
-          isDisabled={status === "loading"}
-        >
-          {status === "loading" ? (
-            <Loader2 className="animate-spin" />
-          ) : (
-            <LocateFixed />
-          )}
+        <Button type="button" variant="outline" onPress={locate} isDisabled={status === "loading"}>
+          {status === "loading" ? <Loader2 className="animate-spin" /> : <LocateFixed />}
           {status === "done" ? "Address filled" : "Use current location"}
         </Button>
-        <span
-          role="status"
-          aria-live="polite"
-          className="text-small text-muted-foreground"
-        >
+        <span role="status" aria-live="polite" className="text-small text-muted-foreground">
           {status === "error"
             ? (error ?? "Location was unavailable.")
             : status === "done"
@@ -142,18 +120,13 @@ export function AddressFields({
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((field, index) => (
-        <div
-          key={field.key}
-          className={index === 0 ? "space-y-2 sm:col-span-2" : "space-y-2"}
-        >
+        <div key={field.key} className={index === 0 ? "space-y-2 sm:col-span-2" : "space-y-2"}>
           <Label htmlFor={`address-${field.key}`}>{field.label}</Label>
           <Input
             id={`address-${field.key}`}
             autoComplete={field.autoComplete}
             value={value[field.key]}
-            onChange={(event) =>
-              onChange({ ...value, [field.key]: event.target.value })
-            }
+            onChange={(event) => onChange({ ...value, [field.key]: event.target.value })}
             required
           />
         </div>

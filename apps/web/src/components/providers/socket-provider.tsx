@@ -77,15 +77,20 @@ export default function SocketProvider({ children }: SocketProviderProps) {
         // Let the API refresh the session, then reconnect using the current cookie.
         if (!nextSocket.active && !checkingSession) {
           checkingSession = true;
-          void GetMeQuery().then(() => {
-            if (activeSocket !== nextSocket) return;
-            connectForCurrentSession();
-            if (activeSocket === nextSocket && getSession()?.accessToken) {
-              authRetry = window.setTimeout(() => nextSocket.connect(), 5000);
-            }
-          }).catch(() => {
-            // The API interceptor handles an expired or revoked refresh session.
-          }).finally(() => { checkingSession = false; });
+          void GetMeQuery()
+            .then(() => {
+              if (activeSocket !== nextSocket) return;
+              connectForCurrentSession();
+              if (activeSocket === nextSocket && getSession()?.accessToken) {
+                authRetry = window.setTimeout(() => nextSocket.connect(), 5000);
+              }
+            })
+            .catch(() => {
+              // The API interceptor handles an expired or revoked refresh session.
+            })
+            .finally(() => {
+              checkingSession = false;
+            });
         }
       });
     };
@@ -100,18 +105,11 @@ export default function SocketProvider({ children }: SocketProviderProps) {
 
     return () => {
       window.clearTimeout(initialConnection);
-      window.removeEventListener(
-        SESSION_CHANGED_EVENT,
-        connectForCurrentSession,
-      );
+      window.removeEventListener(SESSION_CHANGED_EVENT, connectForCurrentSession);
       window.removeEventListener("storage", handleStorage);
       disconnect();
     };
   }, []);
 
-  return (
-    <SocketContext.Provider value={{ socket, connected }}>
-      {children}
-    </SocketContext.Provider>
-  );
+  return <SocketContext.Provider value={{ socket, connected }}>{children}</SocketContext.Provider>;
 }

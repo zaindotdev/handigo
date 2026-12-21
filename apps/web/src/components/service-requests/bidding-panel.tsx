@@ -3,21 +3,8 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  Dialog as AriaDialog,
-  Heading,
-  Modal,
-  ModalOverlay,
-} from "react-aria-components";
-import {
-  CalendarClock,
-  Clock,
-  HandCoins,
-  Loader2,
-  Pencil,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from "react-aria-components";
+import { CalendarClock, Clock, HandCoins, Loader2, Pencil, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -90,9 +77,7 @@ export function BidPanel({
   const [mode, setMode] = useState<"create" | "edit">("create");
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
-  const [expiresInHours, setExpiresInHours] = useState<number>(
-    BID_LIMITS.expiresDefaultHours,
-  );
+  const [expiresInHours, setExpiresInHours] = useState<number>(BID_LIMITS.expiresDefaultHours);
   const [confirmWithdraw, setConfirmWithdraw] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
@@ -140,13 +125,7 @@ export function BidPanel({
       });
     };
 
-    const events = [
-      "bid.created",
-      "bid.updated",
-      "bid.accepted",
-      "bid.rejected",
-      "bid.deleted",
-    ];
+    const events = ["bid.created", "bid.updated", "bid.accepted", "bid.rejected", "bid.deleted"];
     events.forEach((event) => socket.on(event, onBidEvent));
     return () => events.forEach((event) => socket.off(event, onBidEvent));
   }, [socket, serviceRequestId, queryClient]);
@@ -223,8 +202,7 @@ export function BidPanel({
 
   const changed =
     mode === "edit" && bid
-      ? amountNumber !== Number(bid.amount) ||
-        message.trim() !== (bid.message ?? "")
+      ? amountNumber !== Number(bid.amount) || message.trim() !== (bid.message ?? "")
       : true;
 
   const canSubmit = amountValid && !messageTooLong && changed;
@@ -249,18 +227,10 @@ export function BidPanel({
   /* ------------------------------- states ------------------------------ */
 
   if (bidsQuery.isLoading) {
-    return (
-      <Skeleton
-        className="h-40 rounded-3xl"
-        role="status"
-        aria-label="Loading your offer"
-      />
-    );
+    return <Skeleton className="h-40 rounded-3xl" role="status" aria-label="Loading your offer" />;
   }
 
-  const deadlinePassed = bidDeadline
-    ? new Date(bidDeadline).getTime() <= now
-    : false;
+  const deadlinePassed = bidDeadline ? new Date(bidDeadline).getTime() <= now : false;
 
   let card: React.ReactNode;
 
@@ -274,9 +244,7 @@ export function BidPanel({
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground/5 text-foreground/70">
           <Clock className="size-5" aria-hidden />
         </span>
-        <p className="font-heading text-lg font-semibold">
-          This job is no longer taking offers.
-        </p>
+        <p className="font-heading text-lg font-semibold">This job is no longer taking offers.</p>
       </section>
     );
   } else if (!bid) {
@@ -294,8 +262,8 @@ export function BidPanel({
             Send your <span className="text-brand-lime">offer.</span>
           </h3>
           <p className="mt-3 text-pretty leading-7 text-white/70">
-            Set a fair price and explain your approach. The customer compares
-            offers and hires one pro.
+            Set a fair price and explain your approach. The customer compares offers and hires one
+            pro.
           </p>
         </div>
         <Button
@@ -326,13 +294,14 @@ export function BidPanel({
           ? { label: "Expired", style: "bg-muted text-muted-foreground" }
           : { label: "Awaiting customer", style: "bg-brand-lime text-brand-ink" };
 
-    const note = live && left
-      ? `Expires in ${left}`
-      : pending
-        ? "This offer has expired"
-        : accepted
-          ? "The customer chose your offer"
-          : "The customer chose another pro";
+    const note =
+      live && left
+        ? `Expires in ${left}`
+        : pending
+          ? "This offer has expired"
+          : accepted
+            ? "The customer chose your offer"
+            : "The customer chose another pro";
 
     card = (
       <motion.section
@@ -342,17 +311,13 @@ export function BidPanel({
         transition={{ duration: 0.4, ease: EASE }}
         className={cn(
           "grid gap-5 rounded-3xl border p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10",
-          accepted
-            ? "border-brand-lime bg-brand-lime/15"
-            : "border-border bg-card",
+          accepted ? "border-brand-lime bg-brand-lime/15" : "border-border bg-card",
           rejected && "opacity-70",
         )}
       >
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${pill.style}`}
-            >
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${pill.style}`}>
               {pill.label}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
@@ -374,9 +339,7 @@ export function BidPanel({
 
         <div className="flex flex-col gap-4 lg:items-end">
           <p className="font-display text-3xl font-extrabold leading-none tracking-[-.03em] sm:text-4xl">
-            <span className="me-1.5 text-xs font-bold text-muted-foreground">
-              PKR
-            </span>
+            <span className="me-1.5 text-xs font-bold text-muted-foreground">PKR</span>
             {Number(bid.amount).toLocaleString()}
           </p>
 
@@ -518,9 +481,7 @@ export function BidPanel({
                         id="bid-amount-hint"
                         className={cn(
                           "mt-2 px-1 text-xs",
-                          amountTooHigh
-                            ? "text-danger-strong"
-                            : "text-muted-foreground",
+                          amountTooHigh ? "text-danger-strong" : "text-muted-foreground",
                         )}
                       >
                         {amountTooHigh
@@ -532,9 +493,7 @@ export function BidPanel({
                     <div>
                       <label htmlFor="bid-message" className="text-sm font-semibold">
                         Message{" "}
-                        <span className="font-normal text-muted-foreground">
-                          (optional)
-                        </span>
+                        <span className="font-normal text-muted-foreground">(optional)</span>
                       </label>
                       <div className="relative mt-2">
                         <Textarea
@@ -551,9 +510,7 @@ export function BidPanel({
                           id="bid-message-count"
                           className={cn(
                             "pointer-events-none absolute bottom-3 inset-e-5 text-xs font-medium tabular-nums transition-colors",
-                            messageTooLong
-                              ? "text-danger-strong"
-                              : "text-muted-foreground",
+                            messageTooLong ? "text-danger-strong" : "text-muted-foreground",
                           )}
                         >
                           {message.length.toLocaleString("en-US")} /{" "}

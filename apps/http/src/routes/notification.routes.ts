@@ -24,7 +24,11 @@ router.get("/app-badge-count", NotificationController.appBadgeCount);
 router.patch("/:id/read", validateParams(notificationIdSchema), NotificationController.markRead);
 router.post("/read-all", NotificationController.markAllRead);
 router.get("/preferences", NotificationController.preferences);
-router.put("/preferences", validate(notificationPreferenceSchema), NotificationController.updatePreferences);
+router.put(
+  "/preferences",
+  validate(notificationPreferenceSchema),
+  NotificationController.updatePreferences,
+);
 router.post(
   "/push-token",
   validate(registerPushTokenSchema),
@@ -47,10 +51,6 @@ router.delete(
   validate(unregisterPushTokenSchema),
   NotificationController.unregisterPushToken,
 );
-router.delete(
-  "/:id",
-  validateParams(notificationIdSchema),
-  NotificationController.remove,
-);
+router.delete("/:id", validateParams(notificationIdSchema), NotificationController.remove);
 
 export { router as NotificationRouter };

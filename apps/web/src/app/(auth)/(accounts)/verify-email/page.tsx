@@ -7,18 +7,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Loader2,
-  MailCheck,
-  RotateCw,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, MailCheck, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  ResendVerificationEmailMutation,
-  VerifyEmailMutation,
-} from "@/mutations/auth";
+import { ResendVerificationEmailMutation, VerifyEmailMutation } from "@/mutations/auth";
 import { AuthShell } from "@/components/auth/auth-shell";
 
 const RESEND_COOLDOWN_SECONDS = 30;
@@ -26,22 +17,14 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type View = "waiting" | "confirm" | "verifying" | "failed" | "success";
 
-function StatusIcon({
-  tone,
-  children,
-}: {
-  tone: "lime" | "danger";
-  children: React.ReactNode;
-}) {
+function StatusIcon({ tone, children }: { tone: "lime" | "danger"; children: React.ReactNode }) {
   return (
     <motion.span
       initial={{ scale: 0.6, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 400, damping: 22 }}
       className={`flex size-14 items-center justify-center rounded-full ${
-        tone === "lime"
-          ? "bg-brand-lime text-brand-ink"
-          : "bg-danger-soft text-danger-strong"
+        tone === "lime" ? "bg-brand-lime text-brand-ink" : "bg-danger-soft text-danger-strong"
       }`}
     >
       {children}
@@ -77,10 +60,7 @@ const VerifyEmailPageContent = () => {
         setCooldown(RESEND_COOLDOWN_SECONDS);
         toast.success("Verification email sent. Check your inbox.");
       } else {
-        toast.error(
-          result.errors.form?.[0] ??
-            "Couldn't resend the email. Try again shortly.",
-        );
+        toast.error(result.errors.form?.[0] ?? "Couldn't resend the email. Try again shortly.");
       }
     },
     onError: () => {
@@ -110,8 +90,7 @@ const VerifyEmailPageContent = () => {
   if (!token) view = "waiting";
   else if (verifyMutation.isIdle) view = "confirm";
   else if (verifyMutation.isPending) view = "verifying";
-  else if (verifyMutation.isError || (result && !result.success))
-    view = "failed";
+  else if (verifyMutation.isError || (result && !result.success)) view = "failed";
   else view = "success";
 
   const shell: Record<
@@ -244,11 +223,7 @@ const VerifyEmailPageContent = () => {
                 Try again
               </Button>
               <Link
-                href={
-                  email
-                    ? `/verify-email?email=${encodeURIComponent(email)}`
-                    : "/register"
-                }
+                href={email ? `/verify-email?email=${encodeURIComponent(email)}` : "/register"}
                 className="inline-flex min-h-11 items-center self-center text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-hover"
               >
                 Resend link

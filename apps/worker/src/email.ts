@@ -12,9 +12,7 @@ function escapeHtml(value: string): string {
   return value.replace(
     /[&<>'"]/g,
     (character) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[
-        character
-      ]!,
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]!,
   );
 }
 
@@ -27,27 +25,44 @@ export function renderEmailJob(job: EmailJobData): { subject: string; html: stri
     case "email-verification":
       return {
         subject: "Verify your email",
-        html: layout("Verify your email", "<p>Thanks for signing up. Confirm your email address to activate your account.</p>", { label: "Verify email", url: job.verificationLink }),
+        html: layout(
+          "Verify your email",
+          "<p>Thanks for signing up. Confirm your email address to activate your account.</p>",
+          { label: "Verify email", url: job.verificationLink },
+        ),
       };
     case "password-reset":
       return {
         subject: "Reset your password",
-        html: layout("Reset your password", "<p>We received a request to reset your password. This link expires in 30 minutes.</p>", { label: "Reset password", url: job.resetLink }),
+        html: layout(
+          "Reset your password",
+          "<p>We received a request to reset your password. This link expires in 30 minutes.</p>",
+          { label: "Reset password", url: job.resetLink },
+        ),
       };
     case "password-changed":
       return {
         subject: "Your password was changed",
-        html: layout("Your password was changed", "<p>Your account password was changed. If this wasn't you, contact support immediately.</p>"),
+        html: layout(
+          "Your password was changed",
+          "<p>Your account password was changed. If this wasn't you, contact support immediately.</p>",
+        ),
       };
     case "technician-approved":
       return {
         subject: "Your technician verification was approved",
-        html: layout("You're verified!", `<p>Hi ${escapeHtml(job.firstName)}, your technician verification was approved. You can now receive job requests and place bids.</p>`),
+        html: layout(
+          "You're verified!",
+          `<p>Hi ${escapeHtml(job.firstName)}, your technician verification was approved. You can now receive job requests and place bids.</p>`,
+        ),
       };
     case "technician-rejected":
       return {
         subject: "Action needed: technician verification",
-        html: layout("Verification update needed", `<p>Hi ${escapeHtml(job.firstName)}, your verification needs an update.</p><p><strong>Reason:</strong> ${escapeHtml(job.reason)}</p>`),
+        html: layout(
+          "Verification update needed",
+          `<p>Hi ${escapeHtml(job.firstName)}, your verification needs an update.</p><p><strong>Reason:</strong> ${escapeHtml(job.reason)}</p>`,
+        ),
       };
   }
 }

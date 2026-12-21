@@ -129,10 +129,7 @@ function MorphingWord() {
             className="col-start-1 row-start-1 flex justify-start whitespace-nowrap font-display font-extrabold leading-none tracking-[-.06em]"
           >
             {[...word.text].map((char, i) => (
-              <span
-                key={i}
-                className={i === word.accent ? "text-brand-lime" : "text-white"}
-              >
+              <span key={i} className={i === word.accent ? "text-brand-lime" : "text-white"}>
                 {char}
               </span>
             ))}
@@ -165,8 +162,7 @@ export default function NotFound() {
           className="flex shrink-0 flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
         >
           <p className="max-w-xl text-pretty font-heading text-lg font-medium leading-snug tracking-[-.02em] text-white/80 sm:text-2xl">
-            We couldn’t find that page. The link may be outdated, or the page
-            may have moved.
+            We couldn’t find that page. The link may be outdated, or the page may have moved.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">

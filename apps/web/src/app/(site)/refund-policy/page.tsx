@@ -20,34 +20,30 @@ export default function RefundPolicyPage() {
       <ContentShell>
         <LegalSection title="Handigo does not process payments">
           <p>
-            Handigo does not collect, hold, transfer, or refund money for
-            service jobs. Customers and independent professionals arrange
-            payment directly with each other.
+            Handigo does not collect, hold, transfer, or refund money for service jobs. Customers
+            and independent professionals arrange payment directly with each other.
           </p>
         </LegalSection>
         <LegalSection title="Refunds between customers and professionals">
           <p>
-            Any deposit, cancellation charge, refund, or price adjustment must
-            be agreed directly between the customer and professional. Record
-            changes to scope, timing, price, and refund terms in the Handigo
-            conversation so both parties have the same written record.
+            Any deposit, cancellation charge, refund, or price adjustment must be agreed directly
+            between the customer and professional. Record changes to scope, timing, price, and
+            refund terms in the Handigo conversation so both parties have the same written record.
           </p>
         </LegalSection>
         <LegalSection title="Cancellations and disputes">
           <p>
-            Cancelling a request or job in Handigo does not automatically
-            reverse a payment made outside Handigo. A job participant may use
-            the dispute flow for a marketplace record review, but Handigo
-            cannot order a bank, wallet provider, customer, or professional to
+            Cancelling a request or job in Handigo does not automatically reverse a payment made
+            outside Handigo. A job participant may use the dispute flow for a marketplace record
+            review, but Handigo cannot order a bank, wallet provider, customer, or professional to
             return funds.
           </p>
         </LegalSection>
         <LegalSection title="Payment-provider remedies">
           <p>
-            If you paid through a bank, card issuer, or digital wallet, use
-            that provider’s dispute process where appropriate. Do not share
-            card PINs, one-time codes, passwords, or bank login details in
-            Handigo.
+            If you paid through a bank, card issuer, or digital wallet, use that provider’s dispute
+            process where appropriate. Do not share card PINs, one-time codes, passwords, or bank
+            login details in Handigo.
           </p>
         </LegalSection>
       </ContentShell>

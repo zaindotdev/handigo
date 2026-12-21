@@ -18,8 +18,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Footer button style: ink, white text, pill
-        default:
-          "bg-brand-ink text-white hover:bg-brand-ink-soft data-pressed:bg-brand-ink-soft",
+        default: "bg-brand-ink text-white hover:bg-brand-ink-soft data-pressed:bg-brand-ink-soft",
         // Same shape and size, flipped for ink or image surfaces
         "on-dark":
           "bg-brand-lime text-brand-ink hover:bg-brand-lime/90 data-pressed:bg-brand-lime/90",
@@ -29,8 +28,7 @@ const buttonVariants = cva(
           "border-input-border bg-surface text-foreground hover:bg-muted data-pressed:bg-muted aria-expanded:bg-muted",
         ghost:
           "bg-transparent text-primary hover:bg-primary-soft data-pressed:bg-primary-soft aria-expanded:bg-primary-soft",
-        destructive:
-          "bg-danger text-on-status hover:bg-danger/90 data-pressed:bg-danger/90",
+        destructive: "bg-danger text-on-status hover:bg-danger/90 data-pressed:bg-danger/90",
         link: "text-primary underline underline-offset-4 hover:underline",
       },
       size: {

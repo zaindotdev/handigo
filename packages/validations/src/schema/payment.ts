@@ -15,10 +15,7 @@ export const paymentStatusSchema = z.enum([
 export const createPaymentSchema = z.object({
   serviceRequestId: z.string().uuid(),
 
-  amount: z
-    .number()
-    .positive()
-    .max(99999999),
+  amount: z.number().positive().max(99999999),
 });
 
 export const paymentIdSchema = z.object({

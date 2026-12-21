@@ -86,10 +86,7 @@ export function ArticleShell({
           </header>
 
           {/* Hero image */}
-          <FadeUp
-            delay={0.25}
-            className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"
-          >
+          <FadeUp delay={0.25} className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="relative aspect-video overflow-hidden rounded-3xl bg-brand-ink">
               <Image
                 src={post.image}
@@ -103,9 +100,7 @@ export function ArticleShell({
           </FadeUp>
 
           {/* Body, styled by src/components/site/mdx-components.tsx */}
-          <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">
-            {children}
-          </div>
+          <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">{children}</div>
         </article>
 
         {/* Related guides */}

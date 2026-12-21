@@ -1,3 +1,3 @@
 export * from "./event-types";
 
-export {EventBus} from "./event-bus";
+export { EventBus } from "./event-bus";

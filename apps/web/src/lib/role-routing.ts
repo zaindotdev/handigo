@@ -17,9 +17,7 @@ export function homeForRole(role: WebRole) {
 export function isAllowedRouteForRole(pathname: string, role: WebRole) {
   if (
     pathname === "/onboarding" ||
-    SHARED_ROUTES.some(
-      (route) => pathname === route || pathname.startsWith(`${route}/`),
-    )
+    SHARED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))
   ) {
     return true;
   }

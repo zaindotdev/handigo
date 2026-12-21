@@ -28,7 +28,7 @@ export class NotificationService {
     });
     const hasMore = rows.length > limit;
     const data = hasMore ? rows.slice(0, limit) : rows;
-    return { data, nextCursor: hasMore ? data.at(-1)?.id ?? null : null };
+    return { data, nextCursor: hasMore ? (data.at(-1)?.id ?? null) : null };
   }
 
   static unreadCount(userId: string) {
@@ -60,10 +60,7 @@ export class NotificationService {
       data: { readAt: new Date() },
     });
     if (!result.count) throw new AppError("Notification not found", 404);
-    await invalidateCache(
-      `user:${userId}:unread:notifications`,
-      `user:${userId}:unread:app-badge`,
-    );
+    await invalidateCache(`user:${userId}:unread:notifications`, `user:${userId}:unread:app-badge`);
     return prisma.notification.findUniqueOrThrow({ where: { id } });
   }
 
@@ -72,10 +69,7 @@ export class NotificationService {
       where: { userId, readAt: null },
       data: { readAt: new Date() },
     });
-    await invalidateCache(
-      `user:${userId}:unread:notifications`,
-      `user:${userId}:unread:app-badge`,
-    );
+    await invalidateCache(`user:${userId}:unread:notifications`, `user:${userId}:unread:app-badge`);
     return { updated: result.count };
   }
 
@@ -83,10 +77,7 @@ export class NotificationService {
     const { id } = notificationIdSchema.parse(params);
     const result = await prisma.notification.deleteMany({ where: { id, userId } });
     if (!result.count) throw new AppError("Notification not found", 404);
-    await invalidateCache(
-      `user:${userId}:unread:notifications`,
-      `user:${userId}:unread:app-badge`,
-    );
+    await invalidateCache(`user:${userId}:unread:notifications`, `user:${userId}:unread:app-badge`);
   }
 
   static preferences(userId: string) {

@@ -30,11 +30,7 @@ function Stars({
 
   if (!onChange) {
     return (
-      <div
-        role="img"
-        aria-label={`${value} out of 5 stars`}
-        className="flex gap-1"
-      >
+      <div role="img" aria-label={`${value} out of 5 stars`} className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <Star
             key={n}
@@ -68,9 +64,7 @@ function Stars({
         >
           <Star
             className={`${size} transition-colors ${
-              n <= shown
-                ? "fill-brand-lime text-brand-lime"
-                : "text-foreground/25"
+              n <= shown ? "fill-brand-lime text-brand-lime" : "text-foreground/25"
             }`}
             aria-hidden
           />
@@ -156,9 +150,7 @@ export function RateJob({
           </span>
         </div>
         {existing.feedback && (
-          <p className="mt-5 max-w-2xl text-pretty leading-7 text-white/85">
-            {existing.feedback}
-          </p>
+          <p className="mt-5 max-w-2xl text-pretty leading-7 text-white/85">{existing.feedback}</p>
         )}
         <p className="mt-5 text-xs font-medium text-white/60">
           Reviewed {existing.technicianProfile.user.firstName}{" "}
@@ -181,9 +173,7 @@ export function RateJob({
       transition={{ duration: 0.5, ease: EASE }}
       className="mt-10 rounded-3xl border border-border bg-card p-6 sm:p-8"
     >
-      <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-        Rate your pro
-      </p>
+      <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">Rate your pro</p>
       <h2
         id="rating-heading"
         className="mt-2 font-display text-3xl font-extrabold tracking-[-.04em] sm:text-4xl"

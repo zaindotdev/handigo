@@ -19,7 +19,8 @@ import { registerNotificationEvents } from "./events/notification";
 const CORS_ORIGIN = process.env.CORS_ORIGIN || "http://localhost:3000";
 
 const PORT = Number(process.env.PORT ?? "8001");
-if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error("PORT must be a valid TCP port");
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535)
+  throw new Error("PORT must be a valid TCP port");
 
 const app = express();
 const httpServer = createServer(app);

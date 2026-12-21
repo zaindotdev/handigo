@@ -36,11 +36,7 @@ export class Connection {
       try {
         const decoded = jwt.verify(token, this.jwtSecret);
 
-        if (
-          typeof decoded !== "object" ||
-          decoded === null ||
-          typeof decoded.userId !== "string"
-        ) {
+        if (typeof decoded !== "object" || decoded === null || typeof decoded.userId !== "string") {
           logger.warn("Socket authentication failed: invalid token payload");
           return next(new Error("Authentication failed"));
         }
@@ -81,9 +77,10 @@ export class Connection {
         next();
       } catch (error) {
         logger.warn("Socket authentication failed", {
-          error: error instanceof Error
-            ? { name: error.name, message: error.message }
-            : { message: "Unknown authentication error" },
+          error:
+            error instanceof Error
+              ? { name: error.name, message: error.message }
+              : { message: "Unknown authentication error" },
         });
 
         next(new Error("Authentication failed"));

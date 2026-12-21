@@ -17,10 +17,13 @@ const nextConfig: NextConfig = {
   // Vercel produces its own server bundle. Standalone is only for Docker/self-hosting.
   ...(isVercel ? {} : { output: "standalone" as const }),
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }, {
-      protocol: "https",
-      hostname: "images.unsplash.com",
-    }],
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
   },
   async rewrites() {
     return [

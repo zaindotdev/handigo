@@ -47,9 +47,7 @@ export function AccountSettingsForm({ user }: { user: AuthUser }) {
   return (
     <Card>
       <CardHeader>
-        <h2 className="font-heading text-h3 font-semibold">
-          Account information
-        </h2>
+        <h2 className="font-heading text-h3 font-semibold">Account information</h2>
         <p className="text-sm text-muted-foreground">
           Your name and sign-in email are shared across Handigo.
         </p>
@@ -97,8 +95,7 @@ export function AccountSettingsForm({ user }: { user: AuthUser }) {
             />
           </div>
           <p className="text-xs text-muted-foreground">
-            {user.role.toLowerCase()} account · Signed in with{" "}
-            {user.authProvider.toLowerCase()}
+            {user.role.toLowerCase()} account · Signed in with {user.authProvider.toLowerCase()}
           </p>
           {error && (
             <Alert variant="destructive">

@@ -2,28 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import {
-  Dialog as AriaDialog,
-  Heading,
-  Modal,
-  ModalOverlay,
-} from "react-aria-components";
-import {
-  Bell,
-  CheckCheck,
-  ChevronLeft,
-  Loader2,
-  SlidersHorizontal,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from "react-aria-components";
+import { Bell, CheckCheck, ChevronLeft, Loader2, SlidersHorizontal, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -54,13 +36,7 @@ const PAGE_SIZE = 20;
 
 type Filter = "all" | "unread";
 
-type PreferenceKey =
-  | "jobs"
-  | "bids"
-  | "messages"
-  | "payments"
-  | "verification"
-  | "marketing";
+type PreferenceKey = "jobs" | "bids" | "messages" | "payments" | "verification" | "marketing";
 
 const PREFERENCE_ROWS: Array<{
   key: PreferenceKey;
@@ -96,11 +72,8 @@ function formatTime(iso: string) {
 }
 
 function dayLabel(iso: string) {
-  const startOfDay = (d: Date) =>
-    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const days = Math.round(
-    (startOfDay(new Date()) - startOfDay(new Date(iso))) / 86400000,
-  );
+  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((startOfDay(new Date()) - startOfDay(new Date(iso))) / 86400000);
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
   return "Earlier";
@@ -138,17 +111,12 @@ function PreferencesSheet({
   const preferences = query.data?.success ? query.data.data : undefined;
 
   const update = useMutation({
-    mutationFn: (input: UpdateNotificationPreferencesInput) =>
-      updateNotificationPreferences(input),
+    mutationFn: (input: UpdateNotificationPreferencesInput) => updateNotificationPreferences(input),
     onMutate: async (input) => {
       await queryClient.cancelQueries({ queryKey: notificationKeys.preferences });
       const previous = queryClient.getQueryData(notificationKeys.preferences);
-      queryClient.setQueryData(
-        notificationKeys.preferences,
-        (old: typeof query.data) =>
-          old?.success
-            ? { ...old, data: { ...old.data, ...input } }
-            : old,
+      queryClient.setQueryData(notificationKeys.preferences, (old: typeof query.data) =>
+        old?.success ? { ...old, data: { ...old.data, ...input } } : old,
       );
       return { previous };
     },
@@ -221,24 +189,15 @@ function PreferencesSheet({
 
               <ul className="mt-6 flex-1 divide-y divide-border overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 {PREFERENCE_ROWS.map((row) => (
-                  <li
-                    key={row.key}
-                    className="flex items-center justify-between gap-4 py-4"
-                  >
+                  <li key={row.key} className="flex items-center justify-between gap-4 py-4">
                     <div className="min-w-0">
-                      <p className="font-heading text-base font-semibold">
-                        {row.label}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {row.description}
-                      </p>
+                      <p className="font-heading text-base font-semibold">{row.label}</p>
+                      <p className="text-sm text-muted-foreground">{row.description}</p>
                     </div>
                     {preferences ? (
                       <Switch
                         aria-label={row.label}
-                        isSelected={
-                          (preferences as NotificationPreferences)[row.key]
-                        }
+                        isSelected={(preferences as NotificationPreferences)[row.key]}
                         onChange={(checked) =>
                           update.mutate({
                             [row.key]: checked,
@@ -278,9 +237,7 @@ export default function NotificationsPage() {
         cursor: pageParam,
       });
       if (!result.success) {
-        throw new Error(
-          result.errors.form?.[0] ?? "Notifications could not load.",
-        );
+        throw new Error(result.errors.form?.[0] ?? "Notifications could not load.");
       }
       return result.data;
     },
@@ -293,8 +250,7 @@ export default function NotificationsPage() {
   });
   const unreadCount = unread.data?.success ? unread.data.data.count : 0;
 
-  const refresh = () =>
-    void queryClient.invalidateQueries({ queryKey: notificationKeys.all });
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: notificationKeys.all });
 
   const markRead = useMutation({
     mutationFn: (id: string) => markNotificationAsRead(id),
@@ -306,9 +262,7 @@ export default function NotificationsPage() {
     onSuccess: (result) => {
       if (result.success) {
         toast.success(
-          result.data.updated > 0
-            ? "All notifications marked as read."
-            : "Nothing to mark.",
+          result.data.updated > 0 ? "All notifications marked as read." : "Nothing to mark.",
         );
       } else {
         toast.error(result.errors.form?.[0] ?? "Could not mark them as read.");
@@ -327,10 +281,7 @@ export default function NotificationsPage() {
     },
   });
 
-  const items = useMemo(
-    () => list.data?.pages.flatMap((page) => page.items) ?? [],
-    [list.data],
-  );
+  const items = useMemo(() => list.data?.pages.flatMap((page) => page.items) ?? [], [list.data]);
   const visible = filter === "unread" ? items.filter((i) => !i.readAt) : items;
   const groups = useMemo(() => groupByDay(visible), [visible]);
 
@@ -355,7 +306,7 @@ export default function NotificationsPage() {
       <main className="min-h-[calc(100vh-4rem)] w-full bg-background pb-24">
         <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
           {/* Header */}
-          <Button variant="outline" className='mb-4' onPress={() => router.back()}>
+          <Button variant="outline" className="mb-4" onPress={() => router.back()}>
             <ChevronLeft className="size-5" aria-hidden />
             Back
           </Button>
@@ -373,9 +324,7 @@ export default function NotificationsPage() {
                 Notifications
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                {unreadCount > 0
-                  ? `${unreadCount} unread`
-                  : "You're all caught up"}
+                {unreadCount > 0 ? `${unreadCount} unread` : "You're all caught up"}
               </p>
             </div>
 
@@ -421,18 +370,14 @@ export default function NotificationsPage() {
                   aria-selected={active}
                   onClick={() => setFilter(tab.key)}
                   className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 pb-3 pt-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {tab.label}
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                        active
-                          ? "bg-brand-ink text-white"
-                          : "bg-foreground/5 text-foreground/60"
+                        active ? "bg-brand-ink text-white" : "bg-foreground/5 text-foreground/60"
                       }`}
                     >
                       {tab.count}
@@ -514,8 +459,7 @@ export default function NotificationsPage() {
                     {group.items.map((item, index) => {
                       const { label, icon: Icon } = categoryOf(item.type);
                       const isUnread = !item.readAt;
-                      const deleting =
-                        remove.isPending && remove.variables === item.id;
+                      const deleting = remove.isPending && remove.variables === item.id;
 
                       return (
                         <motion.li
@@ -528,9 +472,7 @@ export default function NotificationsPage() {
                             ease: EASE,
                             delay: Math.min(index, 8) * 0.04,
                           }}
-                          className={`flex items-center ${
-                            isUnread ? "bg-brand-lime/10" : ""
-                          }`}
+                          className={`flex items-center ${isUnread ? "bg-brand-lime/10" : ""}`}
                         >
                           <button
                             type="button"
@@ -604,9 +546,7 @@ export default function NotificationsPage() {
                 isDisabled={list.isFetchingNextPage}
                 onPress={() => void list.fetchNextPage()}
               >
-                {list.isFetchingNextPage && (
-                  <Loader2 className="size-4 animate-spin" aria-hidden />
-                )}
+                {list.isFetchingNextPage && <Loader2 className="size-4 animate-spin" aria-hidden />}
                 Load more
               </Button>
             </div>

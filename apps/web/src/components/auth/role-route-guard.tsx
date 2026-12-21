@@ -4,10 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GetMeQuery } from "@/mutations/auth";
-import {
-  getSession,
-  SESSION_CHANGED_EVENT,
-} from "@/lib/session";
+import { getSession, SESSION_CHANGED_EVENT } from "@/lib/session";
 import {
   homeForRole,
   protectedRouteRedirect,
@@ -23,9 +20,7 @@ interface RoleRouteGuardProps {
 export function RoleRouteGuard({ role, children }: RoleRouteGuardProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [session, setSession] = useState<
-    ReturnType<typeof getSession> | undefined
-  >(undefined);
+  const [session, setSession] = useState<ReturnType<typeof getSession> | undefined>(undefined);
 
   useEffect(() => {
     const syncSession = () => setSession(getSession());
@@ -35,7 +30,12 @@ export function RoleRouteGuard({ role, children }: RoleRouteGuardProps) {
     return () => window.removeEventListener(SESSION_CHANGED_EVENT, syncSession);
   }, []);
 
-  const { data: me, isError, isPending, isFetching } = useQuery({
+  const {
+    data: me,
+    isError,
+    isPending,
+    isFetching,
+  } = useQuery({
     queryKey: ["auth-me"],
     queryFn: GetMeQuery,
     retry: false,

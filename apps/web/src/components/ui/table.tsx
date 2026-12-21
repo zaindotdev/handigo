@@ -41,9 +41,7 @@ export function DataTable<T>({
           aria-live="polite"
           className="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-primary bg-primary-soft p-3"
         >
-          <span className="text-small font-medium text-primary">
-            {selectedKeys.size} selected
-          </span>
+          <span className="text-small font-medium text-primary">{selectedKeys.size} selected</span>
           {bulkActions}
         </div>
       )}
@@ -57,17 +55,14 @@ export function DataTable<T>({
                   <Checkbox
                     aria-label="Select all rows"
                     isSelected={
-                      rows.length > 0 &&
-                      rows.every((row) => selectedKeys?.has(rowKey(row)))
+                      rows.length > 0 && rows.every((row) => selectedKeys?.has(rowKey(row)))
                     }
                     isIndeterminate={
                       Boolean(selectedKeys?.size) &&
                       !rows.every((row) => selectedKeys?.has(rowKey(row)))
                     }
                     onChange={(selected) =>
-                      onSelectionChange?.(
-                        selected ? new Set(rows.map(rowKey)) : new Set(),
-                      )
+                      onSelectionChange?.(selected ? new Set(rows.map(rowKey)) : new Set())
                     }
                   />
                 </th>
@@ -76,10 +71,7 @@ export function DataTable<T>({
                 <th
                   key={column.id}
                   scope="col"
-                  className={cn(
-                    "h-12 px-4 text-start font-semibold",
-                    column.className,
-                  )}
+                  className={cn("h-12 px-4 text-start font-semibold", column.className)}
                 >
                   {column.label}
                 </th>
@@ -107,10 +99,7 @@ export function DataTable<T>({
                 {columns.map((column) => (
                   <td
                     key={column.id}
-                    className={cn(
-                      "min-h-12 px-4 py-3 align-middle",
-                      column.className,
-                    )}
+                    className={cn("min-h-12 px-4 py-3 align-middle", column.className)}
                   >
                     {column.cell(row)}
                   </td>
@@ -126,8 +115,7 @@ export function DataTable<T>({
             key={rowKey(row)}
             className={cn(
               "rounded-lg border border-border bg-surface p-4",
-              selectedKeys?.has(rowKey(row)) &&
-                "border-primary bg-primary-soft",
+              selectedKeys?.has(rowKey(row)) && "border-primary bg-primary-soft",
             )}
           >
             {selectable && (
@@ -142,13 +130,8 @@ export function DataTable<T>({
             )}
             <dl className="space-y-3">
               {columns.map((column) => (
-                <div
-                  key={column.id}
-                  className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3"
-                >
-                  <dt className="text-small text-muted-foreground">
-                    {column.label}
-                  </dt>
+                <div key={column.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3">
+                  <dt className="text-small text-muted-foreground">{column.label}</dt>
                   <dd className="min-w-0 break-words text-small text-foreground">
                     {column.cell(row)}
                   </dd>

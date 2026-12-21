@@ -31,10 +31,7 @@ import {
 } from "@/mutations/service-request";
 import { getServiceCategories } from "@/mutations/service-category";
 import { acceptBid, listBids, rejectBid } from "@/mutations/bid";
-import {
-  confirmJobCompletion,
-  rejectJobCompletion,
-} from "@/mutations/contract";
+import { confirmJobCompletion, rejectJobCompletion } from "@/mutations/contract";
 import { useSocket } from "@/context/socket-context";
 import { ErrorState, EmptyState } from "@/components/ui/data-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -241,10 +238,7 @@ function ContractCard({
             className="object-cover"
           />
         ) : (
-          <div
-            className="flex size-full items-center justify-center text-white/25"
-            aria-hidden
-          >
+          <div className="flex size-full items-center justify-center text-white/25" aria-hidden>
             <ImageIcon className="size-12" strokeWidth={1.5} />
           </div>
         )}
@@ -259,9 +253,7 @@ function ContractCard({
           >
             Contract {contractCode(contract.id)}
           </h2>
-          <span
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${pillStyle}`}
-          >
+          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${pillStyle}`}>
             {formatContractStatus(contract.status)}
           </span>
         </div>
@@ -276,9 +268,7 @@ function ContractCard({
               Agreed price
             </p>
             <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-.03em]">
-              <span className="me-2 text-base font-bold text-white/60">
-                PKR
-              </span>
+              <span className="me-2 text-base font-bold text-white/60">PKR</span>
               {Number(contract.agreedAmount).toLocaleString()}
             </p>
           </div>
@@ -286,9 +276,7 @@ function ContractCard({
 
         {scope && (
           <div className="mt-6 border-t border-white/10 pt-6">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-white/60">
-              Work scope
-            </p>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-white/60">Work scope</p>
             <p className="mt-2 text-pretty leading-7 text-white/85">{scope}</p>
           </div>
         )}
@@ -298,18 +286,11 @@ function ContractCard({
           <div className="border-t border-white/10 pt-6">
             {completed ? (
               <div className="flex items-center gap-3">
-                <CheckCircle2
-                  className="size-6 shrink-0 text-brand-lime"
-                  aria-hidden
-                />
+                <CheckCircle2 className="size-6 shrink-0 text-brand-lime" aria-hidden />
                 <div>
-                  <p className="font-heading text-lg font-semibold leading-tight">
-                    Work completed
-                  </p>
+                  <p className="font-heading text-lg font-semibold leading-tight">Work completed</p>
                   {completedAt && (
-                    <p className="mt-0.5 text-sm text-white/60">
-                      {formatCompact(completedAt)}
-                    </p>
+                    <p className="mt-0.5 text-sm text-white/60">{formatCompact(completedAt)}</p>
                   )}
                 </div>
               </div>
@@ -323,11 +304,7 @@ function ContractCard({
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button onPress={onConfirm}>Confirm completion</Button>
-                  <Button
-                    variant="outline"
-                    isDisabled={rejecting}
-                    onPress={onReject}
-                  >
+                  <Button variant="outline" isDisabled={rejecting} onPress={onReject}>
                     {rejecting && <Loader2 className="size-4 animate-spin" />}
                     Work is not finished
                   </Button>
@@ -367,20 +344,12 @@ function JobProgress({ status, offers }: { status: string; offers: number }) {
             <li key={stage} aria-current={current ? "step" : undefined}>
               <span
                 className={`block h-2 rounded-full transition-colors ${
-                  done
-                    ? "bg-primary"
-                    : current
-                      ? "bg-brand-lime"
-                      : "bg-foreground/10"
+                  done ? "bg-primary" : current ? "bg-brand-lime" : "bg-foreground/10"
                 }`}
               />
               <span
                 className={`mt-2 block text-xs font-semibold ${
-                  current
-                    ? "text-foreground"
-                    : done
-                      ? "text-primary"
-                      : "text-muted-foreground"
+                  current ? "text-foreground" : done ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {stage}
@@ -390,9 +359,7 @@ function JobProgress({ status, offers }: { status: string; offers: number }) {
         })}
       </ol>
       {index === null && (
-        <p className="mt-3 text-xs font-semibold text-danger-strong">
-          This job was cancelled.
-        </p>
+        <p className="mt-3 text-xs font-semibold text-danger-strong">This job was cancelled.</p>
       )}
     </div>
   );
@@ -409,9 +376,7 @@ const CustomerServiceRequestDetailPage = () => {
   const [description, setDescription] = useState("");
   const [budget, setBudget] = useState("");
   const [serviceCategoryId, setServiceCategoryId] = useState("");
-  const [urgencyLevel, setUrgencyLevel] = useState<"LOW" | "MEDIUM" | "HIGH">(
-    "MEDIUM",
-  );
+  const [urgencyLevel, setUrgencyLevel] = useState<"LOW" | "MEDIUM" | "HIGH">("MEDIUM");
   const [bidDeadline, setBidDeadline] = useState("");
   const [jobLocation, setJobLocation] = useState<
     { latitude: number; longitude: number } | undefined
@@ -441,10 +406,7 @@ const CustomerServiceRequestDetailPage = () => {
     queryFn: () => getServiceCategories(),
   });
 
-  const bidsQueryKey = useMemo(
-    () => ["bids", { serviceRequestId: params.id }],
-    [params.id],
-  );
+  const bidsQueryKey = useMemo(() => ["bids", { serviceRequestId: params.id }], [params.id]);
 
   const {
     data: bidsResult,
@@ -463,8 +425,7 @@ const CustomerServiceRequestDetailPage = () => {
 
     type BidPayload = { bidId?: string; serviceRequestId?: string };
 
-    const invalidateBids = () =>
-      void queryClient.invalidateQueries({ queryKey: bidsQueryKey });
+    const invalidateBids = () => void queryClient.invalidateQueries({ queryKey: bidsQueryKey });
     const invalidateRequest = () =>
       void queryClient.invalidateQueries({
         queryKey: ["serviceRequest", params.id],
@@ -537,9 +498,7 @@ const CustomerServiceRequestDetailPage = () => {
         toast.success("Service request deleted.");
         router.push("/c/feed");
       } else {
-        setDeleteError(
-          res.errors.form?.[0] ?? "Failed to delete service request.",
-        );
+        setDeleteError(res.errors.form?.[0] ?? "Failed to delete service request.");
       }
     },
     onError: () => setDeleteError("Failed to delete service request."),
@@ -664,9 +623,7 @@ const CustomerServiceRequestDetailPage = () => {
   const liveBids = bids.filter((bid) => bid.bidStatus !== "REJECTED");
   const lowestBidId =
     liveBids.length > 1
-      ? liveBids.reduce((low, bid) =>
-          Number(bid.amount) < Number(low.amount) ? bid : low,
-        ).id
+      ? liveBids.reduce((low, bid) => (Number(bid.amount) < Number(low.amount) ? bid : low)).id
       : null;
 
   const completionFailed =
@@ -804,9 +761,7 @@ const CustomerServiceRequestDetailPage = () => {
                 Budget
               </dt>
               <dd className="font-display text-3xl font-extrabold leading-none tracking-[-.03em] sm:text-4xl">
-                <span className="me-1.5 text-sm font-bold text-brand-ink/65">
-                  PKR
-                </span>
+                <span className="me-1.5 text-sm font-bold text-brand-ink/65">PKR</span>
                 {Number(req.budget).toLocaleString()}
               </dd>
             </div>
@@ -858,20 +813,20 @@ const CustomerServiceRequestDetailPage = () => {
 
           {/* Rating */}
           {/* Rating */}
-{req.status === "COMPLETED" &&
-  req.technician &&
-  req.technician.userId !== req.customer.userId && (
-    <RateJob
-      serviceRequestId={req.id}
-      technicianUserId={req.technician.userId}
-      technicianName={
-        req.technician.user
-          ? `${req.technician.user.firstName} ${req.technician.user.lastName}`
-          : undefined
-      }
-      jobTitle={req.title}
-    />
-  )}
+          {req.status === "COMPLETED" &&
+            req.technician &&
+            req.technician.userId !== req.customer.userId && (
+              <RateJob
+                serviceRequestId={req.id}
+                technicianUserId={req.technician.userId}
+                technicianName={
+                  req.technician.user
+                    ? `${req.technician.user.firstName} ${req.technician.user.lastName}`
+                    : undefined
+                }
+                jobTitle={req.title}
+              />
+            )}
 
           {/* Dispute */}
           <div className="mt-10">
@@ -894,9 +849,7 @@ const CustomerServiceRequestDetailPage = () => {
               </h2>
               <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <span
-                  className={`size-2 rounded-full ${
-                    socket ? "bg-brand-lime" : "bg-foreground/30"
-                  }`}
+                  className={`size-2 rounded-full ${socket ? "bg-brand-lime" : "bg-foreground/30"}`}
                   aria-hidden
                 />
                 {socket ? "Live updates on" : "Live updates unavailable"}
@@ -946,10 +899,7 @@ const CustomerServiceRequestDetailPage = () => {
                   title="No offers yet"
                   description="Professionals can respond until your offer deadline. Review your job details to make the work clear."
                   action={
-                    <Button
-                      variant="secondary"
-                      onPress={() => router.push("/c/requests")}
-                    >
+                    <Button variant="secondary" onPress={() => router.push("/c/requests")}>
                       Your jobs
                     </Button>
                   }
@@ -1023,10 +973,7 @@ const CustomerServiceRequestDetailPage = () => {
                         </p>
                         {canAct && (
                           <div className="flex flex-wrap gap-2">
-                            <Button
-                              isDisabled={busy}
-                              onPress={() => acceptMutation.mutate(bid.id)}
-                            >
+                            <Button isDisabled={busy} onPress={() => acceptMutation.mutate(bid.id)}>
                               Accept offer
                             </Button>
                             <Button
@@ -1054,15 +1001,11 @@ const CustomerServiceRequestDetailPage = () => {
           <DialogHeader>
             <DialogTitle>Are you sure?</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. This will permanently delete the
-              service request.
+              This action cannot be undone. This will permanently delete the service request.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button
-              variant="outline"
-              onPress={() => setShowDeleteDialog(false)}
-            >
+            <Button variant="outline" onPress={() => setShowDeleteDialog(false)}>
               Cancel
             </Button>
             <Button
@@ -1080,32 +1023,24 @@ const CustomerServiceRequestDetailPage = () => {
       </Dialog>
 
       {/* Confirm completion */}
-      <Dialog
-        isOpen={showCompletionDialog}
-        onOpenChange={setShowCompletionDialog}
-      >
+      <Dialog isOpen={showCompletionDialog} onOpenChange={setShowCompletionDialog}>
         <div>
           <DialogHeader>
             <DialogTitle>Confirm job completion?</DialogTitle>
             <DialogDescription>
-              This closes the job and records its completion time. Use “Work is
-              not finished” instead if the technician still has work to do.
+              This closes the job and records its completion time. Use “Work is not finished”
+              instead if the technician still has work to do.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button
-              variant="outline"
-              onPress={() => setShowCompletionDialog(false)}
-            >
+            <Button variant="outline" onPress={() => setShowCompletionDialog(false)}>
               Cancel
             </Button>
             <Button
               isDisabled={confirmCompletionMutation.isPending}
               onPress={() => confirmCompletionMutation.mutate()}
             >
-              {confirmCompletionMutation.isPending && (
-                <Loader2 className="size-4 animate-spin" />
-              )}
+              {confirmCompletionMutation.isPending && <Loader2 className="size-4 animate-spin" />}
               Confirm completion
             </Button>
           </DialogFooter>
@@ -1168,9 +1103,7 @@ const CustomerServiceRequestDetailPage = () => {
                 <Label htmlFor="urgencyLevel">Urgency</Label>
                 <Select
                   selectedKey={urgencyLevel}
-                  onSelectionChange={(key) =>
-                    setUrgencyLevel(key as typeof urgencyLevel)
-                  }
+                  onSelectionChange={(key) => setUrgencyLevel(key as typeof urgencyLevel)}
                 >
                   <SelectTrigger id="urgencyLevel">
                     <SelectValue />
@@ -1228,23 +1161,16 @@ const CustomerServiceRequestDetailPage = () => {
 
             {updateMutation.data && !updateMutation.data.success && (
               <p className="text-sm text-destructive">
-                {updateMutation.data.errors.form?.[0] ??
-                  "Failed to update request."}
+                {updateMutation.data.errors.form?.[0] ?? "Failed to update request."}
               </p>
             )}
 
             <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onPress={() => setCanEdit(false)}
-              >
+              <Button type="button" variant="outline" onPress={() => setCanEdit(false)}>
                 Cancel
               </Button>
               <Button type="submit" isDisabled={updateMutation.isPending}>
-                {updateMutation.isPending && (
-                  <Loader2 className="me-2 size-4 animate-spin" />
-                )}
+                {updateMutation.isPending && <Loader2 className="me-2 size-4 animate-spin" />}
                 Save changes
               </Button>
             </DialogFooter>

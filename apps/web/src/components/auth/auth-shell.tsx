@@ -69,10 +69,7 @@ export function AuthShell({
                 className="flex flex-wrap gap-x-[.25em] font-display text-[clamp(3.5rem,7.2vw,9rem)] font-extrabold leading-[.9] tracking-[-.04em]"
               >
                 {words.map((word, index) => (
-                  <span
-                    key={word.text}
-                    className="inline-block overflow-hidden pb-[.08em]"
-                  >
+                  <span key={word.text} className="inline-block overflow-hidden pb-[.08em]">
                     <motion.span
                       className={`inline-block ${word.color}`}
                       initial={{ y: "110%", opacity: 0 }}
@@ -149,16 +146,12 @@ export function AuthShell({
                 </motion.div>
               )}
 
-              <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">
-                {eyebrow}
-              </p>
+              <p className="text-sm font-bold uppercase tracking-[.16em] text-primary">{eyebrow}</p>
               <h1 className="mt-3 font-display text-4xl font-extrabold leading-[.95] tracking-[-.04em] text-brand-ink sm:text-5xl">
                 {title}
               </h1>
               {description && (
-                <p className="mt-4 text-pretty leading-7 text-muted-foreground">
-                  {description}
-                </p>
+                <p className="mt-4 text-pretty leading-7 text-muted-foreground">{description}</p>
               )}
 
               <div className="mt-6">{children}</div>
