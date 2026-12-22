@@ -4,9 +4,6 @@ const required = [
   "DATABASE_URL",
   "REDIS_URL",
   "NODE_ENV",
-  "CLOUDINARY_CLOUD_NAME",
-  "CLOUDINARY_API_KEY",
-  "CLOUDINARY_API_SECRET",
   "ACCESS_TOKEN_SECRET",
 ];
 const missing = required.filter((name) => !process.env[name]?.trim());

@@ -23,11 +23,16 @@ if (missing.length) {
 if (!["production", "development", "test"].includes(process.env.NODE_ENV!)) {
   throw new Error("NODE_ENV must be production, development, or test");
 }
-process.on("unhandledRejection", () => {
-  console.error("Fatal unhandled promise rejection");
+function describeError(error: unknown): string {
+  if (error instanceof Error) return error.stack ?? error.message;
+  return String(error);
+}
+
+process.on("unhandledRejection", (reason) => {
+  console.error(`Fatal unhandled promise rejection: ${describeError(reason)}`);
   process.exit(1);
 });
-process.on("uncaughtException", () => {
-  console.error("Fatal uncaught exception");
+process.on("uncaughtException", (error) => {
+  console.error(`Fatal uncaught exception: ${describeError(error)}`);
   process.exit(1);
 });

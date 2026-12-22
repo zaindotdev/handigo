@@ -49,7 +49,7 @@ router.get(`${API_PREFIX}/docs`, (_req, res) => {
 </html>`);
 });
 
-router.use(`${API_PREFIX}/healthcheck`, HealthcheckRouter);
+router.use(`${API_PREFIX}`, HealthcheckRouter);
 router.use(`${API_PREFIX}/auth`, AuthRouter);
 router.use(`${API_PREFIX}/customer`, CustomerProfileRouter);
 router.use(`${API_PREFIX}/technician`, TechnicianProfileRouter);

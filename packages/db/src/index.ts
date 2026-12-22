@@ -28,7 +28,9 @@ if (!Number.isSafeInteger(max) || max < 1) {
 }
 
 const isLocalDatabase =
-  databaseUrl.hostname === "localhost" || databaseUrl.hostname === "127.0.0.1";
+  databaseUrl.hostname === "localhost" ||
+  databaseUrl.hostname === "127.0.0.1" ||
+  process.env.DB_SSL === "false";
 
 export const pool = new Pool({
   connectionString,

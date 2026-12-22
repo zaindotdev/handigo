@@ -1,5 +1,5 @@
 {
-  "name": "@handigo/ws",
+  "name": "ws",
   "module": "src/index.ts",
   "type": "module",
   "private": true,

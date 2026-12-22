@@ -13,6 +13,7 @@ const required = [
   "REFRESH_TOKEN_EXPIRY",
   "SESSION_SECRET",
   "FRONTEND_URL",
+  "CORS_ORIGIN",
 ];
 const missing = required.filter((name) => !process.env[name]?.trim());
 if (missing.length) {
