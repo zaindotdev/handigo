@@ -190,7 +190,7 @@ jobs:
           check ws   http://127.0.0.1:8001/ || ok=1
           check web  http://127.0.0.1:3000/ || ok=1
           if [ "$ok" -ne 0 ]; then
-            cd /opt/handigo && docker compose ps && docker compose logs --tail=60
+            cd /opt/handigo && docker compose ps -a && docker compose logs --tail=100
             exit 1
           fi
           REMOTE
