@@ -165,8 +165,9 @@ jobs:
 
           docker compose pull
 
-          # Apply database migrations with the new http image before swapping containers
-          docker compose run --rm --no-deps -w /app/packages/db http bunx prisma migrate deploy
+          # Apply database migrations with the new http image before swapping containers.
+          # stdin must be /dev/null, or this command swallows the rest of the script.
+          docker compose run --rm --no-deps -T -w /app/packages/db http bunx prisma migrate deploy < /dev/null
 
           docker compose up -d --remove-orphans
           docker image prune -f
@@ -190,7 +191,7 @@ jobs:
           check ws   http://127.0.0.1:8001/ || ok=1
           check web  http://127.0.0.1:3000/ || ok=1
           if [ "$ok" -ne 0 ]; then
-            cd /opt/handigo && docker compose ps -a && docker compose logs --tail=100
+            cd /opt/handigo && docker compose ps && docker compose logs --tail=60
             exit 1
           fi
           REMOTE
