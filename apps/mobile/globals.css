@@ -1,0 +1,39 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+  --color-primary: #ff6b00;
+  --color-primary-pressed: #e05e00;
+  --color-primary-soft: #ffe8d6;
+  --color-primary-foreground: #14110f;
+
+  --color-secondary: #b45309;
+  --color-secondary-soft: #fef0d5;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #0f766e;
+  --color-accent-soft: #d9f3ef;
+  --color-accent-foreground: #ffffff;
+
+  --color-background: #faf7f4;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e8e1da;
+  --color-neutral: #a89f98;
+
+  --color-foreground: #14110f;
+  --color-muted: #6b625c;
+
+  --color-success: #15803d;
+  --color-warning: #a16207;
+  --color-danger: #dc2626;
+
+  --font-display: "SpaceGrotesk_700Bold";
+  --font-body: "PlusJakartaSans_400Regular";
+  --font-body-semibold: "PlusJakartaSans_600SemiBold";
+  --font-body-urdu: "NotoNastaliqUrdu_400Regular";
+  --font-body-urdu-semibold: "NotoNastaliqUrdu_700Bold";
+}

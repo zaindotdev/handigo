@@ -60,6 +60,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+    volumes:
+      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
 
   ws:
     build:
@@ -94,6 +96,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+    volumes:
+      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
 
   web:
     build:

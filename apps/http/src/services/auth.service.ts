@@ -1,4 +1,4 @@
-import { prisma, Prisma } from "@handigo/db";
+import { prisma } from "@handigo/db";
 import { appLogger as logger } from "logger";
 import {
   loginSchema,
