@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useSession } from "../store/session";
+import { useSession } from "@/store/session";
 
 type Role = "customer" | "pro";
 

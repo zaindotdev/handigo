@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { useAuth, type SocialProvider } from "../store/auth";
-import { homeFor, useSession } from "../store/session";
+import { useAuth, type SocialProvider } from "@/store/auth";
+import { homeFor, useSession } from "@/store/session";
 
 type Method = "email" | SocialProvider;
 // keys (not strings) for local errors, so they follow a language switch

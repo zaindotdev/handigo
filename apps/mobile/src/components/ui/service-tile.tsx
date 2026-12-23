@@ -1,11 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View, type DimensionValue } from "react-native";
-import { useCategoryName } from "@/lib/category-names";
+import { useTranslation } from "@/store/language";
 import { iconFor } from "@/lib/service-icons";
-import type { Category } from "@/store/categories";
+import type { Category } from "@/store/service-categories";
 
 export function ServiceTile({ category, width }: { category: Category; width: DimensionValue }) {
-  const categoryName = useCategoryName();
+  const { t } = useTranslation();
+  const categoryName = (name: string) => t.categories[name as keyof typeof t.categories] ?? name;
   return (
     <Pressable
       onPress={() => {

@@ -1,22 +1,22 @@
 import { AppText } from "@/components/ui/app-text";
 import { LanguageToggle } from "@/components/ui/language-toggle";
-import { useRegister } from "@/hooks/use-register";
+import { useAuthenticate } from "@/hooks/use-authenticate";
 import { useTranslation } from "@/store/language";
 import { cn } from "@/utils/cn";
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { Link, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useSession } from "../store/session";
+import { authErrorMessage } from "@/store/auth";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
-  Text,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Logo } from "@/components/logo";
 
 const SOCIALS = [
   { id: "google", label: "Google", color: "#DB4437" },
@@ -24,11 +24,10 @@ const SOCIALS = [
   { id: "apple", label: "Apple", color: "#14110F" },
 ] as const;
 
-export default function Signup() {
+export default function Login() {
   const insets = useSafeAreaInsets();
-  const { t, isRTL } = useTranslation();
-  const role = useSession((s) => s.role);
-  const { register, pending, error } = useRegister();
+  const { t, language, isRTL } = useTranslation();
+  const { authenticate, pending, error } = useAuthenticate();
 
   const row = isRTL ? "flex-row-reverse" : "flex-row";
   const align = isRTL ? "text-right" : "text-left";
@@ -49,9 +48,7 @@ export default function Signup() {
         }}
       >
         <View className="flex-row items-center justify-between">
-          <Text className="font-display text-2xl text-foreground">
-            handigo<Text className="text-primary">.</Text>
-          </Text>
+          <Logo />
           <LanguageToggle />
         </View>
 
@@ -64,18 +61,18 @@ export default function Signup() {
             !isRTL && "tracking-tight",
           )}
         >
-          {t.signup.title}
+          {t.login.title}
         </AppText>
         <AppText
           urduClassName="leading-[42px]"
           className={cn("mt-2 font-body text-base text-muted", align)}
         >
-          {role === "pro" ? t.signup.proSubtitle : t.signup.customerSubtitle}
+          {t.login.subtitle}
         </AppText>
 
         <View className="mt-8 gap-3">
           <Pressable
-            onPress={() => router.push("/signup-email")}
+            onPress={() => router.push("/login-email")}
             disabled={!!pending}
             accessibilityRole="button"
             className={cn(
@@ -104,7 +101,7 @@ export default function Signup() {
           {SOCIALS.map(({ id, label, color }) => (
             <Pressable
               key={id}
-              onPress={() => register(id)}
+              onPress={() => authenticate(id)}
               disabled={!!pending}
               accessibilityRole="button"
               className={cn(
@@ -135,24 +132,22 @@ export default function Signup() {
             urduClassName="leading-[34px]"
             className={cn("mt-3 font-body text-sm text-danger", align)}
           >
-            {error === "invalidEmail" || error === "shortPassword"
-              ? t.login[error]
-              : t.signup[error]}
+            {"key" in error ? t.login[error.key] : authErrorMessage(error.cause, language)}
           </AppText>
         )}
 
         <View className={cn(row, "mt-auto items-center justify-center gap-1 pt-8")}>
           <AppText urduClassName="leading-[40px]" className="font-body text-base text-muted">
-            {t.signup.haveAccount}
+            {t.login.newHere}
           </AppText>
-          <Link href="/login" asChild>
+          <Link href="/role" asChild>
             <Pressable accessibilityRole="link">
               <AppText
                 urduBold
                 urduClassName="leading-[40px]"
                 className="font-body-semibold text-base text-foreground underline"
               >
-                {t.signup.logIn}
+                {t.login.createAccount}
               </AppText>
             </Pressable>
           </Link>

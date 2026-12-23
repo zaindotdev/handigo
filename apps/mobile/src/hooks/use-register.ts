@@ -3,7 +3,7 @@ import { useLanguageStore } from "@/store/language";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
 import { Alert } from "react-native";
-import { homeFor, useSession } from "../store/session";
+import { homeFor, useSession } from "@/store/session";
 
 type Method = "email" | "google" | "facebook" | "apple";
 export type SignupError = "nameRequired" | "invalidEmail" | "shortPassword" | "signupFailed";

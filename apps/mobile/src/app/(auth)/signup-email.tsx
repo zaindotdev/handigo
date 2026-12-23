@@ -1,12 +1,12 @@
 import { AppText } from "@/components/ui/app-text";
 import { LanguageToggle } from "@/components/ui/language-toggle";
-import { useAuthenticate } from "@/hooks/use-authenticate";
+import { useRegister } from "@/hooks/use-register";
 import { useTranslation } from "@/store/language";
 import { cn } from "@/utils/cn";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { authErrorMessage } from "../store/auth";
+import { useSession } from "@/store/session";
 import { useRef, useState, type ElementRef } from "react";
 import {
   ActivityIndicator,
@@ -22,19 +22,23 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const ICON = "#6B625C";
 const PLACEHOLDER = "#A89F98";
 
-export default function LoginEmail() {
+export default function SignupEmail() {
   const insets = useSafeAreaInsets();
-  const { t, language, isRTL } = useTranslation();
+  const { t, isRTL } = useTranslation();
+  const role = useSession((s) => s.role);
+  const emailRef = useRef<ElementRef<typeof TextInput>>(null);
   const passwordRef = useRef<ElementRef<typeof TextInput>>(null);
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [hidden, setHidden] = useState(true);
-  const { authenticate, pending, error, setError } = useAuthenticate();
+  const { register, pending, error, setError } = useRegister();
 
   const submit = () => {
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError({ key: "invalidEmail" });
-    if (password.length < 8) return setError({ key: "shortPassword" });
-    authenticate("email", email.trim(), password);
+    if (!name.trim()) return setError("nameRequired");
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("invalidEmail");
+    if (password.length < 8) return setError("shortPassword");
+    register("email");
   };
 
   const row = isRTL ? "flex-row-reverse" : "flex-row";
@@ -67,7 +71,7 @@ export default function LoginEmail() {
           className={cn(
             "flex-row items-center justify-between",
             isRTL ? "flex-row-reverse" : "flex-row",
-            )}
+          )}
         >
           <Pressable
             onPress={() => router.back()}
@@ -89,19 +93,36 @@ export default function LoginEmail() {
             !isRTL && "tracking-tight",
           )}
         >
-          {t.login.title}
+          {t.signup.title}
         </AppText>
         <AppText
           urduClassName="leading-[42px]"
           className={cn("mt-2 font-body text-base text-muted", align)}
         >
-          {t.login.subtitle}
+          {role === "pro" ? t.signup.proSubtitle : t.signup.customerSubtitle}
         </AppText>
 
         <View className="mt-8 gap-3">
           <View className={field}>
+            <Ionicons name="person-outline" size={20} color={ICON} />
+            <TextInput
+              className={input(name)}
+              placeholder={t.signup.name}
+              placeholderTextColor={PLACEHOLDER}
+              accessibilityLabel={t.signup.name}
+              value={name}
+              onChangeText={setName}
+              autoComplete="name"
+              textContentType="name"
+              returnKeyType="next"
+              onSubmitEditing={() => emailRef.current?.focus()}
+            />
+          </View>
+
+          <View className={field}>
             <Ionicons name="mail-outline" size={20} color={ICON} />
             <TextInput
+              ref={emailRef}
               className={input(email)}
               placeholder={t.login.email}
               placeholderTextColor={PLACEHOLDER}
@@ -123,15 +144,15 @@ export default function LoginEmail() {
             <TextInput
               ref={passwordRef}
               className={input(password)}
-              placeholder={t.login.password}
+              placeholder={t.signup.passwordHint}
               placeholderTextColor={PLACEHOLDER}
               accessibilityLabel={t.login.password}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={hidden}
               autoCapitalize="none"
-              autoComplete="current-password"
-              textContentType="password"
+              autoComplete="new-password"
+              textContentType="newPassword"
               returnKeyType="go"
               onSubmitEditing={submit}
             />
@@ -152,7 +173,9 @@ export default function LoginEmail() {
             urduClassName="leading-[34px]"
             className={cn("mt-3 font-body text-sm text-danger", align)}
           >
-            {"key" in error ? t.login[error.key] : authErrorMessage(error.cause, language)}
+            {error === "invalidEmail" || error === "shortPassword"
+              ? t.login[error]
+              : t.signup[error]}
           </AppText>
         )}
 
@@ -170,7 +193,7 @@ export default function LoginEmail() {
               urduClassName="leading-[40px]"
               className="font-body-semibold text-base text-background"
             >
-              {t.login.submit}
+              {t.signup.submit}
             </AppText>
           )}
         </Pressable>

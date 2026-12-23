@@ -1,20 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Avatar } from "@/components/ui/avatar";
-import { useCategoryName } from "@/lib/category-names";
 import { useTranslation } from "@/store/language";
 import type { Professional } from "@/store/professionals";
 import type { ServiceRequest } from "@/store/service-requests";
 
 export function ProfessionalCard({ pro }: { pro: Professional }) {
-  const categoryName = useCategoryName();
-  const text = useTranslation().t.home;
+  const { t } = useTranslation();
+  const categoryName = (name: string) => t.categories[name as keyof typeof t.categories] ?? name;
+  const text = t.home;
   const average = pro.ratings.length
     ? (pro.ratings.reduce((sum, r) => sum + r.rating, 0) / pro.ratings.length).toFixed(1)
     : null;
   return (
     <View className="mx-6 mb-3 flex-row items-center rounded-2xl border border-border bg-surface p-4">
-      <Avatar uri={pro.user.avatarUrl} name={pro.user.firstName} />
+      <Avatar uri={pro.user.avatarUrl} name={pro.user.firstName} lastName={pro.user.lastName} />
       <View className="mx-3 flex-1">
         <Text className="font-body-semibold text-base text-foreground">
           {pro.user.firstName} {pro.user.lastName}
@@ -44,8 +44,9 @@ export function ProfessionalCard({ pro }: { pro: Professional }) {
 }
 
 export function RequestCard({ request }: { request: ServiceRequest }) {
-  const categoryName = useCategoryName();
-  const text = useTranslation().t.home;
+  const { t } = useTranslation();
+  const categoryName = (name: string) => t.categories[name as keyof typeof t.categories] ?? name;
+  const text = t.home;
   return (
     <View className="mx-6 mb-3 rounded-2xl border border-border bg-surface p-4">
       <View className="flex-row justify-between gap-3">

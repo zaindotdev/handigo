@@ -1,13 +1,19 @@
+import { Logo } from "@/components/logo";
 import { AppText } from "@/components/ui/app-text";
 import { LanguageToggle } from "@/components/ui/language-toggle";
-import { Logo } from "@/components/logo";
+import { loadAccessToken } from "@/lib/api";
+import { useAuth } from "@/store/auth";
 import { useTranslation } from "@/store/language";
+import { homeFor, useSession } from "@/store/session";
 import { cn } from "@/utils/cn";
 import { router } from "expo-router";
-import { useState } from "react";
-import { Image, Pressable, View } from "react-native";
+import * as SecureStore from "expo-secure-store";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Image, Pressable, View } from "react-native";
 import Animated, { FadeInDown, FadeInLeft, FadeInRight, ZoomIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+const SEEN_KEY = "handigo.onboardingSeen";
 
 const SLIDES = [
   {
@@ -23,6 +29,31 @@ const SLIDES = [
     object: require("@/assets/onboarding/object-3.png"),
   },
 ];
+
+/** Where to send this person, or null if they should see the slides. */
+async function resolveStart() {
+  try {
+    await useAuth.getState().restore();
+  } catch {
+    // Handled below: a rejected session has its tokens cleared, a network error doesn't.
+  }
+
+  const user = useAuth.getState().user;
+  const { chooseRole, signIn } = useSession.getState();
+
+  if (user && user.role !== "ADMIN") {
+    chooseRole(user.role === "TECHNICIAN" ? "pro" : "customer");
+    signIn();
+    return homeFor(useSession.getState().role);
+  }
+
+  if (!user && (await loadAccessToken())) {
+    signIn();
+    return homeFor(useSession.getState().role);
+  }
+
+  return (await SecureStore.getItemAsync(SEEN_KEY)) ? ("/login" as const) : null;
+}
 
 function Chip({ label, className, delay }: { label: string; className: string; delay: number }) {
   return (
@@ -49,15 +80,50 @@ function Chip({ label, className, delay }: { label: string; className: string; d
 }
 
 export default function Onboarding() {
+  const [checking, setChecking] = useState(true);
   const [step, setStep] = useState(0);
   const { t, isRTL } = useTranslation();
   const slide = SLIDES[step];
   const copy = t.onboarding[step];
   const isLast = step === SLIDES.length - 1;
 
+  useEffect(() => {
+    let active = true;
+    resolveStart()
+      .then((target) => {
+        if (!active) return;
+        if (target) router.replace(target as Parameters<typeof router.replace>[0]);
+        else setChecking(false);
+      })
+      .catch(() => {
+        if (active) setChecking(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Change this to your actual auth route
-  const finish = () => router.replace("/login");
+  const finish = () => {
+    void SecureStore.setItemAsync(SEEN_KEY, "1");
+    router.replace("/login");
+  };
   const next = () => (isLast ? finish() : setStep((s) => Math.min(s + 1, SLIDES.length - 1)));
+
+  if (checking) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "#faf7f4",
+        }}
+      >
+        <ActivityIndicator size="large" color="#ff6b00" />
+      </View>
+    );
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#faf7f4" }}>

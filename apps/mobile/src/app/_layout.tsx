@@ -14,7 +14,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import "../../globals.css";
-import { useSession } from "../store/session";
+import { useSession } from "@/store/session";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -38,7 +38,12 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#faf7f4" } }} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#faf7f4" } }}>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen name="(customer)" options={{ headerShown: false }} />
+        <Stack.Screen name="(pro)" options={{ headerShown: false }} />
+      </Stack>
     </>
   );
 }
