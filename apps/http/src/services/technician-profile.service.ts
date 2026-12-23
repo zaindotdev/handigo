@@ -34,12 +34,27 @@ export interface TechnicianSearchFilters {
 // frontend would get a materially different shape depending on which query
 // path ran. The primary address is attached separately because addresses are
 // owned by User rather than TechnicianProfile.
+// The technician's own profile. Never include passwordHash or document links.
 const TECHNICIAN_PROFILE_INCLUDE = {
-  user: true,
+  user: { select: { id: true, firstName: true, lastName: true, email: true, avatarUrl: true } },
   serviceCategories: true,
   ratings: true,
-  verification: true,
+  verification: { select: { status: true, rejectionReason: true } },
 } satisfies Prisma.TechnicianProfileInclude;
+
+// What any signed-in customer may see. Allowlist: new columns stay private.
+const TECHNICIAN_PUBLIC_SELECT = {
+  id: true,
+  userId: true,
+  bio: true,
+  experienceYears: true,
+  serviceRadiusInKm: true,
+  availabilityStatus: true,
+  phone: true,
+  user: { select: { firstName: true, lastName: true, avatarUrl: true } },
+  serviceCategories: { select: { id: true, name: true } },
+  ratings: { select: { rating: true } },
+} satisfies Prisma.TechnicianProfileSelect;
 
 async function attachPrimaryAddresses<T extends { userId: string }>(profiles: T[]) {
   const addresses = await prisma.address.findMany({
@@ -239,7 +254,7 @@ export class TechnicianProfileService {
       longitude:
         filters.longitude === undefined ? undefined : roundedCoordinate(filters.longitude, 3),
     };
-    return cached(`tech:search:${hashCacheParams(keyFilters)}`, 45, () =>
+    return cached(`tech:search:v2:${hashCacheParams(keyFilters)}`, 45, () =>
       this.searchTechnicianProfilesUncached(filters),
     );
   }
@@ -302,11 +317,11 @@ export class TechnicianProfileService {
               serviceCategories: { some: { id: serviceCategoryId } },
             }),
           },
-          include: TECHNICIAN_PROFILE_INCLUDE,
+          select: TECHNICIAN_PUBLIC_SELECT,
         });
 
         // preserve nearest-first order - findMany with `in` doesn't guarantee it
-        return (await attachPrimaryAddresses(profiles))
+        return profiles
           .map((p) => ({
             ...p,
             distanceMeters: distanceById.get(p.id) ?? null,
@@ -330,11 +345,11 @@ export class TechnicianProfileService {
 
       const profiles = await prisma.technicianProfile.findMany({
         where,
-        include: TECHNICIAN_PROFILE_INCLUDE,
+        select: TECHNICIAN_PUBLIC_SELECT,
       });
 
       // Same shape as the geo branch, just without a real distance.
-      return (await attachPrimaryAddresses(profiles)).map((p) => ({
+      return profiles.map((p) => ({
         ...p,
         distanceMeters: null as number | null,
       }));
