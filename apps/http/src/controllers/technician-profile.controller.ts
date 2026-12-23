@@ -52,6 +52,17 @@ export class TechnicianProfileController {
     }
   }
 
+  public static async getPublic(req: Request, res: Response) {
+    try {
+      const profile = await TechnicianProfileService.getPublicProfile(String(req.params.id));
+      return ApiResponse.success(res, profile);
+    } catch (error) {
+      logger.error("Error fetching public technician profile", { error });
+      const { status, message } = resolveErrorStatus(error);
+      return ApiResponse.error(res, message, status);
+    }
+  }
+
   public static async create(req: Request, res: Response) {
     try {
       const userId = req.user?.id;

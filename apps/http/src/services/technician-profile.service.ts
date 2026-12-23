@@ -54,7 +54,21 @@ const TECHNICIAN_PUBLIC_SELECT = {
   user: { select: { firstName: true, lastName: true, avatarUrl: true } },
   serviceCategories: { select: { id: true, name: true } },
   ratings: { select: { rating: true } },
+  verification: { select: { status: true } },
 } satisfies Prisma.TechnicianProfileSelect;
+
+// City only: customers must never receive a professional's street address.
+async function attachCities<T extends { userId: string }>(profiles: T[]) {
+  const addresses = await prisma.address.findMany({
+    where: { userId: { in: profiles.map(({ userId }) => userId) }, isPrimary: true },
+    select: { userId: true, city: true },
+  });
+  const cities = new Map(addresses.map(({ userId, city }) => [userId, city]));
+  return profiles.map((profile) => ({
+    ...profile,
+    address: { city: cities.get(profile.userId) ?? null },
+  }));
+}
 
 async function attachPrimaryAddresses<T extends { userId: string }>(profiles: T[]) {
   const addresses = await prisma.address.findMany({
@@ -254,7 +268,7 @@ export class TechnicianProfileService {
       longitude:
         filters.longitude === undefined ? undefined : roundedCoordinate(filters.longitude, 3),
     };
-    return cached(`tech:search:v2:${hashCacheParams(keyFilters)}`, 45, () =>
+    return cached(`tech:search:v3:${hashCacheParams(keyFilters)}`, 45, () =>
       this.searchTechnicianProfilesUncached(filters),
     );
   }
@@ -321,7 +335,7 @@ export class TechnicianProfileService {
         });
 
         // preserve nearest-first order - findMany with `in` doesn't guarantee it
-        return profiles
+        return (await attachCities(profiles))
           .map((p) => ({
             ...p,
             distanceMeters: distanceById.get(p.id) ?? null,
@@ -349,7 +363,7 @@ export class TechnicianProfileService {
       });
 
       // Same shape as the geo branch, just without a real distance.
-      return profiles.map((p) => ({
+      return (await attachCities(profiles)).map((p) => ({
         ...p,
         distanceMeters: null as number | null,
       }));
@@ -357,6 +371,53 @@ export class TechnicianProfileService {
       logger.error("Error searching technician profiles", { filters, error });
       throw error;
     }
+  }
+
+  public static async getPublicProfile(id: string) {
+    const profile = await prisma.technicianProfile.findFirst({
+      where: { id, user: { status: "ACTIVE" } },
+      select: TECHNICIAN_PUBLIC_SELECT,
+    });
+    if (!profile) throw new Error("Technician profile not found");
+
+    const where = { technicianId: id, status: "COMPLETED" as const };
+    const [[withCity], completedJobs, jobs] = await Promise.all([
+      attachCities([profile]),
+      prisma.serviceRequest.count({ where }),
+      prisma.serviceRequest.findMany({
+        where,
+        orderBy: { completedAt: { sort: "desc", nulls: "last" } },
+        take: 10,
+        // no imageUrls, location or budget: those belong to the customer
+        select: {
+          id: true,
+          title: true,
+          completedAt: true,
+          serviceCategory: { select: { name: true } },
+          rating: {
+            select: {
+              rating: true,
+              feedback: true,
+              customerProfile: { select: { user: { select: { firstName: true } } } },
+            },
+          },
+        },
+      }),
+    ]);
+
+    return {
+      ...withCity!,
+      completedJobs,
+      recentWork: jobs.map(({ serviceCategory, rating, ...job }) => ({
+        ...job,
+        category: serviceCategory.name,
+        review: rating && {
+          rating: rating.rating,
+          feedback: rating.feedback,
+          customerName: rating.customerProfile.user.firstName,
+        },
+      })),
+    };
   }
 
   // Verification

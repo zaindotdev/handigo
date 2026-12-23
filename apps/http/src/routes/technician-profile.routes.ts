@@ -11,6 +11,8 @@ const router = Router();
 
 router.get("/search", authenticate, requireRole("CUSTOMER"), TechnicianProfileController.search);
 
+router.get("/:id", authenticate, requireRole("CUSTOMER"), TechnicianProfileController.getPublic);
+
 router.get("/", authenticate, requireRole("TECHNICIAN"), TechnicianProfileController.get);
 
 router.post(
