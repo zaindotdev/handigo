@@ -1,4 +1,3 @@
-// src/store/notifications.ts
 import { api, type Envelope } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 import { create } from "zustand";
@@ -10,6 +9,7 @@ export type AppNotification = {
   body: string;
   readAt: string | null;
   createdAt: string;
+  data?: { conversationId?: string; serviceRequestId?: string; jobId?: string } | null;
 };
 
 type ListResponse = Envelope<AppNotification[]> & { meta?: { nextCursor: string | null } };
@@ -20,15 +20,26 @@ type State = {
   nextCursor: string | null;
   loading: boolean;
   failed: boolean;
+  loadingMore: boolean;
+  moreFailed: boolean;
   fetchUnread: () => Promise<void>;
   load: () => Promise<void>;
   loadMore: () => Promise<void>;
   markRead: (id: string) => Promise<void>;
   markAllRead: () => Promise<void>;
+  remove: (ids: string[]) => Promise<void>;
   reset: () => void;
 };
 
-const empty = { items: null, unread: 0, nextCursor: null, loading: false, failed: false };
+const empty = {
+  items: null,
+  unread: 0,
+  nextCursor: null,
+  loading: false,
+  failed: false,
+  loadingMore: false,
+  moreFailed: false,
+};
 
 export const useNotifications = create<State>()((set, get) => ({
   ...empty,
@@ -44,7 +55,7 @@ export const useNotifications = create<State>()((set, get) => ({
 
   load: async () => {
     if (get().loading) return;
-    set({ loading: true, failed: false });
+    set({ loading: true, failed: false, moreFailed: false });
     try {
       const { data } = await api.get<ListResponse>("/notifications", { params: { limit: 20 } });
       set({ items: data.data, nextCursor: data.meta?.nextCursor ?? null, loading: false });
@@ -55,24 +66,29 @@ export const useNotifications = create<State>()((set, get) => ({
   },
 
   loadMore: async () => {
-    const { nextCursor, loading, items } = get();
-    if (!nextCursor || loading || !items) return;
-    set({ loading: true, failed: false });
+    const { nextCursor, loading, loadingMore, items } = get();
+    if (!nextCursor || loading || loadingMore || !items) return;
+    set({ loadingMore: true, moreFailed: false });
     try {
       const { data } = await api.get<ListResponse>("/notifications", {
         params: { limit: 20, cursor: nextCursor },
       });
-      set({
-        items: [...items, ...data.data],
-        nextCursor: data.meta?.nextCursor ?? null,
-        loading: false,
+      // The list was refreshed while this page was loading, so drop the page.
+      if (get().nextCursor !== nextCursor) return set({ loadingMore: false });
+      set((s) => {
+        const known = new Set(s.items?.map((n) => n.id));
+        return {
+          items: [...(s.items ?? []), ...data.data.filter((n) => !known.has(n.id))],
+          nextCursor: data.meta?.nextCursor ?? null,
+          loadingMore: false,
+        };
       });
     } catch {
-      set({ failed: true, loading: false });
+      set({ moreFailed: true, loadingMore: false });
     }
   },
 
-  // Both update the screen first and reload if the server refuses.
+  // These update the screen first and reload if the server refuses.
   markRead: async (id) => {
     const target = get().items?.find((n) => n.id === id);
     if (!target || target.readAt) return;
@@ -96,6 +112,24 @@ export const useNotifications = create<State>()((set, get) => ({
     }));
     try {
       await api.post("/notifications/read-all");
+    } catch {
+      await get().load();
+    }
+  },
+
+  remove: async (ids) => {
+    const gone = new Set(ids);
+    set((s) => {
+      const items = s.items?.filter((n) => !gone.has(n.id)) ?? null;
+      const removedUnread = s.items?.filter((n) => gone.has(n.id) && !n.readAt).length ?? 0;
+      // The server pages from the cursor row, so it must not be a deleted one.
+      const nextCursor =
+        s.nextCursor && gone.has(s.nextCursor) ? (items?.at(-1)?.id ?? null) : s.nextCursor;
+      return { items, nextCursor, unread: Math.max(0, s.unread - removedUnread) };
+    });
+    try {
+      await Promise.all(ids.map((id) => api.delete(`/notifications/${id}`)));
+      if (!get().items?.length) await get().load();
     } catch {
       await get().load();
     }

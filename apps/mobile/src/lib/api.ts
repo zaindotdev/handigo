@@ -47,6 +47,8 @@ export async function loadAccessToken() {
   return !!accessToken;
 }
 
+export const getAccessToken = () => accessToken;
+
 export const getRefreshToken = () => SecureStore.getItemAsync(REFRESH_KEY);
 
 api.interceptors.request.use((config) => {

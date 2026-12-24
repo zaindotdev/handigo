@@ -34,7 +34,19 @@
         }
       ],
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow Handigo to take photos to send in chat."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Handigo to record voice messages."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

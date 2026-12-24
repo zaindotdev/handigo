@@ -1,14 +1,12 @@
-// src/components/screen-header.tsx
 import { Ionicons } from "@expo/vector-icons";
-import { router, useCanGoBack } from "expo-router";
+import { router } from "expo-router";
+import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 
-export function ScreenHeader({ title }: { title: string }) {
-  const canGoBack = useCanGoBack();
-
+export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
   return (
     <View className="flex-row items-center gap-3 px-6 py-4">
-      {canGoBack && (
+      {router.canGoBack() && (
         <Pressable
           onPress={() => router.back()}
           hitSlop={12}
@@ -18,7 +16,8 @@ export function ScreenHeader({ title }: { title: string }) {
           <Ionicons name="arrow-back" size={24} color="#14110f" />
         </Pressable>
       )}
-      <Text className="font-display text-2xl text-foreground">{title}</Text>
+      <Text className="flex-1 font-display text-2xl text-foreground">{title}</Text>
+      {right}
     </View>
   );
 }

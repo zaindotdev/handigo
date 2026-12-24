@@ -1,10 +1,12 @@
 import { Avatar } from "@/components/ui/avatar";
 import { EmptyState } from "@/components/ui/empty-state";
+import { MessageTicks } from "@/components/ui/message-ticks";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { useAuth } from "@/store/auth";
 import { useTranslation } from "@/store/language";
 import { useMessages } from "@/store/messages";
+import { usePresence } from "@/store/presence";
 import { cn } from "@/utils/cn";
 import { Ionicons } from "@expo/vector-icons";
 import { isAxiosError } from "axios";
@@ -37,13 +39,16 @@ type Patch = {
   unreadCount?: number;
   removed?: boolean;
 };
-type Action = "pin" | "unpin" | "read" | "unread" | "delete";
+// No "mark as read" here: it would turn the sender's ticks blue without the chat being opened.
+type Action = "pin" | "unpin" | "unread" | "delete";
 type Filter = "all" | "unread" | "pinned" | "jobs";
 
 const FILTERS: Filter[] = ["all", "unread", "pinned", "jobs"];
 const COPY = {
   en: {
     showAll: "Show all chats",
+    typing: "typing…",
+    online: "Online",
     clear: "Clear search",
     find: "Find a professional",
     failedBody: "Check your connection and try again.",
@@ -64,7 +69,6 @@ const COPY = {
     noMatch: "No matching chats",
     pin: "Pin chat",
     unpin: "Unpin chat",
-    read: "Mark as read",
     markUnread: "Mark as unread",
     delete: "Delete chat",
     options: "Chat options",
@@ -75,6 +79,8 @@ const COPY = {
   },
   ur: {
     showAll: "تمام چیٹ دیکھیں",
+    typing: "لکھ رہے ہیں…",
+    online: "آن لائن",
     clear: "تلاش صاف کریں",
     find: "پروفیشنل تلاش کریں",
     failedBody: "اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
@@ -95,7 +101,6 @@ const COPY = {
     noMatch: "کوئی چیٹ نہیں ملی",
     pin: "چیٹ پن کریں",
     unpin: "پن ہٹائیں",
-    read: "پڑھا ہوا نشان زد کریں",
     markUnread: "بغیر پڑھا نشان زد کریں",
     delete: "چیٹ حذف کریں",
     options: "چیٹ کے اختیارات",
@@ -111,7 +116,6 @@ const isUnread = (c: Conversation) => c.unreadCount > 0 || !!c.markedUnread;
 const PATCHES: Record<Action, () => Patch> = {
   pin: () => ({ pinnedAt: new Date().toISOString() }),
   unpin: () => ({ pinnedAt: null }),
-  read: () => ({ unreadCount: 0, markedUnread: false }),
   unread: () => ({ markedUnread: true }),
   delete: () => ({ removed: true }),
 };
@@ -119,7 +123,6 @@ const PATCHES: Record<Action, () => Patch> = {
 const REQUESTS: Record<Action, (url: string) => Promise<unknown>> = {
   pin: (url) => api.put(`${url}/pin`),
   unpin: (url) => api.delete(`${url}/pin`),
-  read: (url) => api.patch(`${url}/read`),
   unread: (url) => api.patch(`${url}/unread`),
   delete: (url) => api.delete(url),
 };
@@ -129,6 +132,7 @@ export default function Messages() {
   const text = t.chat;
   const copy = COPY[isRTL ? "ur" : "en"];
   const userId = useAuth((s) => s.user?.id);
+  const { online, typing } = usePresence();
   const { conversations, listFailed, fetchConversations } = useMessages();
 
   const [query, setQuery] = useState("");
@@ -277,9 +281,15 @@ export default function Messages() {
           selected.pinnedAt
             ? { action: "unpin", label: copy.unpin, icon: "pin-outline" }
             : { action: "pin", label: copy.pin, icon: "pin" },
-          isUnread(selected)
-            ? { action: "read", label: copy.read, icon: "mail-open-outline" }
-            : { action: "unread", label: copy.markUnread, icon: "mail-unread-outline" },
+          ...(isUnread(selected)
+            ? []
+            : [
+                {
+                  action: "unread" as const,
+                  label: copy.markUnread,
+                  icon: "mail-unread-outline" as const,
+                },
+              ]),
           { action: "delete", label: copy.delete, icon: "trash-outline" },
         ]
       : [];
@@ -353,10 +363,9 @@ export default function Messages() {
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"
-            onPress={() => {
-              if (isUnread(item)) void run(item.id, "read");
-              router.push({ pathname: "/(customer)/chat/[id]", params: { id: item.id } });
-            }}
+            onPress={() =>
+              router.push({ pathname: "/(customer)/chat/[id]", params: { id: item.id } })
+            }
             onLongPress={(e) => openMenu(item, e.nativeEvent.pageY)}
             delayLongPress={300}
             // screen readers can't discover a hold, so expose it as an action
@@ -367,11 +376,19 @@ export default function Messages() {
               "mx-6 mb-3 items-center gap-3 rounded-2xl border border-border bg-surface p-4 active:opacity-70",
             )}
           >
-            <Avatar
-              uri={item.participants.find((p) => p.userId !== userId)?.user.avatarUrl}
-              name={nameOf(item)}
-              size={48}
-            />
+            <View>
+              <Avatar
+                uri={item.participants.find((p) => p.userId !== userId)?.user.avatarUrl}
+                name={nameOf(item)}
+                size={48}
+              />
+              {online[item.participants.find((p) => p.userId !== userId)?.userId ?? ""] && (
+                <View
+                  accessibilityLabel={copy.online}
+                  className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface bg-success"
+                />
+              )}
+            </View>
             <View className="flex-1">
               <View className={cn(row, "items-center gap-1")}>
                 {item.pinnedAt && <Ionicons name="pin" size={14} color="#b45309" />}
@@ -382,9 +399,27 @@ export default function Messages() {
                   {nameOf(item)}
                 </Text>
               </View>
-              <Text numberOfLines={1} className={cn("mt-1 font-body text-sm text-muted", align)}>
-                {item.messages[0]?.content || item.serviceRequest?.title || ""}
-              </Text>
+              {typing[item.id] ? (
+                <Text className={cn("mt-1 font-body-semibold text-sm text-success", align)}>
+                  {copy.typing}
+                </Text>
+              ) : (
+                <View className={cn(row, "mt-1 items-center gap-1")}>
+                  {item.messages[0]?.senderId === userId && (
+                    <MessageTicks message={item.messages[0]} />
+                  )}
+                  <Text
+                    numberOfLines={1}
+                    className={cn("flex-1 font-body text-sm text-muted", align)}
+                  >
+                    {item.messages[0]?.content ||
+                      (item.messages[0]?.attachments?.length
+                        ? text.attachment
+                        : item.serviceRequest?.title) ||
+                      ""}
+                  </Text>
+                </View>
+              )}
             </View>
             {isUnread(item) && (
               <View className="min-w-[22px] items-center rounded-full bg-primary px-1.5 py-0.5">

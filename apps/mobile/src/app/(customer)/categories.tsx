@@ -7,12 +7,18 @@ import { useProfessionals } from "@/store/professionals";
 import { useServiceCategories } from "@/store/service-categories";
 import { router, type Href } from "expo-router";
 import { useEffect } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+const SIDE = 24;
+const GAP = 12;
+const COLUMNS = 3;
 
 export default function Categories() {
   const text = useTranslation().t.customer;
   const { categories, failed, fetch } = useServiceCategories();
+  const { width } = useWindowDimensions();
+  const cardWidth = Math.floor((width - SIDE * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
 
   useEffect(() => {
     void fetch();
@@ -29,18 +35,20 @@ export default function Categories() {
     if (!categories) {
       if (failed) return <StateCard message={text.failed} action={text.retry} onPress={fetch} />;
       return (
-        <View className="flex-row flex-wrap justify-between gap-y-5">
+        <View className="flex-row flex-wrap" style={{ gap: GAP }}>
           {Array.from({ length: 9 }, (_, i) => (
-            <Skeleton key={i} className="h-20 w-20 rounded-2xl" />
+            <View key={i} style={{ width: cardWidth }}>
+              <Skeleton className="h-[104px] w-full rounded-2xl" />
+            </View>
           ))}
         </View>
       );
     }
     if (categories.length === 0) return <StateCard message={text.noServices} />;
     return (
-      <View className="flex-row flex-wrap gap-y-6">
+      <View className="flex-row flex-wrap" style={{ gap: GAP }}>
         {categories.map((c) => (
-          <CategoryTile key={c.id} category={c} width="33.33%" onPress={() => open(c.id)} />
+          <CategoryTile key={c.id} category={c} width={cardWidth} card onPress={() => open(c.id)} />
         ))}
       </View>
     );
@@ -49,7 +57,7 @@ export default function Categories() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#faf7f4" }}>
       <ScreenHeader title={text.services} />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingVertical: 16 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: SIDE, paddingVertical: 16 }}>
         {body()}
       </ScrollView>
     </SafeAreaView>

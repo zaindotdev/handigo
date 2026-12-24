@@ -14,6 +14,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import "../../globals.css";
+import { useRealtime } from "@/lib/realtime";
 import { useSession } from "@/store/session";
 
 SplashScreen.preventAutoHideAsync();
@@ -28,6 +29,7 @@ export default function RootLayout() {
   });
   const hydrated = useSession((s) => s.hydrated);
   const ready = (loaded || !!error) && hydrated;
+  useRealtime();
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();

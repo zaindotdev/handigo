@@ -1,4 +1,3 @@
-// src/components/category-tile.tsx
 import type { Category } from "@/store/service-categories";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -13,15 +12,26 @@ const ICONS: [RegExp, IconName][] = [
   [/paint/i, "color-palette-outline"],
   [/clean/i, "sparkles-outline"],
   [/carpent|wood/i, "hammer-outline"],
-  [/garden|lawn/i, "leaf-outline"],
+  [/garden|lawn|landscap/i, "leaf-outline"],
+  [/lock/i, "key-outline"],
+  [/pest/i, "bug-outline"],
 ];
 
 const iconFor = (name: string): IconName =>
   ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? "construct-outline";
 
-type Props = { category: Category; width: number | `${number}%`; onPress: () => void };
+const SHADOW = { boxShadow: "0px 4px 12px rgba(20, 17, 15, 0.08)" };
 
-export function CategoryTile({ category, width, onPress }: Props) {
+type Props = {
+  category: Category;
+  width: number;
+  onPress: () => void;
+  card?: boolean;
+};
+
+export function CategoryTile({ category, width, onPress, card = false }: Props) {
+  const icon = <Ionicons name={iconFor(category.name)} size={28} color="#ff6b00" />;
+
   return (
     <Pressable
       onPress={onPress}
@@ -29,12 +39,29 @@ export function CategoryTile({ category, width, onPress }: Props) {
       style={{ width }}
       className="items-center active:opacity-70"
     >
-      <View className="h-16 w-16 items-center justify-center rounded-2xl border border-border bg-surface">
-        <Ionicons name={iconFor(category.name)} size={28} color="#ff6b00" />
-      </View>
-      <Text numberOfLines={2} className="mt-2 text-center font-body text-xs text-foreground">
-        {category.name}
-      </Text>
+      {card ? (
+        <View
+          style={[SHADOW, { width, height: 104 }]}
+          className="items-center justify-center rounded-2xl bg-surface px-2"
+        >
+          {icon}
+          <Text numberOfLines={2} className="mt-2 text-center font-body text-xs text-foreground">
+            {category.name}
+          </Text>
+        </View>
+      ) : (
+        <>
+          <View
+            style={SHADOW}
+            className="h-16 w-16 items-center justify-center rounded-2xl bg-surface"
+          >
+            {icon}
+          </View>
+          <Text numberOfLines={2} className="mt-2 text-center font-body text-xs text-foreground">
+            {category.name}
+          </Text>
+        </>
+      )}
     </Pressable>
   );
 }
