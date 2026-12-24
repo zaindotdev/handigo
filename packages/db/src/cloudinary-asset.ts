@@ -13,11 +13,11 @@ export function parseLegacyVerificationAsset(value: string, cloudName: string) {
     throw new Error("Unrecognized legacy asset origin");
   const match = url.pathname
     .slice(prefix.length)
-    .match(/^(image|raw)\/upload\/(?:v\d+\/)?(handigo\/[^?]+)$/);
+    .match(/^(image|video|raw)\/upload\/(?:v\d+\/)?(handigo\/[^?]+)$/);
   if (!match) throw new Error("Unrecognized legacy asset path");
-  const resourceType = match[1] as "image" | "raw";
+  const resourceType = match[1] as "image" | "video" | "raw";
   const fullId = decodeURIComponent(match[2]!);
-  if (fullId.includes("..") || !/\.(jpg|jpeg|png|webp|pdf)$/i.test(fullId))
+  if (fullId.includes("..") || !/\.(jpg|jpeg|png|webp|pdf|m4a|mp4|heic)$/i.test(fullId))
     throw new Error("Unsupported legacy asset");
   return {
     resourceType,

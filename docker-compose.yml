@@ -61,7 +61,7 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
+      - uploads:/app/apps/http/tmp/uploads
 
   ws:
     build:
@@ -97,7 +97,7 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
+      - uploads:/app/apps/http/tmp/uploads
 
   web:
     build:
@@ -127,3 +127,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

@@ -4,7 +4,7 @@ import { v2 as cloudinary } from "cloudinary";
 type Asset =
   | {
       publicId: string;
-      resourceType: "image" | "raw";
+      resourceType: "image" | "video" | "raw";
       type: "upload" | "authenticated";
     }
   | { unresolved: true; url: string };

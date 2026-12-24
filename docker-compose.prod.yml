@@ -40,7 +40,7 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
+      - uploads:/app/apps/http/tmp/uploads
     logging: *logging
 
   ws:
@@ -68,7 +68,7 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ./apps/http/tmp/uploads:/app/apps/http/tmp/uploads
+      - uploads:/app/apps/http/tmp/uploads
     logging: *logging
 
   web:
@@ -84,3 +84,4 @@ services:
 
 volumes:
   redisdata:
+  uploads:

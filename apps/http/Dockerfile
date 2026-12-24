@@ -16,6 +16,8 @@ RUN cd packages/db && DIRECT_URL="postgresql://localhost:5432/build" bunx prisma
 FROM base AS runner
 ENV NODE_ENV=production
 COPY --from=installer --chown=bun:bun /app /app
+# A new named volume copies this folder's owner, so the non-root user can write
+RUN mkdir -p /app/apps/http/tmp/uploads && chown -R bun:bun /app/apps/http/tmp
 USER bun
 EXPOSE 8000
 WORKDIR /app/apps/http
